@@ -14,13 +14,13 @@ import {
   makeGildedFrameSvg
 } from "./lib/ornaments.js";
 
-const SLUG = "royal-gateway";
+const SLUG = window.__INVITE_SLUG__ || "royal-gateway";
 
 const state = {
   invite: null,
   settings: {
     defaultPalette: "royal-crimson",
-    hashtag: "#RahulWedsPriya",
+    hashtag: "#InvitelyWedding",
     coupleQuote: "Two souls, one royal journey — written in starlight and blessed by family."
   },
   wishes: [],
@@ -31,9 +31,6 @@ const state = {
   blessedWishes: new Set(JSON.parse(localStorage.getItem("rgw_blessed_wishes") || "[]"))
 };
 
-/* --------------------------------------------------------------------------
-   Detect iframe / embedded mode for Editorial Sidebar
-   -------------------------------------------------------------------------- */
 function detectEmbedMode() {
   const params = new URLSearchParams(window.location.search);
   const isEmbedded = window.self !== window.top || params.get("embed") === "1" || window.location.pathname.startsWith("/template-frame/");
@@ -42,12 +39,156 @@ function detectEmbedMode() {
   }
 }
 
-/* --------------------------------------------------------------------------
-   Fetch Public Invite Data & Record Page View
-   -------------------------------------------------------------------------- */
+function esc(s) {
+  if (!s) return "";
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function applyInviteToDOM(inv) {
+  if (!inv) return;
+
+  const gf = inv.groomFirst || inv.groomFirstName || "Groom";
+  const bf = inv.brideFirst || inv.brideFirstName || "Bride";
+  const gl = inv.groomLast || inv.groomLastName || "";
+  const bl = inv.brideLast || inv.brideLastName || "";
+  const groomFull = `${gf} ${gl}`.trim();
+  const brideFull = `${bf} ${bl}`.trim();
+  const family = inv.familyDetails || {};
+  const wDate = inv.weddingDate ? new Date(inv.weddingDate) : null;
+
+  document.title = `The Royal Gateway — ${gf} & ${bf} Wedding Invitation`;
+
+  const gateCoupleTitle = document.querySelector(".rgw-gate-couple-title");
+  if (gateCoupleTitle) gateCoupleTitle.textContent = `${gf} & ${bf}`;
+
+  const heroGroom = document.getElementById("hero-groom");
+  const heroBride = document.getElementById("hero-bride");
+  if (heroGroom) heroGroom.textContent = gf.toUpperCase();
+  if (heroBride) heroBride.textContent = bf.toUpperCase();
+
+  const sideMonogram = document.getElementById("side-monogram");
+  if (sideMonogram) sideMonogram.textContent = `${gf[0]} & ${bf[0]}`;
+  const sideNames = document.getElementById("side-names");
+  if (sideNames) sideNames.textContent = `${gf} & ${bf}`;
+
+  if (wDate && !isNaN(wDate.getTime())) {
+    const dayMonth = wDate.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long" }).toUpperCase();
+    const year = String(wDate.getFullYear());
+    const dateTextDay = document.querySelector(".rgw-date-text-day");
+    const dateTextYear = document.querySelector(".rgw-date-text-year");
+    if (dateTextDay) dateTextDay.textContent = dayMonth;
+    if (dateTextYear) dateTextYear.textContent = year;
+
+    const scratchDate = document.querySelector(".rgw-scratch-date");
+    if (scratchDate) {
+      scratchDate.textContent = wDate.toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+    }
+
+    const footerDate = document.querySelector(".rgw-footer-date");
+    if (footerDate) {
+      footerDate.textContent = wDate.toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).toUpperCase();
+    }
+  }
+
+  const groomNameEl = document.querySelector("#couple .rgw-portrait-card:first-child .rgw-person-name");
+  const brideNameEl = document.querySelector("#couple .rgw-portrait-card:last-child .rgw-person-name");
+  if (groomNameEl) groomNameEl.textContent = groomFull.toUpperCase();
+  if (brideNameEl) brideNameEl.textContent = brideFull.toUpperCase();
+
+  if (family.groomFather && family.groomMother) {
+    const groomParents = document.querySelector("#couple .rgw-portrait-card:first-child .rgw-person-parents");
+    if (groomParents) groomParents.textContent = `Son of ${family.groomFather} & ${family.groomMother}`;
+  }
+  if (family.brideFather && family.brideMother) {
+    const brideParents = document.querySelector("#couple .rgw-portrait-card:last-child .rgw-person-parents");
+    if (brideParents) brideParents.textContent = `Daughter of ${family.brideFather} & ${family.brideMother}`;
+  }
+
+  applyFamilyData(family);
+
+  const monogramBadge = document.querySelector(".rgw-monogram-badge");
+  if (monogramBadge) monogramBadge.textContent = `${gf[0]}&${bf[0]}`;
+  const rsvpCouple = document.querySelector(".rgw-rsvp-couple");
+  if (rsvpCouple) rsvpCouple.textContent = `${gf.toUpperCase()} & ${bf.toUpperCase()}`;
+
+  const wishTextarea = document.getElementById("wish-msg");
+  if (wishTextarea) wishTextarea.placeholder = `Leave a heartfelt wish for ${gf} & ${bf}`;
+
+  const footerNames = document.querySelector(".rgw-footer-names");
+  if (footerNames) footerNames.textContent = `${gf.toUpperCase()} & ${bf.toUpperCase()}`;
+
+  if (inv.photos && inv.photos.length > 0) {
+    const groomImg = document.querySelector(".rgw-couple-groom-img");
+    const brideImg = document.querySelector(".rgw-couple-bride-img");
+    if (groomImg && inv.photos[0]) groomImg.src = inv.photos[0];
+    if (brideImg && inv.photos[1]) brideImg.src = inv.photos[1] || inv.photos[0];
+  }
+}
+
+function applyFamilyData(family) {
+  if (!family) return;
+  const familySection = document.getElementById("family");
+  if (!familySection) return;
+
+  const groomCards = familySection.querySelectorAll(".rgw-family-stagger:first-of-type .rgw-family-card");
+  if (family.groomFather && groomCards[0]) {
+    const nameEl = groomCards[0].querySelector(".rgw-family-name");
+    if (nameEl) nameEl.textContent = family.groomFather.toUpperCase();
+  }
+  if (family.groomMother) {
+    const motherCard = familySection.querySelector(".rgw-family-stagger:first-of-type .right-offset .rgw-family-card");
+    if (motherCard) {
+      const nameEl = motherCard.querySelector(".rgw-family-name");
+      if (nameEl) nameEl.textContent = family.groomMother.toUpperCase();
+    }
+  }
+
+  const brideStagger = familySection.querySelectorAll(".rgw-family-stagger")[1];
+  if (brideStagger) {
+    if (family.brideFather) {
+      const card = brideStagger.querySelector(".rgw-family-col:not(.right-offset) .rgw-family-card");
+      if (card) {
+        const nameEl = card.querySelector(".rgw-family-name");
+        if (nameEl) nameEl.textContent = family.brideFather.toUpperCase();
+      }
+    }
+    if (family.brideMother) {
+      const motherCard = brideStagger.querySelector(".right-offset .rgw-family-card");
+      if (motherCard) {
+        const nameEl = motherCard.querySelector(".rgw-family-name");
+        if (nameEl) nameEl.textContent = family.brideMother.toUpperCase();
+      }
+    }
+  }
+}
+
 async function loadInviteData() {
+  if (window.__INVITE_DATA__) {
+    const data = window.__INVITE_DATA__;
+    state.invite = data.invite;
+    state.settings = { ...state.settings, ...data.settings };
+    state.wishes = data.wishes || [];
+    state.gallery = (data.invite && data.invite.gallery) || [];
+
+    const sessionPalette = sessionStorage.getItem("rgw_session_palette");
+    applyPalette(sessionPalette || state.settings.defaultPalette);
+    syncThemeUI();
+
+    applyInviteToDOM(data.invite);
+    renderStoryTimeline(data.invite.story || []);
+    renderEventsScrolls(data.invite.events || []);
+    renderGallery();
+    renderWishes();
+    syncDynamicText();
+
+    if (data.invite.weddingDate) {
+      initCountdown(new Date(data.invite.weddingDate));
+    }
+    return;
+  }
+
   try {
-    const res = await fetch(`/api/backend/public/invite/${SLUG}?visit=1`);
+    const res = await fetch(`/api/public/invite/${SLUG}`);
     if (!res.ok) throw new Error("Failed to load invite");
     const data = await res.json();
     state.invite = data.invite;
@@ -55,16 +196,20 @@ async function loadInviteData() {
     state.wishes = data.wishes || [];
     state.gallery = (data.invite && data.invite.gallery) || [];
 
-    // Apply host-configured default palette unless visitor overrode it this session
     const sessionPalette = sessionStorage.getItem("rgw_session_palette");
     applyPalette(sessionPalette || state.settings.defaultPalette);
     syncThemeUI();
 
+    applyInviteToDOM(data.invite);
     renderStoryTimeline(data.invite.story || []);
     renderEventsScrolls(data.invite.events || []);
     renderGallery();
     renderWishes();
     syncDynamicText();
+
+    if (data.invite.weddingDate) {
+      initCountdown(new Date(data.invite.weddingDate));
+    }
   } catch (err) {
     console.warn("Using fallback local invite state:", err);
   }
@@ -79,12 +224,16 @@ function syncDynamicText() {
 
   const footerSig = document.getElementById("rgw-footer-signature");
   if (footerSig && state.invite) {
-    footerSig.textContent = `Crafted for ${state.invite.groomFirst.charAt(0) + state.invite.groomFirst.slice(1).toLowerCase()} & ${state.invite.brideFirst.charAt(0) + state.invite.brideFirst.slice(1).toLowerCase()}`;
+    const gf = state.invite.groomFirst || state.invite.groomFirstName || "";
+    const bf = state.invite.brideFirst || state.invite.brideFirstName || "";
+    footerSig.textContent = `Crafted for ${gf} & ${bf}`;
   }
 
   const waShare = document.getElementById("side-wa-share");
-  if (waShare) {
-    const msg = `You are warmly invited to the wedding of Rahul & Priya! ${window.location.origin}/`;
+  if (waShare && state.invite) {
+    const gf = state.invite.groomFirst || state.invite.groomFirstName || "";
+    const bf = state.invite.brideFirst || state.invite.brideFirstName || "";
+    const msg = `You are warmly invited to the wedding of ${gf} & ${bf}! ${window.location.href}`;
     waShare.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
   }
 }
@@ -93,8 +242,11 @@ function revealDateSummary() {
   if (state.dateRevealed) return;
   state.dateRevealed = true;
   const sideDate = document.getElementById("side-date-status");
-  if (sideDate) {
-    sideDate.textContent = "Sunday, 31 January 2027 · 7:00 PM";
+  if (sideDate && state.invite && state.invite.weddingDate) {
+    const wd = new Date(state.invite.weddingDate);
+    sideDate.textContent = wd.toLocaleDateString("en-IN", {
+      weekday: "long", day: "numeric", month: "long", year: "numeric"
+    });
   }
 }
 
@@ -148,7 +300,7 @@ function syncThemeUI() {
 }
 
 /* --------------------------------------------------------------------------
-   2. Sound Engine Controls (Gate Open + Mute/Unmute Pill + Hanging Latkan)
+   2. Sound Engine Controls
    -------------------------------------------------------------------------- */
 function syncSoundButtons() {
   const playing = isAmbientPlaying();
@@ -180,7 +332,7 @@ function initSoundControls() {
 }
 
 /* --------------------------------------------------------------------------
-   3. Peacock Gateway Opening Sequence (Click / Tap to Open)
+   3. Peacock Gateway Opening Sequence
    -------------------------------------------------------------------------- */
 function initGateOpening() {
   const overlay = document.getElementById("rgw-gate-overlay");
@@ -194,7 +346,6 @@ function initGateOpening() {
     if (started) return;
     started = true;
 
-    // Web Audio chimes & soft ambient music started on user interaction
     playSealChime();
     startAmbientMusic();
     syncSoundButtons();
@@ -220,7 +371,7 @@ function initGateOpening() {
 }
 
 /* --------------------------------------------------------------------------
-   4. Gold Scroll Progress Bar + Sticky Quick-Jump Active Section Spy
+   4. Scroll Progress + Section Spy
    -------------------------------------------------------------------------- */
 function initScrollProgressAndSpy() {
   const bar = document.getElementById("rgw-scroll-progress");
@@ -291,24 +442,29 @@ function initPetals() {
 }
 
 /* --------------------------------------------------------------------------
-   6. Render Unlocked "Our Love Story" Vertical Timeline (#story)
+   6. Story Timeline
    -------------------------------------------------------------------------- */
 function renderStoryTimeline(storyList) {
   const host = document.getElementById("rgw-story-timeline");
   if (!host) return;
+  if (!storyList || !storyList.length) {
+    const storySection = document.getElementById("story");
+    if (storySection) storySection.style.display = "none";
+    return;
+  }
   host.innerHTML = storyList.map((m) => `
     <article class="rgw-story-item rgw-reveal rgw-filigree-card" data-filigree-card>
       <span class="rgw-timeline-dot" aria-hidden="true"></span>
-      <span class="rgw-year-badge">${m.year}</span>
-      <div class="rgw-jharokha-box rgw-story-jharokha" data-shutter="auto" data-jharokha-frame data-top="${m.topColor}" data-bottom="${m.bottomColor}" data-rim="#c98a00" data-petal="${m.petalColor}" role="button" tabindex="0">
+      <span class="rgw-year-badge">${esc(m.year)}</span>
+      <div class="rgw-jharokha-box rgw-story-jharokha" data-shutter="auto" data-jharokha-frame data-top="${esc(m.topColor || '#f36b1c')}" data-bottom="${esc(m.bottomColor || '#f8c21b')}" data-rim="#c98a00" data-petal="${esc(m.petalColor || '#e8336d')}" role="button" tabindex="0">
         <div class="rgw-jharokha-photo-slot rgw-story-year-slot">
-          <span class="rgw-story-year">${m.year}</span>
+          <span class="rgw-story-year">${esc(m.year)}</span>
           <div class="rgw-jali-doors"><div class="rgw-jali-door left"></div><div class="rgw-jali-door right"></div></div>
         </div>
       </div>
-      <p class="rgw-story-date">${m.date}</p>
-      <h3 class="rgw-story-heading">${m.title}</h3>
-      <p class="rgw-story-desc">${m.description}</p>
+      <p class="rgw-story-date">${esc(m.date)}</p>
+      <h3 class="rgw-story-heading">${esc(m.title)}</h3>
+      <p class="rgw-story-desc">${esc(m.description)}</p>
     </article>
   `).join("");
 
@@ -318,32 +474,36 @@ function renderStoryTimeline(storyList) {
 }
 
 /* --------------------------------------------------------------------------
-   7. Render Royal Festivities Velvet Scrolls (#events)
+   7. Events Scrolls
    -------------------------------------------------------------------------- */
 function renderEventsScrolls(events) {
   const host = document.getElementById("rgw-scrolls-list");
   if (!host) return;
-  host.innerHTML = events.map((ev) => `
+  if (!events || !events.length) {
+    const eventsSection = document.getElementById("events");
+    if (eventsSection) eventsSection.style.display = "none";
+    return;
+  }
+  host.innerHTML = events.map((ev, idx) => `
     <article class="rgw-scroll-card" data-scroll="auto" role="button" tabindex="0">
       <img src="/assets/top.webp" alt="" class="rgw-scroll-top-img" />
       <div class="rgw-scroll-body-wrap">
         <div class="rgw-scroll-body-inner">
-          <span class="rgw-scroll-event-num">${ev.number}</span>
-          <span class="rgw-scroll-lotus" aria-hidden="true">${ev.icon}</span>
-          <h3 class="rgw-scroll-event-name">${ev.name}</h3>
-          <p class="rgw-scroll-event-sub">${ev.subtitle}</p>
+          <span class="rgw-scroll-event-num">${esc(ev.number || `Event ${idx + 1}`)}</span>
+          <span class="rgw-scroll-lotus" aria-hidden="true">${ev.icon || "🪷"}</span>
+          <h3 class="rgw-scroll-event-name">${esc(ev.name)}</h3>
+          <p class="rgw-scroll-event-sub">${esc(ev.subtitle || "")}</p>
           <div class="rgw-scroll-meta">
             <div class="rgw-scroll-meta-row">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              <span>${ev.dateTime}</span>
+              <span>${esc(ev.date ? `${ev.date}${ev.time ? ' · ' + ev.time : ''}` : ev.dateTime || "")}</span>
             </div>
             <div class="rgw-scroll-meta-row">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>${ev.venue}</span>
+              <span>${esc(ev.venue || "")}</span>
             </div>
           </div>
-          <span class="rgw-dress-label">DRESS CODE</span>
-          <span class="rgw-dress-pill">${ev.dressCode}</span>
+          ${ev.dressCode ? `<span class="rgw-dress-label">DRESS CODE</span><span class="rgw-dress-pill">${esc(ev.dressCode)}</span>` : ""}
         </div>
       </div>
       <img src="/assets/bottom.webp" alt="" class="rgw-scroll-bottom-img" />
@@ -354,10 +514,10 @@ function renderEventsScrolls(events) {
 }
 
 /* --------------------------------------------------------------------------
-   8. Live Countdown Timer
+   8. Countdown Timer
    -------------------------------------------------------------------------- */
-function initCountdown() {
-  const target = new Date("2027-01-31T19:00:00+05:30").getTime();
+function initCountdown(targetDate) {
+  const target = targetDate ? targetDate.getTime() : new Date("2027-01-31T19:00:00+05:30").getTime();
   const dEl = document.getElementById("cd-days");
   const hEl = document.getElementById("cd-hours");
   const mEl = document.getElementById("cd-minutes");
@@ -377,7 +537,7 @@ function initCountdown() {
 }
 
 /* --------------------------------------------------------------------------
-   9. Interactive Save The Date Scratch Card (triggers playRevealChime())
+   9. Scratch Card
    -------------------------------------------------------------------------- */
 function initScratchCard() {
   const canvas = document.getElementById("rgw-scratch-canvas");
@@ -465,7 +625,7 @@ function initScratchCard() {
 }
 
 /* --------------------------------------------------------------------------
-   10. Scroll-Triggered Reveals, Jali Shutters & Velvet Scrolls
+   10. Scroll-Triggered Reveals
    -------------------------------------------------------------------------- */
 let sharedScrollObserver = null;
 
@@ -522,7 +682,7 @@ function observeScrollElements(root = document) {
 }
 
 /* --------------------------------------------------------------------------
-   11. Royal Gallery 3D Carousel + Full-Screen Lightbox (#moments)
+   11. Gallery + Lightbox
    -------------------------------------------------------------------------- */
 function renderGallery() {
   const stage = document.getElementById("rgw-gallery-stage");
@@ -531,7 +691,11 @@ function renderGallery() {
   const counterEl = document.getElementById("rgw-gallery-counter");
   const prevBtn = document.getElementById("rgw-gallery-prev");
   const nextBtn = document.getElementById("rgw-gallery-next");
-  if (!stage || !thumbsHost || !state.gallery.length) return;
+  if (!stage || !thumbsHost || !state.gallery.length) {
+    const momentsSection = document.getElementById("moments");
+    if (momentsSection && !state.gallery.length) momentsSection.style.display = "none";
+    return;
+  }
 
   stage.innerHTML = "";
   thumbsHost.innerHTML = "";
@@ -543,15 +707,11 @@ function renderGallery() {
   const cards = photos.map((p, i) => {
     const card = document.createElement("div");
     card.className = "rgw-gallery-card";
-    card.innerHTML = `<div class="rgw-gallery-photo-wrap"><img src="${p.src.replace("./", "/")}" alt="${p.title}" loading="lazy"/></div>${makeGildedFrameSvg(i)}`;
+    const imgSrc = p.src.startsWith("http") ? p.src : p.src.replace("./", "/");
+    card.innerHTML = `<div class="rgw-gallery-photo-wrap"><img src="${imgSrc}" alt="${esc(p.title)}" loading="lazy"/></div>${makeGildedFrameSvg(i)}`;
 
-    card.addEventListener("pointerdown", (e) => {
-      pointerStartX = e.clientX;
-      pointerMoved = false;
-    });
-    card.addEventListener("pointermove", (e) => {
-      if (Math.abs(e.clientX - pointerStartX) > 10) pointerMoved = true;
-    });
+    card.addEventListener("pointerdown", (e) => { pointerStartX = e.clientX; pointerMoved = false; });
+    card.addEventListener("pointermove", (e) => { if (Math.abs(e.clientX - pointerStartX) > 10) pointerMoved = true; });
     card.addEventListener("click", () => {
       if (pointerMoved) return;
       if (i !== state.activeGalleryIdx) goTo(i);
@@ -563,7 +723,7 @@ function renderGallery() {
     thumb.type = "button";
     thumb.className = "rgw-thumb-btn";
     thumb.setAttribute("aria-label", `View ${p.title}`);
-    thumb.innerHTML = `<img src="${p.src.replace("./", "/")}" alt="" />`;
+    thumb.innerHTML = `<img src="${imgSrc}" alt="" />`;
     thumb.addEventListener("click", () => goTo(i));
     thumbsHost.appendChild(thumb);
 
@@ -582,7 +742,6 @@ function renderGallery() {
       else card.classList.add("pos-hidden-left");
       thumb.classList.toggle("active", i === state.activeGalleryIdx);
     });
-
     captionEl.textContent = photos[state.activeGalleryIdx].title;
     counterEl.textContent = `${String(state.activeGalleryIdx + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`;
   }
@@ -611,7 +770,8 @@ function syncLightbox() {
   const photos = state.gallery;
   if (!photos.length) return;
   const p = photos[state.activeGalleryIdx];
-  document.getElementById("rgw-lb-img").src = p.src.replace("./", "/");
+  const imgSrc = p.src.startsWith("http") ? p.src : p.src.replace("./", "/");
+  document.getElementById("rgw-lb-img").src = imgSrc;
   document.getElementById("rgw-lb-img").alt = p.title;
   document.getElementById("rgw-lb-caption").textContent = p.title;
   document.getElementById("rgw-lb-count").textContent = `${String(state.activeGalleryIdx + 1).padStart(2, "0")} / ${String(photos.length).padStart(2, "0")}`;
@@ -621,8 +781,7 @@ function openLightbox(idx) {
   state.activeGalleryIdx = idx;
   state.lightboxOpen = true;
   syncLightbox();
-  const lb = document.getElementById("rgw-lightbox");
-  lb.classList.add("open");
+  document.getElementById("rgw-lightbox").classList.add("open");
 }
 
 function closeLightbox() {
@@ -641,9 +800,7 @@ function initLightboxControls() {
   prevBtn.addEventListener("click", () => window._rgwGalleryGoTo && window._rgwGalleryGoTo(state.activeGalleryIdx - 1));
   nextBtn.addEventListener("click", () => window._rgwGalleryGoTo && window._rgwGalleryGoTo(state.activeGalleryIdx + 1));
 
-  lb.addEventListener("click", (e) => {
-    if (e.target === lb) closeLightbox();
-  });
+  lb.addEventListener("click", (e) => { if (e.target === lb) closeLightbox(); });
 
   document.addEventListener("keydown", (e) => {
     if (!state.lightboxOpen) return;
@@ -654,7 +811,7 @@ function initLightboxControls() {
 }
 
 /* --------------------------------------------------------------------------
-   12. Persistent RSVP Form (#rsvp)
+   12. RSVP Form
    -------------------------------------------------------------------------- */
 function initRSVP() {
   const form = document.getElementById("rgw-rsvp-form");
@@ -686,12 +843,8 @@ function initRSVP() {
     });
   });
 
-  minusBtn.addEventListener("click", () => {
-    if (guests > 1) { guests--; countEl.textContent = guests; }
-  });
-  plusBtn.addEventListener("click", () => {
-    if (guests < 12) { guests++; countEl.textContent = guests; }
-  });
+  minusBtn.addEventListener("click", () => { if (guests > 1) { guests--; countEl.textContent = guests; } });
+  plusBtn.addEventListener("click", () => { if (guests < 12) { guests++; countEl.textContent = guests; } });
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -701,7 +854,7 @@ function initRSVP() {
     if (!name) return;
 
     try {
-      const res = await fetch(`/api/backend/public/invite/${SLUG}/rsvp`, {
+      const res = await fetch(`/api/public/invite/${SLUG}/rsvp`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, attending, guests, ceremonies, blessings })
@@ -728,7 +881,7 @@ function initRSVP() {
 }
 
 /* --------------------------------------------------------------------------
-   13. Redesigned Wishes Wall (#wishes) + Persistent Tap-to-Bless
+   13. Wishes Wall
    -------------------------------------------------------------------------- */
 function renderWishes() {
   const grid = document.getElementById("rgw-wishes-grid");
@@ -762,20 +915,11 @@ function renderWishes() {
     blessBtn.className = `rgw-bless-btn${isBlessed ? " blessed" : ""}`;
     blessBtn.setAttribute("aria-label", `Send blessing to ${w.name}'s wish`);
     blessBtn.innerHTML = `<span aria-hidden="true">❤️</span><span>${w.blessings || 0}</span>`;
-    blessBtn.addEventListener("click", async () => {
+    blessBtn.addEventListener("click", () => {
       if (state.blessedWishes.has(w.id)) return;
       state.blessedWishes.add(w.id);
       localStorage.setItem("rgw_blessed_wishes", JSON.stringify([...state.blessedWishes]));
-      try {
-        const res = await fetch(`/api/backend/public/invite/${SLUG}/wish/${encodeURIComponent(w.id)}/bless`, {
-          method: "POST"
-        });
-        if (res.ok) {
-          const data = await res.json();
-          w.blessings = data.wish.blessings;
-          renderWishes();
-        }
-      } catch (_) {}
+      blessBtn.classList.add("blessed");
     });
 
     foot.append(meta, blessBtn);
@@ -795,7 +939,7 @@ function initWishesForm() {
     if (!name || !message) return;
 
     try {
-      const res = await fetch(`/api/backend/public/invite/${SLUG}/wish`, {
+      const res = await fetch(`/api/public/invite/${SLUG}/wish`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, relation, message })
@@ -811,7 +955,7 @@ function initWishesForm() {
 }
 
 /* --------------------------------------------------------------------------
-   14. Editorial Sidebar Actions + Hashtag Copy + Add to Calendar (.ics)
+   14. Sidebar Actions + Calendar
    -------------------------------------------------------------------------- */
 function initSidebarAndHashtagActions() {
   const hashBtn = document.getElementById("rgw-hashtag-btn");
@@ -828,7 +972,7 @@ function initSidebarAndHashtagActions() {
   const copyLinkBtn = document.getElementById("side-copy-link");
   if (copyLinkBtn) {
     copyLinkBtn.addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(`${window.location.origin}/`); } catch (_) {}
+      try { await navigator.clipboard.writeText(window.location.href); } catch (_) {}
       const orig = copyLinkBtn.textContent;
       copyLinkBtn.textContent = "Copied!";
       setTimeout(() => { copyLinkBtn.textContent = orig; }, 2000);
@@ -838,27 +982,32 @@ function initSidebarAndHashtagActions() {
   const addCalBtn = document.getElementById("side-add-cal");
   if (addCalBtn) {
     addCalBtn.addEventListener("click", () => {
+      const inv = state.invite;
+      if (!inv) return;
+      const gf = inv.groomFirst || inv.groomFirstName || "Groom";
+      const bf = inv.brideFirst || inv.brideFirstName || "Bride";
+      const wd = inv.weddingDate ? new Date(inv.weddingDate) : new Date("2027-01-31T19:00:00+05:30");
+      const dtStart = wd.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+      const dtEnd = new Date(wd.getTime() + 5 * 3600000).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+      const venue = inv.events && inv.events.length > 0
+        ? `${inv.events[inv.events.length - 1].venue}, ${inv.events[inv.events.length - 1].venueAddress || ""}`
+        : "Wedding Venue";
+
       const ics = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//The Royal Gateway//Wedding Invitation//EN",
-        "BEGIN:VEVENT",
-        "UID:rahul-priya-20270131@royalgateway",
-        "DTSTAMP:20261218T000000Z",
-        "DTSTART:20270131T133000Z",
-        "DTEND:20270131T183000Z",
-        "SUMMARY:Rahul & Priya's Royal Wedding",
-        "LOCATION:Shubh Vivah Banquet Hall, MG Road, Gurugram",
-        "DESCRIPTION:We joyfully invite you to celebrate the wedding of Rahul Verma & Priya Sharma.",
-        "END:VEVENT",
-        "END:VCALENDAR"
+        "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Invitelyy//Wedding//EN", "BEGIN:VEVENT",
+        `UID:${SLUG}@invitelyy.com`,
+        `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "")}`,
+        `DTSTART:${dtStart}`, `DTEND:${dtEnd}`,
+        `SUMMARY:${gf} & ${bf}'s Wedding`, `LOCATION:${venue}`,
+        `DESCRIPTION:You are warmly invited to celebrate the wedding of ${gf} & ${bf}.`,
+        "END:VEVENT", "END:VCALENDAR"
       ].join("\r\n");
 
       const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Rahul-Priya-Wedding.ics";
+      a.download = `${gf}-${bf}-Wedding.ics`;
       document.body.appendChild(a);
       a.click();
       a.remove();
