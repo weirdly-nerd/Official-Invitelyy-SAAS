@@ -14,7 +14,6 @@ export default function Footer() {
               Digital wedding invitations for Indian families. Interactive themes, RSVP tracking, a
               public wishes wall and instant WhatsApp sharing.
             </p>
-            <p className="mt-6 text-xs text-white/40">Made with love for Indian weddings worldwide.</p>
           </div>
 
           <div>
@@ -49,7 +48,6 @@ export default function Footer() {
                 { href: "/templates", label: "Royal Burgundy" },
                 { href: "/templates", label: "Royal Gateway" },
                 { href: "/templates", label: "Royal Lotus" },
-                { href: "/templates", label: "Mountain Bliss" },
               ].map((link) => (
                 <li key={link.label}>
                   <Link
@@ -110,7 +108,7 @@ export default function Footer() {
 
         <div className="mt-16 flex flex-wrap justify-between gap-4 border-t border-white/10 pt-5 text-[12.5px] text-white/40">
           <span>&copy; 2026 Invitelyy. All rights reserved.</span>
-          <span>Designed and built in India</span>
+          <span>Invitelyy, Made in India</span>
         </div>
 
         <div

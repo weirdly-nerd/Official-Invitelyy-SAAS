@@ -4,11 +4,11 @@ import { useState } from "react";
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [sent, setSent] = useState(false);
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSent(true);
+    const subject = encodeURIComponent(`Invitelyy enquiry from ${form.name}`);
+    const body = encodeURIComponent(`${form.message}\n\nFrom: ${form.name} <${form.email}>`);
+    window.location.href = `mailto:info@invitelyy.com?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -20,15 +20,6 @@ export default function ContactPage() {
         </p>
       </div>
 
-      {sent ? (
-        <div className="bg-green-50 border border-green-200 rounded-xl p-8 text-center">
-          <div className="text-4xl mb-4">✅</div>
-          <h2 className="text-xl font-semibold text-green-800">Message sent!</h2>
-          <p className="text-green-600 mt-2">
-            We&apos;ll get back to you within 24 hours.
-          </p>
-        </div>
-      ) : (
         <form onSubmit={handleSubmit} className="space-y-6">
           <div>
             <label className="block text-sm font-medium text-foreground mb-2">Name</label>
@@ -70,10 +61,9 @@ export default function ContactPage() {
             Send message
           </button>
         </form>
-      )}
 
       <div className="mt-12 text-center text-sm text-foreground/50">
-        <p>Or email us directly at <a href="mailto:support@invitelyy.com" className="text-primary hover:underline">support@invitelyy.com</a></p>
+        <p>Or email us directly at <a href="mailto:info@invitelyy.com" className="text-primary hover:underline">support@invitelyy.com</a></p>
       </div>
     </div>
   );

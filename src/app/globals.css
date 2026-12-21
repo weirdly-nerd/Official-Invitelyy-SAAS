@@ -274,3 +274,19 @@ body {
   0% { background-position: 0% 0; }
   to { background-position: 100% 0; }
 }
+
+/* Respect users who ask for less motion (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .iv-arc-card {
+    animation: none !important;
+    opacity: 0;
+  }
+}

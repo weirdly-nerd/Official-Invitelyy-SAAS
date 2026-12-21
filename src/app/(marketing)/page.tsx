@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { templates, TEMPLATE_CATEGORIES } from "@/lib/templates";
 import TemplateGrid from "@/components/marketing/TemplateGrid";
 import ArcCarousel from "@/components/marketing/ArcCarousel";
@@ -34,7 +33,7 @@ export default function HomePage() {
         <div className="relative mx-auto w-[min(1180px,92vw)] text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gradient-to-br from-[#FAEED4] to-[#F4E2BC] px-4 py-[7px] font-jost text-[12px] tracking-[0.03em] text-[#6E5520]">
             <span className="h-[5px] w-[5px] rounded-full bg-gold" />
-            India&apos;s #1 platform for digital wedding invitations
+            Digital wedding invitations for Indian families
           </span>
           <h1 className="mt-6 font-marcellus text-[clamp(35px,5.6vw,70px)] leading-[1.1] tracking-[-0.02em] text-ink">
             Indian wedding invitations,
@@ -219,19 +218,16 @@ export default function HomePage() {
             {[
               {
                 num: "01",
-                icon: "🎨",
                 title: "Choose a template",
                 desc: "Pick a design that matches your wedding style — preview the full page before you decide.",
               },
               {
                 num: "02",
-                icon: "✏️",
                 title: "Customise & publish",
                 desc: "Add your story, events, photos and venue. Hit publish when it looks perfect.",
               },
               {
                 num: "03",
-                icon: "📲",
                 title: "Share anywhere",
                 desc: "Send the link on WhatsApp. Your guests open it on any phone — no app needed.",
               },
@@ -241,8 +237,8 @@ export default function HomePage() {
                 className="relative rounded-[18px] border border-ink/10 bg-white p-8 text-center shadow-[0_1px_3px_rgba(58,46,56,.06)] transition-shadow hover:shadow-[0_12px_32px_-12px_rgba(176,58,99,.2)]"
               >
                 <span className="font-marcellus text-[52px] leading-none text-ink/[.06]">{s.num}</span>
-                <div className="mx-auto -mt-4 mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-[#FAEED4] to-[#F4E2BC] text-2xl">
-                  {s.icon}
+                <div className="mx-auto -mt-4 mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-maroon font-marcellus text-[18px] text-white">
+                  {s.num}
                 </div>
                 <h3 className="font-marcellus text-[20px] text-ink">{s.title}</h3>
                 <p className="mx-auto mt-2.5 max-w-[30ch] font-jost text-[13.5px] leading-relaxed text-ink/60">
@@ -253,7 +249,7 @@ export default function HomePage() {
           </div>
           <div className="mt-10 text-center">
             <Link href="/register" className="iv-btn iv-btn-fill">
-              <span>Start now — it&apos;s free</span>
+              <span>Start now</span>
               <span className="iv-arw relative z-[2]">→</span>
             </Link>
           </div>
@@ -374,55 +370,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="bg-paper py-28">
-        <div className="mx-auto w-[min(1180px,92vw)]">
-          <div className="grid justify-items-center gap-3.5 text-center">
-            <div className="iv-orn">
-              <svg viewBox="0 0 16 16" className="h-4 w-4" fill="none" stroke="currentColor" aria-hidden="true">
-                <path d="M8 1l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" strokeWidth="1" />
-              </svg>
-            </div>
-            <h2 className="font-marcellus text-[clamp(28px,3.8vw,47px)] text-ink">Loved by couples</h2>
-            <p className="max-w-[52ch] font-jost text-[15px] text-ink/60">
-              Real stories from families who celebrated with Invitelyy.
-            </p>
-          </div>
-          <div className="mt-14 grid gap-6 sm:grid-cols-3">
-            {[
-              {
-                quote: "Our guests were genuinely amazed by the scratch card date reveal. The WhatsApp preview looked so elegant!",
-                name: "Priya & Rohan",
-                meta: "Mumbai · Dec 2025",
-              },
-              {
-                quote: "Saved us at least ₹30,000 on printed cards and courier hassles. Managing RSVPs on the dashboard was effortless.",
-                name: "Ananya & Kabir",
-                meta: "Delhi · Nov 2025",
-              },
-              {
-                quote: "The Wishes Wall is our favourite part — we still go back and read all the heartfelt messages from our family.",
-                name: "Meera & Siddharth",
-                meta: "Bangalore · Jan 2026",
-              },
-            ].map((t) => (
-              <figure
-                key={t.name}
-                className="flex flex-col justify-between rounded-[14px] border border-ink/10 bg-white p-6 shadow-[0_1px_2px_rgba(58,46,56,.05)]"
-              >
-                <blockquote className="font-jost text-[13.5px] italic leading-relaxed text-ink/80">
-                  &ldquo;{t.quote}&rdquo;
-                </blockquote>
-                <figcaption className="mt-6 border-t border-ink/10 pt-4">
-                  <span className="block font-marcellus text-[15px] text-ink">{t.name}</span>
-                  <span className="block font-jost text-[11.5px] text-ink/60">{t.meta}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* FAQ */}
       <section id="faq" className="bg-blush py-28">
         <div className="mx-auto w-[min(720px,92vw)]">
@@ -473,10 +420,10 @@ export default function HomePage() {
         <div className="relative mx-auto w-[min(1180px,92vw)]">
           <h2 className="font-marcellus text-[clamp(28px,4vw,46px)]">Ready to send your link?</h2>
           <p className="mt-3.5 font-jost text-[15.5px] opacity-80">
-            Claim your link in two minutes, then invite whoever you like.
+            Claim your link in two minutes, then share it with everyone you invite.
           </p>
           <Link href="/register" className="iv-btn iv-btn-light mt-8">
-            <span>Start free today</span>
+            <span>Create your page — ₹2,000</span>
             <span className="iv-arw relative z-[2]">→</span>
           </Link>
         </div>
