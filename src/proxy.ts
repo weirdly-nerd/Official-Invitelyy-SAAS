@@ -25,10 +25,10 @@ export function proxy(request: NextRequest) {
       return NextResponse.next();
     }
 
-    // Root path → serve the template directly
+    // Root path → the invitation page (renders both v2 and legacy invitations)
     if (pathname === "/" || pathname === "") {
       const url = request.nextUrl.clone();
-      url.pathname = `/api/invite-page/${slug}`;
+      url.pathname = `/invite/${slug}`;
       return NextResponse.rewrite(url);
     }
   }

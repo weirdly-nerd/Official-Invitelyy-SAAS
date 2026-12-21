@@ -1,66 +1,64 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
+import { getSettings } from "@/lib/invite/repository";
+import { siteUrl } from "@/lib/site";
+
+/** Admin changes to designs, testimonials and pricing appear within five minutes. */
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "Simple, transparent pricing for Invitelyy digital wedding invitations.",
+  description: "One simple price per digital wedding invitation — every design, unlimited guests, RSVPs and edits.",
+  alternates: { canonical: `${siteUrl()}/pricing` },
 };
 
-export default function PricingPage() {
-  return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div className="text-center mb-14">
-        <h1 className="text-3xl md:text-5xl font-bold text-foreground">
-          Simple, transparent pricing
-        </h1>
-        <p className="mt-4 text-lg text-foreground/60">
-          One flat price per invitation. No hidden fees. Secure payment via Razorpay.
-        </p>
-      </div>
+const INCLUDED = [
+  "Every design in the collection",
+  "Your own link, e.g. /invite/riya-and-aryan",
+  "Unlimited events, guests and edits",
+  "Up to 24 gallery photographs",
+  "RSVPs with CSV export",
+  "Live countdown, maps and directions",
+  "WhatsApp sharing and a printable QR code",
+  "No Invitelyy watermark on your invitation",
+];
 
-      <div className="max-w-md mx-auto">
-        <div className="bg-card rounded-2xl border border-card-border p-8 hover:shadow-lg transition-shadow">
-          <h3 className="text-xl font-bold text-foreground">Single Invitation</h3>
-          <p className="text-sm text-foreground/50 mt-1">For couples</p>
-          <div className="mt-6">
-            <span className="text-4xl font-bold text-foreground">₹2,000</span>
-            <span className="text-foreground/50 text-sm"> / invitation</span>
-          </div>
-          <p className="text-xs text-foreground/40 mt-1">Same price for every template</p>
-          <ul className="mt-8 space-y-3">
-            {[
-              "One invitation",
-              "Your own subdomain",
-              "Live for 3 months, renewable",
-              "RSVP tracking & wishes wall",
-              "Up to 30 photos, unlimited events",
-              "No watermark",
-              "30-second invitation video",
-              "PDF download",
-              "Free edits anytime",
-            ].map((f) => (
-              <li key={f} className="flex items-start gap-2 text-sm">
-                <svg className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                </svg>
-                <span className="text-foreground/70">{f}</span>
+export default async function PricingPage() {
+  const { requirePaymentToPublish, priceInr } = await getSettings();
+  return (
+    <div className="paper">
+      <section className="shell grid gap-14 pb-28 pt-[150px] lg:grid-cols-[1fr_440px] lg:items-start">
+        <div>
+          <p className="eyebrow">Pricing</p>
+          <h1 className="display mt-5 max-w-[640px] text-[clamp(46px,6vw,84px)]">One invitation. One simple price.</h1>
+          <p className="lede mt-6 max-w-[520px]">
+            Design and preview for free, as long as you like. You only pay when you&apos;re ready to publish and share your link — once, with no subscription.
+          </p>
+        </div>
+        <div className="stationery rounded-[18px] bg-cream p-9">
+          <p className="font-serif text-[24px]">Single invitation</p>
+          <p className="mt-5 flex items-baseline gap-2">
+            <span className="font-serif text-[68px] leading-none text-espresso">{requirePaymentToPublish ? `₹${priceInr.toLocaleString("en-IN")}` : "Free"}</span>
+            {requirePaymentToPublish && <span className="text-[14px] text-charcoal">one-time, per invitation</span>}
+          </p>
+          <p className="mt-2 text-[13px] text-charcoal">Same price for every design. Secure payment by Razorpay.</p>
+          <ul className="mt-8 grid gap-3 border-t border-line pt-7">
+            {INCLUDED.map((f) => (
+              <li key={f} className="flex items-start gap-3 text-[14.5px]">
+                <Check size={16} className="mt-0.5 shrink-0 text-sage" aria-hidden="true" />
+                {f}
               </li>
             ))}
           </ul>
-          <Link
-            href="/register"
-            className="block mt-8 text-center px-6 py-3 rounded-xl gradient-primary text-white font-semibold hover:opacity-90 transition-opacity"
-          >
-            Create your page
+          <Link href="/create" className="btn mt-9 w-full">
+            Create Your Invitation <ArrowRight size={15} className="arrow" aria-hidden="true" />
           </Link>
-          <Link
-            href="/templates"
-            className="block mt-3 text-center text-sm text-primary hover:underline"
-          >
-            Choose a design →
+          <Link href="/templates" className="link-quiet mt-4 block text-center text-[14px] text-charcoal">
+            Explore the designs first
           </Link>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

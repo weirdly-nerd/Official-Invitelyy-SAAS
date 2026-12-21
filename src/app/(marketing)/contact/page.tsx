@@ -1,70 +1,49 @@
 "use client";
 
 import { useState } from "react";
+import { Mail } from "lucide-react";
+import { SUPPORT_EMAIL } from "@/lib/site";
 
 export default function ContactPage() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const handleSubmit = (e: React.FormEvent) => {
+
+  function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     const subject = encodeURIComponent(`Invitelyy enquiry from ${form.name}`);
     const body = encodeURIComponent(`${form.message}\n\nFrom: ${form.name} <${form.email}>`);
-    window.location.href = `mailto:info@invitelyy.com?subject=${subject}&body=${body}`;
-  };
+    window.location.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${body}`;
+  }
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-      <div className="text-center mb-12">
-        <h1 className="text-3xl md:text-5xl font-bold text-foreground">Contact us</h1>
-        <p className="mt-4 text-lg text-foreground/60">
-          Have a question or need help? We&apos;d love to hear from you.
-        </p>
-      </div>
-
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">Name</label>
-            <input
-              type="text"
-              required
-              value={form.name}
-              onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-card-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
-              placeholder="Your name"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">Email</label>
-            <input
-              type="email"
-              required
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-card-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30"
-              placeholder="you@example.com"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-foreground mb-2">Message</label>
-            <textarea
-              required
-              rows={5}
-              value={form.message}
-              onChange={(e) => setForm({ ...form, message: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-card-border bg-card text-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
-              placeholder="How can we help?"
-            />
-          </div>
-          <button
-            type="submit"
-            className="w-full px-6 py-3 rounded-xl gradient-primary text-white font-semibold hover:opacity-90 transition-opacity"
-          >
-            Send message
+    <div className="paper">
+      <section className="shell grid gap-14 pb-28 pt-[150px] lg:grid-cols-[1fr_520px]">
+        <div>
+          <p className="eyebrow">Contact</p>
+          <h1 className="display mt-5 text-[clamp(46px,6vw,80px)]">We&apos;d love to help.</h1>
+          <p className="lede mt-6 max-w-[440px]">Questions about a design, your invitation or a payment — a real person reads every message and replies within a day.</p>
+          <a href={`mailto:${SUPPORT_EMAIL}`} className="mt-8 inline-flex items-center gap-2 text-[16px] text-espresso underline underline-offset-4">
+            <Mail size={17} aria-hidden="true" /> {SUPPORT_EMAIL}
+          </a>
+        </div>
+        <form onSubmit={onSubmit} className="grid gap-5 rounded-[18px] border border-line bg-cream p-8">
+          <label>
+            <span className="label">Your name</span>
+            <input className="field" required maxLength={80} autoComplete="name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+          </label>
+          <label>
+            <span className="label">Email</span>
+            <input type="email" className="field" required autoComplete="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+          </label>
+          <label>
+            <span className="label">Message</span>
+            <textarea className="field" required rows={6} maxLength={2000} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
+          </label>
+          <button type="submit" className="btn justify-self-start">
+            Open in your email app
           </button>
+          <p className="text-[12.5px] text-charcoal">This opens your email app with the message ready to send.</p>
         </form>
-
-      <div className="mt-12 text-center text-sm text-foreground/50">
-        <p>Or email us directly at <a href="mailto:info@invitelyy.com" className="text-primary hover:underline">support@invitelyy.com</a></p>
-      </div>
+      </section>
     </div>
   );
 }

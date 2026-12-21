@@ -1,145 +1,119 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
-import Logo from "@/components/ui/Logo";
+import Wordmark from "./Wordmark";
+
+const LINKS = [
+  { href: "/", label: "Home" },
+  { href: "/templates", label: "Explore Templates" },
+  { href: "/#how-it-works", label: "How It Works" },
+  { href: "/#features", label: "Features" },
+];
 
 export default function Navbar() {
+  const pathname = usePathname();
   const { user } = useAuth();
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setCompact(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const links = [
-    { href: "/templates", label: "Templates" },
-    { href: "/#how-it-works", label: "How it works" },
-    { href: "/pricing", label: "Pricing" },
-    { href: "/faq", label: "FAQ" },
-    { href: "/contact", label: "Contact" },
-  ];
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : !href.includes("#") && pathname.startsWith(href));
 
   return (
     <header
-      className={`fixed left-0 top-0 z-[900] w-full transition-[background,box-shadow] duration-500 ${
-        scrolled ? "bg-paper/95 shadow-[0_1px_3px_rgba(58,46,56,.08)] backdrop-blur-md" : ""
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,padding] duration-500 ${
+        compact ? "border-line bg-ivory/92 py-2.5 backdrop-blur-[6px]" : "border-transparent py-5"
       }`}
     >
-      <nav className="mx-auto flex w-[min(1180px,92vw)] items-center justify-between gap-6 h-[74px]">
-        <Link href="/" className="flex items-center" aria-label="Invitelyy home">
-          <Logo size="md" preload />
-        </Link>
+      <nav aria-label="Main" className="shell flex items-center justify-between gap-6">
+        <Wordmark />
 
-        <div className="hidden gap-[30px] font-jost text-[14px] md:flex">
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="group relative py-1 text-ink/60 transition-colors duration-[350ms] hover:text-ink"
-            >
-              {link.label}
-              <span className="absolute bottom-0 left-0 h-px w-full origin-right scale-x-0 bg-maroon transition-transform duration-[450ms] ease-[cubic-bezier(.22,.61,.36,1)] group-hover:origin-left group-hover:scale-x-100" />
-            </Link>
+        <ul className="hidden items-center gap-8 lg:flex">
+          {LINKS.map((link) => (
+            <li key={link.label}>
+              <Link
+                href={link.href}
+                aria-current={isActive(link.href) ? "page" : undefined}
+                className="link-quiet py-1 text-[13.5px] font-medium text-charcoal transition-colors hover:text-espresso aria-[current=page]:text-espresso aria-[current=page]:[background-size:100%_1px]"
+              >
+                {link.label}
+              </Link>
+            </li>
           ))}
+        </ul>
+
+        <div className="hidden items-center gap-5 lg:flex">
+          <Link href={user ? "/dashboard" : "/login"} className="link-quiet text-[13.5px] font-medium text-charcoal hover:text-espresso">
+            {user ? "Dashboard" : "Log In"}
+          </Link>
+          <Link href="/create" className={`btn ${compact ? "btn-sm" : ""}`}>
+            Create Your Invitation <ArrowRight size={15} className="arrow" aria-hidden="true" />
+          </Link>
         </div>
 
-        <div className="flex items-center gap-4 font-jost text-[14px]">
-          {user ? (
-            <Link
-              href="/dashboard"
-              className="iv-btn iv-btn-fill hidden px-[22px] py-[11px] text-[13.5px] sm:inline-flex"
-            >
-              <span>Dashboard</span>
-              <span className="iv-arw relative z-[2]">→</span>
-            </Link>
-          ) : (
-            <>
-              <Link
-                href="/login"
-                className="hidden text-ink/70 transition-colors hover:text-ink md:inline"
-              >
-                Log in
-              </Link>
-              <Link
-                href="/register"
-                className="iv-btn iv-btn-fill hidden px-[22px] py-[11px] text-[13.5px] sm:inline-flex"
-              >
-                <span>Create your page</span>
-                <span className="iv-arw relative z-[2]">→</span>
-              </Link>
-            </>
-          )}
+        <div className="flex items-center gap-2 lg:hidden">
+          <Link href="/create" className="btn btn-sm">
+            Create Invitation
+          </Link>
           <button
-            onClick={() => setMobileOpen(!mobileOpen)}
             type="button"
-            className="relative h-3.5 w-[26px] md:hidden"
-            aria-label="Toggle navigation menu"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            className="grid h-10 w-10 place-items-center rounded-full text-espresso transition hover:bg-beige"
           >
-            <i
-              className="absolute left-0 block h-[1.5px] w-full bg-ink transition-transform duration-300"
-              style={{
-                top: 0,
-                transform: mobileOpen ? "translateY(5.5px) rotate(45deg)" : "none",
-              }}
-            />
-            <i
-              className="absolute bottom-0 left-0 block h-[1.5px] w-full bg-ink transition-transform duration-300"
-              style={{
-                transform: mobileOpen ? "translateY(-5.5px) rotate(-45deg)" : "none",
-              }}
-            />
+            <Menu size={21} />
           </button>
         </div>
       </nav>
 
-      {mobileOpen && (
-        <div className="border-t border-line bg-paper px-6 pb-6 pt-4 md:hidden">
-          <div className="grid gap-2">
-            {links.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="py-2 font-jost text-[15px] text-ink/70 hover:text-ink"
-              >
-                {link.label}
-              </Link>
-            ))}
+      {open && (
+        <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" className="fade-in paper fixed inset-0 z-[60] flex flex-col lg:hidden">
+          <div className="shell flex items-center justify-between py-5">
+            <Wordmark />
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-10 w-10 place-items-center rounded-full hover:bg-beige">
+              <X size={21} />
+            </button>
           </div>
-          <div className="mt-4 grid gap-2 border-t border-line pt-4">
-            {user ? (
-              <Link
-                href="/dashboard"
-                onClick={() => setMobileOpen(false)}
-                className="iv-btn iv-btn-fill justify-center py-3 text-[14px]"
-              >
-                <span>Dashboard</span>
-                <span className="iv-arw relative z-[2]">→</span>
-              </Link>
-            ) : (
-              <>
-                <Link
-                  href="/login"
-                  onClick={() => setMobileOpen(false)}
-                  className="py-2 text-center font-jost text-[15px] text-ink/70"
-                >
-                  Log in
+          <ul className="shell mt-6 grid gap-1">
+            {LINKS.map((link, i) => (
+              <li key={link.label} className="rise-in" style={{ ["--delay" as string]: `${0.04 * i}s` }}>
+                <Link href={link.href} onClick={() => setOpen(false)} className="display block border-b border-line py-4 text-[34px]">
+                  {link.label}
                 </Link>
-                <Link
-                  href="/register"
-                  onClick={() => setMobileOpen(false)}
-                  className="iv-btn iv-btn-fill justify-center py-3 text-[14px]"
-                >
-                  <span>Create your page</span>
-                  <span className="iv-arw relative z-[2]">→</span>
-                </Link>
-              </>
-            )}
+              </li>
+            ))}
+          </ul>
+          <div className="shell mt-auto grid gap-3 pb-10">
+            <Link href="/create" onClick={() => setOpen(false)} className="btn w-full">
+              Create Your Invitation <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+            <Link href={user ? "/dashboard" : "/login"} onClick={() => setOpen(false)} className="btn btn-outline w-full">
+              {user ? "Dashboard" : "Log In"}
+            </Link>
           </div>
         </div>
       )}

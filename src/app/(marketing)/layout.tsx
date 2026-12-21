@@ -5,7 +5,7 @@ export default function MarketingLayout({ children }: { children: React.ReactNod
   return (
     <>
       <Navbar />
-      <main className="flex-1 overflow-x-clip pt-[74px]">{children}</main>
+      <main id="main" className="flex-1 overflow-x-clip">{children}</main>
       <Footer />
     </>
   );

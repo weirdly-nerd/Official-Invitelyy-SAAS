@@ -9,6 +9,8 @@ interface User {
   phone?: string;
   plan: string;
   planExpiresAt?: string;
+  role?: "user" | "admin";
+  isAdmin?: boolean;
 }
 
 interface AuthContextType {
@@ -28,16 +30,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const refreshTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const scheduleTokenRefresh = useCallback(() => {
-    if (refreshTimerRef.current) clearTimeout(refreshTimerRef.current);
-    // Refresh 5 minutes before the 1-hour expiry
-    refreshTimerRef.current = setTimeout(async () => {
-      try {
-        const res = await fetch("/api/auth/refresh", { method: "POST" });
-        if (res.ok) {
-          scheduleTokenRefresh();
+    // Refresh 5 minutes before the 1-hour expiry, then keep refreshing.
+    const tick = () => {
+      if (refreshTimerRef.current) clearTimeout(refreshTimerRef.current);
+      refreshTimerRef.current = setTimeout(async () => {
+        try {
+          const res = await fetch("/api/auth/refresh", { method: "POST" });
+          if (res.ok) tick();
+        } catch (err: unknown) {
+          console.warn("[auth] token refresh failed", err);
         }
-      } catch {}
-    }, 55 * 60 * 1000);
+      }, 55 * 60 * 1000);
+    };
+    tick();
   }, []);
 
   const refreshUser = useCallback(async () => {
@@ -64,8 +69,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [scheduleTokenRefresh]);
 
   useEffect(() => {
-    refreshUser();
+    const first = setTimeout(() => void refreshUser(), 0);
     return () => {
+      clearTimeout(first);
       if (refreshTimerRef.current) clearTimeout(refreshTimerRef.current);
     };
   }, [refreshUser]);

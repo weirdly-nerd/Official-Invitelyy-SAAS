@@ -13,7 +13,9 @@ export async function POST(req: NextRequest) {
     .update(body)
     .digest("hex");
 
-  if (expected !== signature) {
+  const a = Buffer.from(expected);
+  const b = Buffer.from(signature);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }
 
@@ -32,13 +34,11 @@ export async function POST(req: NextRequest) {
           planExpiresAt: new Date(Date.now() + months * 30 * 24 * 60 * 60 * 1000),
         });
       } else if (notes.invitationId) {
-        await Invitation.findByIdAndUpdate(notes.invitationId, {
-          status: "live",
-          paidAmount: payment.amount / 100,
-          paymentId: payment.id,
-          publishedAt: new Date(),
-          expiresAt: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
-        });
+        // Payment unlocks publishing; the couple still chooses their link.
+        await Invitation.findOneAndUpdate(
+          { _id: notes.invitationId, userId: notes.userId },
+          { paidAmount: payment.amount / 100, paymentId: payment.id }
+        );
       }
     } catch (err) {
       console.error("Webhook processing error:", err);

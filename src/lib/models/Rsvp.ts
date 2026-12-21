@@ -8,6 +8,7 @@ export interface IRsvp extends Document {
   attending: "yes" | "no" | "maybe";
   guestCount: number;
   message?: string;
+  dietary?: string;
   createdAt: Date;
 }
 
@@ -20,6 +21,7 @@ const RsvpSchema = new Schema<IRsvp>(
     attending: { type: String, enum: ["yes", "no", "maybe"], required: true },
     guestCount: { type: Number, default: 1, min: 1 },
     message: { type: String },
+    dietary: { type: String },
   },
   { timestamps: true }
 );

@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import Invitation from "@/lib/models/Invitation";
 import Wish from "@/lib/models/Wish";
+import { limitOrNull } from "@/lib/api";
+import { clientIp } from "@/lib/rate-limit";
 
 export async function GET(
   _req: NextRequest,
@@ -43,10 +45,12 @@ export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
 ) {
+  const limited = limitOrNull(`wish:${clientIp(req)}`, 10, 10 * 60 * 1000);
+  if (limited) return limited;
   try {
     await connectDB();
     const { slug } = await params;
-    const body = await req.json();
+    const body = (await req.json().catch(() => ({}))) as { name?: unknown; message?: unknown; relation?: unknown };
 
     const invitation = await Invitation.findOne({
       slug: slug.toLowerCase(),
@@ -59,8 +63,8 @@ export async function POST(
       );
     }
 
-    const name = String(body.name || "").trim();
-    const message = String(body.message || "").trim();
+    const name = String(body.name || "").trim().slice(0, 80);
+    const message = String(body.message || "").trim().slice(0, 600);
     if (!name || !message) {
       return NextResponse.json(
         { error: "Name and message are required" },
@@ -80,7 +84,7 @@ export async function POST(
           id: wish._id.toString(),
           name: wish.name,
           message: wish.message,
-          relation: body.relation || "Well-Wisher",
+          relation: typeof body.relation === "string" ? body.relation.slice(0, 40) : "Well-Wisher",
           blessings: 0,
         },
       },
