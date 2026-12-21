@@ -68,15 +68,15 @@ export default function PersonalizationShowcase({ template }: ShowcaseProps) {
   return (
     <section aria-labelledby="personalize-title" className="section bg-beige/70">
       <div className="shell">
-        <Reveal className="max-w-[720px]">
+        <Reveal className="max-w-[680px]">
           <p className="eyebrow">Personalization</p>
-          <h2 id="personalize-title" className="display mt-5 text-[clamp(40px,5.2vw,68px)]">
+          <h2 id="personalize-title" className="display mt-3.5 text-[clamp(32px,4vw,52px)]">
             Every little detail, just the way you imagined.
           </h2>
-          <p className="lede mt-5">Try it here — this is the real editor in miniature. Change anything and watch the card follow.</p>
+          <p className="lede mt-4">Try it here — this is the real editor in miniature. Change anything and watch the card follow.</p>
         </Reveal>
 
-        <div className="mt-14 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-14">
+        <div className="mt-12 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
           <form className="card grid gap-6 p-6 sm:p-8" onSubmit={(e) => e.preventDefault()} aria-label="Customise the sample invitation">
             <fieldset className="grid gap-4 sm:grid-cols-2">
               <legend className="eyebrow mb-3">The couple</legend>
@@ -112,11 +112,11 @@ export default function PersonalizationShowcase({ template }: ShowcaseProps) {
                     onClick={() => setPhoto(src)}
                     aria-pressed={photo === src}
                     aria-label={i < PHOTOS.length ? `Sample photograph ${i + 1}` : "Your photograph"}
-                    className="h-14 w-14 overflow-hidden rounded-full bg-cover bg-center ring-offset-2 ring-offset-cream transition aria-pressed:ring-2 aria-pressed:ring-espresso"
+                    className="h-12 w-12 overflow-hidden rounded-full bg-cover bg-center ring-offset-2 ring-offset-cream transition duration-200 active:scale-95 aria-pressed:ring-2 aria-pressed:ring-espresso"
                     style={{ backgroundImage: `url(${src})` }}
                   />
                 ))}
-                <label className="flex h-14 cursor-pointer items-center gap-2 rounded-full border border-dashed px-4 text-[13px] text-charcoal transition hover:border-espresso hover:text-espresso" style={{ borderColor: "var(--line-strong)" }}>
+                <label className="flex h-12 cursor-pointer items-center gap-2 rounded-full border border-dashed px-4 text-[13px] text-charcoal transition duration-200 active:scale-[0.98] hover:border-espresso hover:text-espresso" style={{ borderColor: "var(--line-strong)" }}>
                   <ImagePlus size={16} aria-hidden="true" /> Upload yours
                   <input type="file" accept="image/*" className="sr-only" onChange={onUpload} />
                 </label>
@@ -134,7 +134,7 @@ export default function PersonalizationShowcase({ template }: ShowcaseProps) {
                       type="button"
                       onClick={() => setFont(f)}
                       aria-pressed={font === f}
-                      className="rounded-[10px] border border-line px-3 py-2 text-left text-[17px] transition hover:border-espresso aria-pressed:border-espresso aria-pressed:bg-ivory"
+                      className="min-h-[44px] rounded-[11px] border border-line px-3 py-2 text-left text-[17px] transition duration-200 active:scale-[0.98] hover:border-espresso aria-pressed:border-espresso aria-pressed:bg-ivory"
                       style={{ fontFamily: FONT_STACKS[f] }}
                     >
                       {FONT_LABELS[f].split(" ")[0]}
@@ -153,7 +153,7 @@ export default function PersonalizationShowcase({ template }: ShowcaseProps) {
                       aria-pressed={palette === k}
                       aria-label={PALETTE_PRESETS[k].label}
                       title={PALETTE_PRESETS[k].label}
-                      className="grid h-11 w-11 place-items-center rounded-full border border-line ring-offset-2 ring-offset-cream transition aria-pressed:ring-2 aria-pressed:ring-espresso"
+                      className="grid h-11 w-11 place-items-center rounded-full border border-line ring-offset-2 ring-offset-cream transition duration-200 active:scale-95 aria-pressed:ring-2 aria-pressed:ring-espresso"
                       style={{ background: PALETTE_PRESETS[k].colors.background }}
                     >
                       <span className="h-4 w-4 rounded-full" style={{ background: PALETTE_PRESETS[k].colors.accent }} />

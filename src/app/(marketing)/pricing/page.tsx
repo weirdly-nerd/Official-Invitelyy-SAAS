@@ -31,15 +31,15 @@ export default async function PricingPage() {
       <section className="shell grid gap-14 pb-28 pt-[150px] lg:grid-cols-[1fr_440px] lg:items-start">
         <div>
           <p className="eyebrow">Pricing</p>
-          <h1 className="display mt-5 max-w-[640px] text-[clamp(46px,6vw,84px)]">One invitation. One simple price.</h1>
-          <p className="lede mt-6 max-w-[520px]">
+          <h1 className="display mt-4 max-w-[600px] text-[clamp(38px,5vw,64px)] tracking-[-0.03em]">One invitation. One simple price.</h1>
+          <p className="lede mt-5 max-w-[520px]">
             Design and preview for free, as long as you like. You only pay when you&apos;re ready to publish and share your link — once, with no subscription.
           </p>
         </div>
-        <div className="stationery rounded-[18px] bg-cream p-9">
-          <p className="font-serif text-[24px]">Single invitation</p>
-          <p className="mt-5 flex items-baseline gap-2">
-            <span className="font-serif text-[68px] leading-none text-espresso">{requirePaymentToPublish ? `₹${priceInr.toLocaleString("en-IN")}` : "Free"}</span>
+        <div className="stationery rounded-[20px] border border-line bg-cream p-8 sm:p-9">
+          <p className="font-sans text-[19px] font-semibold tracking-[-0.015em] text-espresso">Single invitation</p>
+          <p className="mt-4 flex items-baseline gap-2">
+            <span className="font-sans text-[52px] font-semibold leading-none tracking-[-0.03em] tabular-nums text-espresso">{requirePaymentToPublish ? `₹${priceInr.toLocaleString("en-IN")}` : "Free"}</span>
             {requirePaymentToPublish && <span className="text-[14px] text-charcoal">one-time, per invitation</span>}
           </p>
           <p className="mt-2 text-[13px] text-charcoal">Same price for every design. Secure payment by Razorpay.</p>

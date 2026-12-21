@@ -98,12 +98,12 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       )}
 
       <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-ivory/92 px-4 backdrop-blur-md md:hidden">
-          <button type="button" className="grid h-10 w-10 place-items-center rounded-full hover:bg-beige" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}>
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-line bg-ivory/84 px-4 backdrop-blur-xl backdrop-saturate-150 md:hidden">
+          <button type="button" className="grid h-11 w-11 place-items-center rounded-full transition active:scale-95 hover:bg-beige" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}>
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
           <Wordmark />
-          <Link href="/create" className="grid h-10 w-10 place-items-center rounded-full bg-espresso text-ivory" aria-label="Create new invitation">
+          <Link href="/create" className="grid h-11 w-11 place-items-center rounded-full bg-espresso text-ivory transition active:scale-95" aria-label="Create new invitation">
             <Plus size={17} />
           </Link>
         </header>

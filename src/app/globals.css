@@ -20,17 +20,17 @@
   --gold: #b49a70;
   --charcoal: #55504b;
 
-  --line: rgba(53, 43, 39, 0.12);
-  --line-strong: rgba(53, 43, 39, 0.22);
+  --line: rgba(53, 43, 39, 0.1);
+  --line-strong: rgba(53, 43, 39, 0.19);
   --muted: rgba(53, 43, 39, 0.64);
 
-  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur: 0.5s;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.28s;
 
-  --shadow-paper: 0 1px 1px rgba(53, 43, 39, 0.04), 0 10px 24px -12px rgba(53, 43, 39, 0.22),
-    0 30px 60px -30px rgba(53, 43, 39, 0.28);
-  --shadow-soft: 0 1px 2px rgba(53, 43, 39, 0.05), 0 12px 30px -18px rgba(53, 43, 39, 0.25);
+  --shadow-paper: 0 1px 2px rgba(53, 43, 39, 0.04), 0 10px 26px -12px rgba(53, 43, 39, 0.18),
+    0 28px 56px -28px rgba(53, 43, 39, 0.22);
+  --shadow-soft: 0 1px 2px rgba(53, 43, 39, 0.04), 0 10px 28px -16px rgba(53, 43, 39, 0.18);
 
   /* Legacy aliases, used by dashboard/auth/policy pages */
   --iv-ink: var(--espresso);
@@ -72,12 +72,12 @@
   --color-card-border: var(--line);
   --color-accent: var(--gold);
 
-  --font-sans: var(--font-manrope), "DM Sans", system-ui, sans-serif;
-  --font-serif: var(--font-cormorant), "Playfair Display", Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-manrope), system-ui, sans-serif;
+  --font-serif: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-manrope), system-ui, sans-serif;
   --font-script: var(--font-pinyon), "Great Vibes", cursive;
   /* legacy font utilities */
-  --font-jost: var(--font-manrope), system-ui, sans-serif;
-  --font-marcellus: var(--font-cormorant), Georgia, serif;
+  --font-jost: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-manrope), system-ui, sans-serif;
+  --font-marcellus: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-manrope), system-ui, sans-serif;
   --font-italianno: var(--font-pinyon), cursive;
 
   --ease-soft: var(--ease);
@@ -92,7 +92,9 @@ html {
 body {
   background: var(--ivory);
   color: var(--espresso);
-  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-manrope), system-ui, sans-serif;
+  font-feature-settings: "kern" 1, "liga" 1;
+  -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
@@ -127,29 +129,30 @@ body {
   }
 
   .section {
-    padding-block: clamp(80px, 11vw, 160px);
+    padding-block: clamp(64px, 8.5vw, 128px);
   }
 
-  /* Type */
+  /* Type — Apple HIG SF Pro scale & weight hierarchy */
   .eyebrow {
-    font-family: var(--font-manrope), sans-serif;
-    font-size: 11px;
+    font-family: var(--font-sans);
+    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.28em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--gold);
   }
 
   .display {
-    font-family: var(--font-cormorant), Georgia, serif;
-    font-weight: 400;
-    line-height: 1.02;
-    letter-spacing: -0.015em;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", var(--font-manrope), system-ui, sans-serif;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.028em;
   }
 
   .lede {
-    font-size: clamp(16px, 1.25vw, 18px);
-    line-height: 1.7;
+    font-size: clamp(17px, 1.35vw, 19px);
+    line-height: 1.55;
+    letter-spacing: -0.01em;
     color: var(--muted);
   }
 
@@ -167,30 +170,30 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    min-height: 48px;
-    padding: 0 26px;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 22px;
     border-radius: 999px;
     font-family: var(--font-manrope), sans-serif;
     font-size: 14px;
     font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.005em;
     color: var(--btn-fg);
     background: var(--btn-bg);
     border: 1px solid transparent;
     transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease),
-      border-color var(--dur) var(--ease), transform 0.2s var(--ease), box-shadow var(--dur) var(--ease);
+      border-color var(--dur) var(--ease), transform 0.18s var(--ease-out), box-shadow var(--dur) var(--ease);
     cursor: pointer;
     white-space: nowrap;
   }
 
   .btn:hover {
     background: #241c19;
-    box-shadow: 0 10px 24px -14px rgba(53, 43, 39, 0.6);
+    box-shadow: 0 8px 20px -12px rgba(53, 43, 39, 0.45);
   }
 
   .btn:active {
-    transform: translateY(1px) scale(0.985);
+    transform: scale(0.975);
   }
 
   .btn:disabled,
@@ -279,9 +282,9 @@ body {
   .label {
     display: block;
     margin-bottom: 6px;
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
     color: var(--charcoal);
   }
 
@@ -289,7 +292,8 @@ body {
   .card {
     background: var(--cream);
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: 20px;
+    box-shadow: inset 0 1px 0 rgba(255, 254, 250, 0.7), var(--shadow-soft);
   }
 
   .stationery {

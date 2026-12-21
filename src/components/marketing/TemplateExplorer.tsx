@@ -50,7 +50,7 @@ export default function TemplateExplorer({ templates, categories, initialCategor
             type="button"
             onClick={() => choose(c.slug)}
             aria-pressed={category === c.slug}
-            className="shrink-0 rounded-full border border-line-strong px-4 py-2 text-[13px] font-medium text-charcoal transition hover:border-espresso hover:text-espresso aria-pressed:border-espresso aria-pressed:bg-espresso aria-pressed:text-ivory"
+            className="min-h-[40px] shrink-0 rounded-full border border-line-strong px-4 py-2 text-[13px] font-medium text-charcoal transition duration-200 active:scale-[0.97] hover:border-espresso hover:text-espresso aria-pressed:border-espresso aria-pressed:bg-espresso aria-pressed:text-ivory"
             style={{ borderColor: category === c.slug ? undefined : "var(--line-strong)" }}
           >
             {c.name}
@@ -65,23 +65,23 @@ export default function TemplateExplorer({ templates, categories, initialCategor
       {shown.length === 0 ? (
         <p className="mt-16 text-center text-charcoal">No designs in this category yet — try another.</p>
       ) : (
-        <ul className="mt-10 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 lg:[&>li:nth-child(3n+2)]:translate-y-14">
+        <ul className="mt-9 grid grid-cols-1 gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
           {shown.map((t, i) => {
             const selected = selectedId === t.id;
             return (
-              <li key={t.id} className="rise-in" style={{ ["--delay" as string]: `${Math.min(i, 6) * 0.06}s` }}>
+              <li key={t.id} className="rise-in" style={{ ["--delay" as string]: `${Math.min(i, 6) * 0.05}s` }}>
                 <article className="group">
                   <div
-                    className={`stationery relative overflow-hidden rounded-[6px] bg-cream transition-[box-shadow,transform] duration-500 group-hover:-translate-y-1 ${
+                    className={`stationery relative overflow-hidden rounded-[12px] bg-cream ring-1 ring-inset ring-espresso/8 transition-[box-shadow,transform] duration-300 ease-out group-hover:-translate-y-0.5 ${
                       selected ? "ring-2 ring-espresso ring-offset-4 ring-offset-ivory" : ""
                     }`}
                   >
-                    <div className="transition-transform duration-[900ms] ease-[var(--ease-out)] group-hover:scale-[1.035]">
+                    <div className="transition-transform duration-500 ease-out group-hover:scale-[1.02]">
                       <TemplateCover template={t} />
                     </div>
-                    <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[rgba(36,28,25,.72)] via-[rgba(36,28,25,.12)] to-transparent p-5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true">
-                      <p className="text-[11px] uppercase tracking-[0.22em] text-champagne">{nameOf(t.categories[0])}</p>
-                      <p className="display mt-1 text-[28px] text-ivory">{t.name}</p>
+                    <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[rgba(36,28,25,.68)] via-[rgba(36,28,25,.10)] to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100" aria-hidden="true">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.06em] text-champagne">{nameOf(t.categories[0])}</p>
+                      <p className="display mt-1 text-[22px] text-ivory">{t.name}</p>
                       <div className="mt-4 flex gap-2">
                         <button type="button" tabIndex={-1} onClick={() => setPreviewId(t.id)} className="btn btn-light btn-sm">
                           <Eye size={14} aria-hidden="true" /> Preview
@@ -100,11 +100,11 @@ export default function TemplateExplorer({ templates, categories, initialCategor
                     </div>
                     {t.isNew && <span className="absolute left-4 top-4 rounded-full bg-cream px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.18em]">New</span>}
                   </div>
-                  <div className="mt-5 flex items-start justify-between gap-4">
+                  <div className="mt-4 flex items-start justify-between gap-4">
                     <div>
-                      <h3 className="display text-[26px]">{t.name}</h3>
-                      <p className="mt-1 text-[12px] uppercase tracking-[0.18em] text-gold">{nameOf(t.categories[0])}</p>
-                      <p className="mt-2 text-[14px] leading-relaxed text-charcoal">{t.descriptor}</p>
+                      <h3 className="display text-[21px] tracking-[-0.02em]">{t.name}</h3>
+                      <p className="mt-1 text-[11.5px] font-semibold uppercase tracking-[0.06em] text-gold">{nameOf(t.categories[0])}</p>
+                      <p className="mt-1.5 text-[14px] leading-[1.5] text-charcoal">{t.descriptor}</p>
                     </div>
                   </div>
                   <div className="mt-4 flex flex-wrap gap-2">

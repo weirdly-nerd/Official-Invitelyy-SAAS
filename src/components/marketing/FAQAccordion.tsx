@@ -24,11 +24,11 @@ export default function FAQAccordion({ faqs }: { faqs: FaqItem[] }) {
                 aria-expanded={isOpen}
                 aria-controls={panel}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="group flex w-full items-center justify-between gap-6 py-6 text-left"
+                className="group flex min-h-[44px] w-full items-center justify-between gap-6 py-5 text-left"
               >
-                <span className="font-serif text-[clamp(20px,2.2vw,25px)] leading-snug text-espresso transition-colors group-hover:text-gold">{faq.q}</span>
+                <span className="font-sans text-[18px] font-semibold leading-snug tracking-[-0.015em] text-espresso transition-colors duration-200 group-hover:text-gold sm:text-[20px]">{faq.q}</span>
                 <span
-                  className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line transition-[transform,background-color,color] duration-500 ${
+                  className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line transition-[transform,background-color,color] duration-300 ease-out group-active:scale-95 ${
                     isOpen ? "rotate-45 bg-espresso text-ivory" : "text-charcoal group-hover:border-espresso"
                   }`}
                   aria-hidden="true"
@@ -41,11 +41,11 @@ export default function FAQAccordion({ faqs }: { faqs: FaqItem[] }) {
               id={panel}
               role="region"
               aria-labelledby={btn}
-              className="grid transition-[grid-template-rows] duration-500 ease-[var(--ease)]"
+              className="grid transition-[grid-template-rows] duration-300 ease-[var(--ease)]"
               style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
             >
               <div className="overflow-hidden" inert={!isOpen}>
-                <p className="max-w-[64ch] pb-7 pr-12 text-[15.5px] leading-[1.75] text-charcoal">{faq.a}</p>
+                <p className="max-w-[64ch] pb-6 pr-12 text-[15px] leading-[1.75] text-charcoal">{faq.a}</p>
               </div>
             </div>
           </div>

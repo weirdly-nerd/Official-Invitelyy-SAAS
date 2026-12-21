@@ -21,7 +21,7 @@ async function safely<T>(fallback: T, run: () => Promise<T>): Promise<T> {
   } catch (err: unknown) {
     if (Date.now() - lastWarned > 60_000) {
       lastWarned = Date.now();
-      console.error("[repository] database unavailable, using built-in data:", err instanceof Error ? err.message : err);
+      console.warn("[repository] database unavailable, using built-in data:", err instanceof Error ? err.message : err);
     }
     return fallback;
   }

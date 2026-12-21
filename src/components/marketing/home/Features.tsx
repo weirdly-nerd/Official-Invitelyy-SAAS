@@ -18,7 +18,7 @@ const FEATURES: Feature[] = [
     detail: (
       <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Some of the designs">
         {["The Ivory Affair", "Garden of Forever", "The Royal Invitation", "Sunset in Udaipur", "The Minimal Chapter"].map((n) => (
-          <li key={n} className="rounded-full border border-line bg-ivory px-3 py-1 font-serif text-[14px] italic text-charcoal">
+          <li key={n} className="rounded-full border border-line bg-ivory px-3 py-1 font-sans text-[12.5px] font-medium text-charcoal">
             {n}
           </li>
         ))}
@@ -33,11 +33,11 @@ const FEATURES: Feature[] = [
     title: "Live Countdown",
     body: "Build excitement as your special day approaches.",
     detail: (
-      <p className="mt-5 flex items-baseline gap-3 font-serif text-espresso" aria-hidden="true">
-        <span className="text-[34px] leading-none">54</span>
-        <span className="text-[11px] uppercase tracking-[0.2em] text-charcoal">days</span>
-        <span className="text-[34px] leading-none">06</span>
-        <span className="text-[11px] uppercase tracking-[0.2em] text-charcoal">hrs</span>
+      <p className="mt-5 flex items-baseline gap-2 font-sans text-espresso tabular-nums" aria-hidden="true">
+        <span className="text-[32px] font-semibold leading-none tracking-[-0.03em]">54</span>
+        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-charcoal">days</span>
+        <span className="ml-2 text-[32px] font-semibold leading-none tracking-[-0.03em]">06</span>
+        <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-charcoal">hrs</span>
       </p>
     ),
   },
@@ -54,36 +54,36 @@ const FEATURES: Feature[] = [
       </div>
     ),
   },
-  { icon: Link2, title: "One Shareable Link", body: "Share your complete wedding invitation anywhere." },
-  { icon: Smartphone, title: "Mobile First", body: "An invitation that looks beautiful on every screen." },
+  { icon: Link2, title: "One Shareable Link", body: "Share your complete wedding invitation anywhere.", wide: true },
+  { icon: Smartphone, title: "Mobile First", body: "An invitation that looks beautiful on every screen.", wide: true },
 ];
 
 export default function Features() {
   return (
     <section id="features" aria-labelledby="features-title" className="section scroll-mt-20 bg-cream">
       <div className="shell">
-        <Reveal className="mx-auto max-w-[760px] text-center">
+        <Reveal className="mx-auto max-w-[680px] text-center">
           <p className="eyebrow">Features</p>
-          <h2 id="features-title" className="display mt-5 text-[clamp(40px,5.2vw,68px)]">
+          <h2 id="features-title" className="display mt-3.5 text-[clamp(32px,4vw,52px)]">
             Everything your celebration needs, in one place.
           </h2>
         </Reveal>
-        <ul className="mt-16 grid overflow-hidden rounded-[22px] border border-line sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-12 grid overflow-hidden rounded-[20px] border border-line bg-cream sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map(({ icon: Icon, title, body, detail, wide }, i) => (
             <Reveal
               as="li"
               key={title}
-              delay={(i % 4) * 0.06}
-              className={`group -mb-px -mr-px border-b border-r border-line p-8 transition-colors duration-500 hover:bg-ivory ${wide ? "lg:col-span-2" : ""}`}
+              delay={(i % 4) * 0.05}
+              className={`group -mb-px -mr-px border-b border-r border-line bg-cream p-7 transition-colors duration-300 hover:bg-ivory sm:p-8 ${wide ? "lg:col-span-2" : ""}`}
             >
               <div className="flex items-start justify-between">
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-beige text-espresso transition-colors duration-500 group-hover:bg-espresso group-hover:text-ivory">
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-beige text-espresso transition-[background-color,color,transform] duration-300 group-hover:scale-[1.04] group-hover:bg-espresso group-hover:text-ivory">
                   <Icon size={18} strokeWidth={1.6} aria-hidden="true" />
                 </span>
-                <span className="font-serif text-[15px] text-gold">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-sans text-[13px] font-semibold tabular-nums text-gold">{String(i + 1).padStart(2, "0")}</span>
               </div>
-              <h3 className="display mt-7 text-[27px]">{title}</h3>
-              <p className="mt-2.5 max-w-[42ch] text-[14.5px] leading-relaxed text-charcoal">{body}</p>
+              <h3 className="display mt-5 text-[21px] tracking-[-0.02em]">{title}</h3>
+              <p className="mt-1.5 max-w-[42ch] text-[15px] leading-[1.55] text-charcoal">{body}</p>
               {detail}
             </Reveal>
           ))}

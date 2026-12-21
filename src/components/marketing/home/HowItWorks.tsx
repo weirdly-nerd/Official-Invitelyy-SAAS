@@ -97,7 +97,7 @@ export default function HowItWorks({ templates }: HowItWorksProps) {
         <Reveal className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <p className="eyebrow">How it works</p>
-            <h2 id="how-title" className="display mt-5 max-w-[760px] text-[clamp(40px,5.2vw,68px)]">
+            <h2 id="how-title" className="display mt-3.5 max-w-[680px] text-[clamp(32px,4vw,52px)]">
               Three little steps. One beautiful invitation.
             </h2>
           </div>
@@ -106,17 +106,17 @@ export default function HowItWorks({ templates }: HowItWorksProps) {
           </Link>
         </Reveal>
 
-        <ol className="mt-16 grid gap-6 lg:grid-cols-3">
+        <ol className="mt-12 grid gap-6 lg:grid-cols-3">
           {steps.map((s, i) => (
-            <Reveal as="li" key={s.n} delay={i * 0.1} className={i === 1 ? "lg:mt-12" : ""}>
-              <article className="group h-full overflow-hidden rounded-[18px] border border-line bg-cream transition-[transform,box-shadow] duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-paper)]">
-                <div className={`${s.tone} overflow-hidden`}>
-                  <div className="transition-transform duration-700 group-hover:scale-[1.02]">{s.visual}</div>
+            <Reveal as="li" key={s.n} delay={i * 0.08}>
+              <article className="group flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-cream transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[var(--shadow-paper)]">
+                <div className={`${s.tone} overflow-hidden border-b border-line/60`}>
+                  <div className="transition-transform duration-500 ease-out group-hover:scale-[1.018]">{s.visual}</div>
                 </div>
-                <div className="p-7">
-                  <p className="font-serif text-[64px] leading-none text-gold/80">{s.n}</p>
-                  <h3 className="display mt-3 text-[30px]">{s.title}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-charcoal">{s.body}</p>
+                <div className="flex-1 p-6 sm:p-7">
+                  <p className="font-sans text-[13px] font-semibold tabular-nums tracking-[0.06em] text-gold">{s.n}</p>
+                  <h3 className="display mt-2 text-[22px] tracking-[-0.02em]">{s.title}</h3>
+                  <p className="mt-2 text-[15px] leading-[1.55] text-charcoal">{s.body}</p>
                 </div>
               </article>
             </Reveal>

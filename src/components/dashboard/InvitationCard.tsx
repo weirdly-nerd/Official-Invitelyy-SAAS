@@ -65,16 +65,16 @@ export default function InvitationCard({ invitation: inv, template, busy, onActi
   const item = "flex w-full items-center gap-2.5 rounded-[8px] px-3 py-2 text-left text-[13.5px] text-espresso hover:bg-beige";
 
   return (
-    <article className={`group flex flex-col overflow-hidden rounded-[16px] border border-line bg-cream transition ${busy ? "opacity-60" : ""}`} aria-busy={busy}>
+    <article className={`group flex flex-col overflow-hidden rounded-[20px] border border-line bg-cream transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[var(--shadow-soft)] ${busy ? "opacity-60" : ""}`} aria-busy={busy}>
       <Link href={`/create?id=${inv._id}&step=couple`} className="relative block overflow-hidden border-b border-line bg-beige" tabIndex={-1} aria-hidden="true">
-        <div className="mx-auto w-[62%] translate-y-6 overflow-hidden rounded-t-[4px] shadow-[0_20px_40px_-24px_rgba(36,28,25,.5)] transition-transform duration-500 group-hover:translate-y-4">
+        <div className="mx-auto w-[62%] translate-y-6 overflow-hidden rounded-t-[4px] shadow-[0_20px_40px_-24px_rgba(36,28,25,.5)] transition-transform duration-300 ease-out group-hover:translate-y-4">
           {cover}
         </div>
       </Link>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="display truncate text-[25px]">{names}</h3>
+            <h3 className="display truncate text-[21px] tracking-[-0.02em]">{names}</h3>
             <p className="mt-0.5 text-[13px] text-charcoal">{formatLongDate(inv.weddingDate) || "Date to be added"}</p>
           </div>
           <span className={`shrink-0 rounded-full px-2.5 py-1 text-[11.5px] font-semibold ${status.cls}`}>{status.label}</span>
@@ -122,7 +122,7 @@ export default function InvitationCard({ invitation: inv, template, busy, onActi
           <div className="relative ml-auto" ref={menuRef}>
             <button
               type="button"
-              className="grid h-9 w-9 place-items-center rounded-full text-charcoal hover:bg-beige"
+              className="grid h-10 w-10 place-items-center rounded-full text-charcoal transition active:scale-95 hover:bg-beige"
               aria-label={`More actions for ${names}`}
               aria-expanded={menu}
               aria-haspopup="menu"

@@ -22,8 +22,8 @@ export default async function TemplatesPage({ searchParams }: Props) {
       <BotanicalSprig flip className="pointer-events-none absolute -right-10 top-20 hidden w-[220px] text-sage/50 lg:block" />
       <section className="shell pb-[clamp(100px,12vw,160px)] pt-[150px]">
         <p className="eyebrow">The collection · {templates.length} designs</p>
-        <h1 className="display mt-5 max-w-[860px] text-[clamp(46px,6.6vw,92px)]">Find the one that feels like you.</h1>
-        <p className="lede mt-6 max-w-[560px]">
+        <h1 className="display mt-4 max-w-[780px] text-[clamp(38px,5.2vw,66px)] tracking-[-0.03em]">Find the one that feels like you.</h1>
+        <p className="lede mt-5 max-w-[560px]">
           From timeless traditions to contemporary celebrations, discover a design for your kind of love. Every design is a complete, scrolling invitation —
           preview it on a phone before you choose.
         </p>

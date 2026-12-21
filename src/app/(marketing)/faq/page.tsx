@@ -20,7 +20,7 @@ export default function FaqPage() {
     <div className="paper">
       <section className="shell-narrow pb-28 pt-[150px]">
         <p className="eyebrow">FAQ</p>
-        <h1 className="display mt-5 text-[clamp(46px,6vw,80px)]">Questions, before the celebrations?</h1>
+        <h1 className="display mt-4 text-[clamp(36px,5vw,60px)] tracking-[-0.03em]">Questions, before the celebrations?</h1>
         <p className="lede mt-5 max-w-[520px]">
           Still wondering about something?{" "}
           <Link href="/contact" className="text-espresso underline underline-offset-4">

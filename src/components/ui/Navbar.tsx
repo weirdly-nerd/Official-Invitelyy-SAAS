@@ -43,8 +43,8 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,padding] duration-500 ${
-        compact ? "border-line bg-ivory/92 py-2.5 backdrop-blur-[6px]" : "border-transparent py-5"
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,padding] duration-300 ${
+        compact ? "border-line bg-ivory/82 py-2.5 backdrop-blur-xl backdrop-saturate-150" : "border-transparent py-4 sm:py-5"
       }`}
     >
       <nav aria-label="Main" className="shell flex items-center justify-between gap-6">
@@ -83,7 +83,7 @@ export default function Navbar() {
             aria-label="Open menu"
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="grid h-10 w-10 place-items-center rounded-full text-espresso transition hover:bg-beige"
+            className="grid h-11 w-11 place-items-center rounded-full text-espresso transition active:scale-95 hover:bg-beige"
           >
             <Menu size={21} />
           </button>
@@ -92,22 +92,22 @@ export default function Navbar() {
 
       {open && (
         <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" className="fade-in paper fixed inset-0 z-[60] flex flex-col lg:hidden">
-          <div className="shell flex items-center justify-between py-5">
+          <div className="shell flex items-center justify-between py-4">
             <Wordmark />
-            <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-10 w-10 place-items-center rounded-full hover:bg-beige">
+            <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="grid h-11 w-11 place-items-center rounded-full transition active:scale-95 hover:bg-beige">
               <X size={21} />
             </button>
           </div>
-          <ul className="shell mt-6 grid gap-1">
+          <ul className="shell mt-4 grid gap-0.5">
             {LINKS.map((link, i) => (
               <li key={link.label} className="rise-in" style={{ ["--delay" as string]: `${0.04 * i}s` }}>
-                <Link href={link.href} onClick={() => setOpen(false)} className="display block border-b border-line py-4 text-[34px]">
+                <Link href={link.href} onClick={() => setOpen(false)} className="display block border-b border-line py-4 text-[32px] transition-opacity active:opacity-60">
                   {link.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="shell mt-auto grid gap-3 pb-10">
+          <div className="shell mt-auto grid gap-3 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
             <Link href="/create" onClick={() => setOpen(false)} className="btn w-full">
               Create Your Invitation <ArrowRight size={15} aria-hidden="true" />
             </Link>

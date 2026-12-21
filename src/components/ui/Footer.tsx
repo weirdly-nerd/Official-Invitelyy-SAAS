@@ -60,14 +60,14 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="border-t border-line bg-beige/60">
-      <div className="shell grid gap-14 py-20 md:grid-cols-[1.3fr_2fr]">
+    <footer className="border-t border-line bg-beige/60 pb-[env(safe-area-inset-bottom)]">
+      <div className="shell grid gap-12 py-16 md:grid-cols-[1.3fr_2fr]">
         <div className="max-w-[340px]">
           <Wordmark />
-          <p className="mt-5 text-[14.5px] leading-relaxed text-charcoal">
+          <p className="mt-4 text-[14.5px] leading-relaxed text-charcoal">
             A digital wedding stationery studio. Beautiful invitations, made personal, shared with everyone you love in a single link.
           </p>
-          <ul className="mt-6 flex gap-2">
+          <ul className="mt-6 flex gap-2.5">
             {social.map((s) => (
               <li key={s.label}>
                 <a
@@ -75,7 +75,7 @@ export default function Footer() {
                   aria-label={s.label}
                   target={s.href.startsWith("http") ? "_blank" : undefined}
                   rel={s.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-line-strong text-charcoal transition hover:border-espresso hover:bg-espresso hover:text-ivory"
+                  className="grid h-11 w-11 place-items-center rounded-full border border-line-strong text-charcoal transition duration-200 active:scale-95 hover:border-espresso hover:bg-espresso hover:text-ivory"
                   style={{ borderColor: "var(--line-strong)" }}
                 >
                   {s.icon}
@@ -103,7 +103,7 @@ export default function Footer() {
       </div>
       <div className="shell flex flex-col gap-2 border-t border-line py-7 text-[12.5px] text-charcoal sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} Invitelyy. All rights reserved.</p>
-        <p className="font-serif text-[15px] italic">Made with care for celebrations that matter.</p>
+        <p className="font-sans text-[13px] font-medium tracking-[-0.005em]">Made with care for celebrations that matter.</p>
       </div>
     </footer>
   );

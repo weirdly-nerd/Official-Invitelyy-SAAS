@@ -19,7 +19,7 @@ export default function ContactPage() {
       <section className="shell grid gap-14 pb-28 pt-[150px] lg:grid-cols-[1fr_520px]">
         <div>
           <p className="eyebrow">Contact</p>
-          <h1 className="display mt-5 text-[clamp(46px,6vw,80px)]">We&apos;d love to help.</h1>
+          <h1 className="display mt-4 text-[clamp(36px,5vw,60px)] tracking-[-0.03em]">We&apos;d love to help.</h1>
           <p className="lede mt-6 max-w-[440px]">Questions about a design, your invitation or a payment — a real person reads every message and replies within a day.</p>
           <a href={`mailto:${SUPPORT_EMAIL}`} className="mt-8 inline-flex items-center gap-2 text-[16px] text-espresso underline underline-offset-4">
             <Mail size={17} aria-hidden="true" /> {SUPPORT_EMAIL}

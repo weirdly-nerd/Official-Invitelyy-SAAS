@@ -86,7 +86,7 @@ export default function DashboardHome({ templates, appUrl }: DashboardHomeProps)
       <div className="flex flex-wrap items-end justify-between gap-5">
         <div>
           <p className="eyebrow">Your invitations</p>
-          <h1 className="display mt-3 text-[clamp(38px,5vw,56px)]">{firstName ? `Hello, ${firstName}.` : "Hello."}</h1>
+          <h1 className="display mt-2.5 text-[clamp(32px,4vw,46px)] tracking-[-0.025em]">{firstName ? `Hello, ${firstName}.` : "Hello."}</h1>
         </div>
         <Link href="/create" className="btn">
           <Plus size={15} aria-hidden="true" /> Create New Invitation
@@ -97,7 +97,7 @@ export default function DashboardHome({ templates, appUrl }: DashboardHomeProps)
         {stats.map(([label, value]) => (
           <div key={label} className="-mb-px -mr-px border-b border-r border-line bg-cream px-6 py-5">
             <dt className="text-[12.5px] font-medium text-charcoal">{label}</dt>
-            <dd className="mt-2 font-serif text-[40px] leading-none text-espresso">{items ? value.toLocaleString("en-IN") : "—"}</dd>
+            <dd className="mt-2 font-sans text-[32px] font-semibold leading-none tracking-[-0.025em] tabular-nums text-espresso">{items ? value.toLocaleString("en-IN") : "—"}</dd>
           </div>
         ))}
       </dl>

@@ -16,7 +16,7 @@ export default function Wordmark({ className = "", tone = "dark", href = "/" }: 
         <path d="M3 16c3-4.2 7.4-6.6 13-6.6S26 11.8 29 16c-3 4.2-7.4 6.6-13 6.6S6 20.2 3 16Z" stroke="#B49A70" strokeWidth="1" />
         <circle cx="16" cy="16" r="2" fill="#B49A70" />
       </svg>
-      <span className="font-serif text-[26px] font-medium leading-none tracking-[-0.01em]">Invitelyy</span>
+      <span className="font-sans text-[20px] font-semibold leading-none tracking-[-0.025em]">Invitelyy</span>
     </span>
   );
   if (href === null) return mark;

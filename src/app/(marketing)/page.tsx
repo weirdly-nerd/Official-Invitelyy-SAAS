@@ -38,7 +38,7 @@ export default async function HomePage() {
   return (
     <>
       <HomeHero cards={[pick("garden-of-forever"), pick("the-royal-invitation"), pick("the-ivory-affair")]} />
-      <BrandStory />
+      <BrandStory template={pick("the-ivory-affair")} />
       <HowItWorks templates={templates} />
 
       <section id="templates" aria-labelledby="gallery-title" className="section scroll-mt-20 bg-ivory">
@@ -46,19 +46,19 @@ export default async function HomePage() {
           <Reveal className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               <p className="eyebrow">The collection</p>
-              <h2 id="gallery-title" className="display mt-5 text-[clamp(40px,5.4vw,72px)]">
+              <h2 id="gallery-title" className="display mt-3.5 text-[clamp(32px,4vw,52px)]">
                 Find the one that feels like you.
               </h2>
-              <p className="lede mt-5 max-w-[560px]">From timeless traditions to contemporary celebrations, discover a design for your kind of love.</p>
+              <p className="lede mt-4 max-w-[560px]">From timeless traditions to contemporary celebrations, discover a design for your kind of love.</p>
             </div>
             <Link href="/templates" className="btn btn-outline self-start lg:self-end">
               View All Templates <ArrowRight size={15} className="arrow" aria-hidden="true" />
             </Link>
           </Reveal>
-          <div className="mt-12">
+          <div className="mt-10">
             <TemplateExplorer templates={templates} categories={categories} limit={6} />
           </div>
-          <div className="mt-24 text-center">
+          <div className="mt-14 text-center">
             <Link href="/templates" className="btn">
               View All Templates <ArrowRight size={15} className="arrow" aria-hidden="true" />
             </Link>
@@ -76,7 +76,7 @@ export default async function HomePage() {
         <div className="shell grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <Reveal className="lg:sticky lg:top-28 lg:self-start">
             <p className="eyebrow">FAQ</p>
-            <h2 id="faq-title" className="display mt-5 text-[clamp(40px,5vw,64px)]">
+            <h2 id="faq-title" className="display mt-3.5 text-[clamp(32px,4vw,48px)]">
               Questions, before the celebrations?
             </h2>
             <p className="lede mt-5 max-w-[380px]">
