@@ -1,0 +1,40 @@
+/* ==========================================================================
+   Multi-Palette Luxury Theme Definitions
+   ========================================================================== */
+
+export const PALETTES = [
+  {
+    id: "royal-lotus",
+    name: "Royal Lotus & Gold",
+    short: "Lotus",
+    swatches: ["#78171d", "#c9953f", "#fbf0e4"]
+  },
+  {
+    id: "emerald-gold",
+    name: "Emerald & Antique Gold",
+    short: "Emerald",
+    swatches: ["#0f4c3a", "#d4a645", "#f4f3ea"]
+  },
+  {
+    id: "midnight-sapphire",
+    name: "Midnight Sapphire & Champagne",
+    short: "Sapphire",
+    swatches: ["#172e5c", "#d9b87c", "#f2f4f8"]
+  },
+  {
+    id: "velvet-plum",
+    name: "Velvet Plum & Rose Gold",
+    short: "Plum",
+    swatches: ["#5b1b46", "#d89b88", "#fbf2f4"]
+  }
+];
+
+export function isValidPalette(id) {
+  return PALETTES.some((p) => p.id === id);
+}
+
+export function applyPalette(id) {
+  const chosen = isValidPalette(id) ? id : "royal-lotus";
+  document.documentElement.setAttribute("data-palette", chosen);
+  return chosen;
+}

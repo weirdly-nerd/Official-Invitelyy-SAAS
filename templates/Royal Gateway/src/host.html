@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="royal-crimson">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host Console — The Royal Gateway</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/host.css" />
+</head>
+<body>
+
+  <!-- PIN Login Gate -->
+  <section id="host-login-view" class="hc-login-wrap">
+    <div class="hc-login-card">
+      <div class="hc-monogram">R &amp; P</div>
+      <h1>Host Console</h1>
+      <p class="hc-sub">Enter your Host PIN to manage RSVPs, ceremony headcounts, theme defaults, and wishes.</p>
+      <form id="host-login-form" class="hc-login-form">
+        <input id="host-pin-input" type="password" inputmode="numeric" placeholder="Enter PIN (default: 1234)" required />
+        <button type="submit" class="hc-btn primary">Unlock Console</button>
+      </form>
+      <p id="host-login-error" class="hc-error" role="alert"></p>
+      <div class="hc-login-links">
+        <a href="/">← Back to Invitation</a>
+        <a href="/preview">Phone Preview</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Authenticated Dashboard -->
+  <div id="host-dashboard-view" class="hc-shell" hidden>
+    <header class="hc-topbar">
+      <div>
+        <span class="hc-eyebrow">The Royal Gateway · Admin</span>
+        <h1>Host Console — Rahul &amp; Priya</h1>
+      </div>
+      <div class="hc-top-actions">
+        <a href="/" class="hc-btn">View Invitation</a>
+        <a href="/preview" class="hc-btn">Phone Preview</a>
+        <button id="host-logout-btn" class="hc-btn" type="button">Lock Console</button>
+      </div>
+    </header>
+
+    <main class="hc-main">
+      <!-- Summary Metrics -->
+      <section class="hc-metrics-grid" aria-label="Summary metrics">
+        <article class="hc-metric-card">
+          <span class="hc-metric-label">Page Views</span>
+          <strong class="hc-metric-val" id="m-views">0</strong>
+          <span class="hc-metric-sub">Total invite visits</span>
+        </article>
+        <article class="hc-metric-card">
+          <span class="hc-metric-label">Attending Guests</span>
+          <strong class="hc-metric-val" id="m-attending">0</strong>
+          <span class="hc-metric-sub" id="m-rsvp-split">0 accepted · 0 declined</span>
+        </article>
+        <article class="hc-metric-card">
+          <span class="hc-metric-label">Total Wishes</span>
+          <strong class="hc-metric-val" id="m-wishes">0</strong>
+          <span class="hc-metric-sub" id="m-wishes-vis">0 visible on wall</span>
+        </article>
+        <article class="hc-metric-card">
+          <span class="hc-metric-label">Top Ceremony</span>
+          <strong class="hc-metric-val" id="m-top-ceremony">—</strong>
+          <span class="hc-metric-sub" id="m-top-count">0 expected guests</span>
+        </article>
+      </section>
+
+      <!-- Per-Ceremony Breakdown & Live Defaults Editor -->
+      <section class="hc-two-col">
+        <article class="hc-panel">
+          <h2>Ceremony Headcount Breakdown</h2>
+          <div id="hc-ceremony-bars" class="hc-ceremony-list"></div>
+        </article>
+
+        <article class="hc-panel">
+          <h2>Live Invitation Defaults</h2>
+          <form id="hc-settings-form" class="hc-settings-form">
+            <label>
+              <span>Default Color Palette</span>
+              <select id="set-palette"></select>
+            </label>
+            <label>
+              <span>Wedding Hashtag</span>
+              <input id="set-hashtag" type="text" placeholder="#RahulWedsPriya" required />
+            </label>
+            <label>
+              <span>Couple Quote (Editorial Sidebar)</span>
+              <textarea id="set-quote" rows="3" required></textarea>
+            </label>
+            <div class="hc-form-foot">
+              <button type="submit" class="hc-btn primary">Save Defaults</button>
+              <span id="hc-settings-status" class="hc-status"></span>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <!-- Guest RSVP Table + CSV Export -->
+      <section class="hc-panel">
+        <div class="hc-panel-head">
+          <h2>Guest RSVPs</h2>
+          <a id="hc-export-csv" href="#" class="hc-btn primary">Export RSVPs CSV</a>
+        </div>
+        <div class="hc-table-wrap">
+          <table class="hc-table">
+            <thead>
+              <tr>
+                <th>Guest Name</th>
+                <th>Status</th>
+                <th>Guests</th>
+                <th>Ceremonies</th>
+                <th>Blessings</th>
+                <th>Submitted</th>
+              </tr>
+            </thead>
+            <tbody id="hc-rsvp-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Wishes Moderation Cards -->
+      <section class="hc-panel">
+        <h2>Wishes Wall Moderation</h2>
+        <div id="hc-wishes-list" class="hc-wishes-mod-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="/host.js"></script>
+</body>
+</html>

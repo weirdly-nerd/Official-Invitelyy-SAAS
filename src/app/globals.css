@@ -1,26 +1,276 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --iv-ink: #3a2e38;
+  --iv-maroon: #b03a63;
+  --iv-maroon-deep: #8c2c4e;
+  --iv-gold: #d4a94b;
+  --iv-gold-light: #e8cb8a;
+  --iv-sage: #8a9e7e;
+  --iv-paper: #fbf7f0;
+  --iv-blush: #f3dde4;
+  --iv-line: rgba(58, 46, 56, .12);
+  --iv-muted: rgba(58, 46, 56, .62);
+  --iv-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ink: var(--iv-ink);
+  --color-maroon: var(--iv-maroon);
+  --color-maroon-deep: var(--iv-maroon-deep);
+  --color-gold: var(--iv-gold);
+  --color-gold-light: var(--iv-gold-light);
+  --color-sage: var(--iv-sage);
+  --color-paper: var(--iv-paper);
+  --color-blush: var(--iv-blush);
+  --color-line: var(--iv-line);
+  --color-primary: var(--iv-maroon);
+  --color-foreground: var(--iv-ink);
+  --color-muted: #f5f0eb;
+  --color-card: #ffffff;
+  --color-card-border: rgba(58, 46, 56, 0.1);
+  --color-accent: var(--iv-gold);
+  --font-jost: "Jost", sans-serif;
+  --font-marcellus: "Marcellus", serif;
+  --font-italianno: "Italianno", cursive;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--iv-paper);
+  color: var(--iv-ink);
+  font-family: var(--font-jost), system-ui, sans-serif;
+}
+
+/* Grain texture overlay */
+.iv-grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+
+/* Dashboard gradient */
+.gradient-primary {
+  background: linear-gradient(135deg, var(--iv-maroon), var(--iv-maroon-deep));
+}
+
+/* Button system */
+.iv-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 30px;
+  border-radius: 999px;
+  font-family: var(--font-jost), sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.4s var(--iv-ease), transform 0.4s var(--iv-ease);
+  cursor: pointer;
+}
+
+.iv-btn > span {
+  position: relative;
+  z-index: 2;
+}
+
+.iv-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  transform: translateY(101%);
+  transition: transform 0.55s var(--iv-ease);
+}
+
+.iv-btn:hover::before {
+  transform: translateY(0);
+}
+
+.iv-btn:active {
+  transform: scale(0.97);
+}
+
+.iv-btn .iv-arw {
+  transition: transform 0.4s var(--iv-ease);
+}
+
+.iv-btn:hover .iv-arw {
+  transform: translateX(4px);
+}
+
+.iv-btn-fill {
+  color: #fff;
+  background: var(--iv-maroon);
+}
+
+.iv-btn-fill::before {
+  background: var(--iv-maroon-deep);
+}
+
+.iv-btn-ghost {
+  color: var(--iv-ink);
+  border: 1px solid var(--iv-line);
+}
+
+.iv-btn-ghost::before {
+  background: var(--iv-ink);
+}
+
+.iv-btn-ghost:hover {
+  color: var(--iv-paper);
+}
+
+.iv-btn-ink {
+  color: var(--iv-paper);
+  background: var(--iv-ink);
+}
+
+.iv-btn-ink::before {
+  background: var(--iv-maroon);
+}
+
+.iv-btn-gold {
+  background: linear-gradient(100deg, #ddb35c, #c79a35);
+  color: var(--iv-ink);
+}
+
+.iv-btn-gold::before {
+  background: var(--iv-ink);
+}
+
+.iv-btn-gold:hover {
+  color: #f5e4bc;
+}
+
+.iv-btn-light {
+  background: #fff;
+  color: var(--iv-maroon);
+}
+
+.iv-btn-light::before {
+  background: var(--iv-ink);
+}
+
+.iv-btn-light:hover {
+  color: #fff;
+}
+
+/* Ornament divider */
+.iv-orn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: var(--iv-gold);
+}
+
+.iv-orn::after,
+.iv-orn::before {
+  content: "";
+  height: 1px;
+  width: 44px;
+  background: linear-gradient(90deg, transparent, var(--iv-gold));
+}
+
+.iv-orn::after {
+  background: linear-gradient(270deg, transparent, var(--iv-gold));
+}
+
+/* Marquee */
+.iv-marquee {
+  display: flex;
+  width: max-content;
+  animation: iv-marquee var(--iv-marquee-duration, 40s) linear infinite;
+  will-change: transform;
+}
+
+.iv-marquee-host:hover .iv-marquee {
+  animation-play-state: paused;
+}
+
+.iv-edge-fade {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+/* SVG underline animation */
+.iv-underline path {
+  fill: none;
+  stroke: var(--iv-gold);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: iv-draw 1.1s 1s var(--iv-ease) forwards;
+}
+
+/* Doodle animation */
+.iv-doodle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: iv-draw 1.2s 1.4s var(--iv-ease) forwards;
+}
+
+/* Footer wordmark */
+.iv-wordmark {
+  display: block;
+  text-align: center;
+  white-space: nowrap;
+  font-family: var(--font-marcellus), Georgia, serif;
+  font-size: clamp(88px, 19vw, 272px);
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, rgba(176, 58, 99, .5), var(--iv-gold) 26%, var(--iv-gold-light) 50%, var(--iv-gold) 74%, rgba(176, 58, 99, .5));
+  background-size: 220% 100%;
+  background-position: 50% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: iv-foil 6s ease-in-out infinite alternate;
+}
+
+@keyframes iv-marquee {
+  0% { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Arc carousel */
+@keyframes iv-arc-move {
+  0% { offset-distance: 0%; opacity: 0; transform: scale(0.7) rotate(12deg); }
+  5% { opacity: 1; }
+  25% { transform: scale(1) rotate(-3deg); }
+  50% { transform: scale(1.08) rotate(0deg); }
+  75% { transform: scale(1) rotate(3deg); }
+  95% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; transform: scale(0.7) rotate(-12deg); }
+}
+
+.iv-arc-card {
+  offset-distance: 0%;
+}
+
+.iv-arc-host:hover .iv-arc-card {
+  animation-play-state: paused !important;
+}
+
+@keyframes iv-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes iv-foil {
+  0% { background-position: 0% 0; }
+  to { background-position: 100% 0; }
 }

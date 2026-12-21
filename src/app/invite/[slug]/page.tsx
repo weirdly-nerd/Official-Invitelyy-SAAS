@@ -1,0 +1,25 @@
+"use client";
+
+import { useParams } from "next/navigation";
+
+export default function PublicInvitationPage() {
+  const { slug } = useParams();
+
+  return (
+    <iframe
+      src={`/api/invite-page/${slug}`}
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        width: "100vw",
+        height: "100vh",
+        border: "none",
+        margin: 0,
+        padding: 0,
+      }}
+      title="Wedding Invitation"
+      allow="autoplay"
+    />
+  );
+}

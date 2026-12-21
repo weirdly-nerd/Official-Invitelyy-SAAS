@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Royal Gateway — Rahul &amp; Priya Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="rgw-page-bg rgw-locked">
+
+  <!-- Ambient Corner Mandalas -->
+  <img src="./assets/blue-mandala.webp" alt="" aria-hidden="true" class="rgw-ambient-mandala top-right" />
+  <img src="./assets/blue-mandala.webp" alt="" aria-hidden="true" class="rgw-ambient-mandala bottom-left" />
+
+  <!-- Floating Rose Petals Overlay -->
+  <div id="rgw-petals" class="rgw-petals-layer" aria-hidden="true"></div>
+
+  <!-- Hanging Left-Edge Latkan / Ambient Music Toggle -->
+  <button id="rgw-music-btn" class="rgw-latkan-btn" type="button" aria-label="Toggle wedding background music" title="Play / Pause Royal Ambience">
+    <span class="rgw-latkan-cord"></span>
+    <span class="rgw-latkan-pendant">
+      <span class="rgw-latkan-inner">
+        <span class="rgw-latkan-bars" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+      </span>
+    </span>
+  </button>
+
+  <!-- =======================================================================
+       SECTION 0: Peacock Gateway Opening Overlay (Click / Tap to Open)
+       ======================================================================= -->
+  <div id="rgw-gate-overlay" class="rgw-gate-overlay" role="button" tabindex="0" aria-label="Tap to open the Royal Peacock Gateway">
+    <div class="rgw-gate-glow-backdrop"></div>
+    <div class="rgw-gate-stage">
+      <img src="./assets/peacock.webp" alt="Carved Peacock Gateway" class="rgw-gate-bg-img" />
+      <div class="rgw-gate-portal-hole">
+        <div class="rgw-gate-door rgw-gate-door-left">
+          <img src="./assets/peacock.webp" alt="" aria-hidden="true" />
+        </div>
+        <div class="rgw-gate-door rgw-gate-door-right">
+          <img src="./assets/peacock.webp" alt="" aria-hidden="true" />
+        </div>
+      </div>
+    </div>
+
+    <div class="rgw-gate-sparkles" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="rgw-gate-tap-prompt">
+      <div class="rgw-tap-orb-wrap">
+        <span class="rgw-tap-pulse"></span>
+        <span class="rgw-tap-orb">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d140a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/>
+            <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/>
+            <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/>
+            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+          </svg>
+        </span>
+      </div>
+      <span class="rgw-tap-pill">TAP TO OPEN</span>
+    </div>
+
+    <div class="rgw-gate-bottom-caption">
+      <p class="rgw-gate-wedding-of">THE WEDDING OF</p>
+      <p class="rgw-gate-couple-title">Rahul &amp; Priya</p>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       SECTION 1: Sunset Palace Hero
+       ======================================================================= -->
+  <header class="rgw-hero" id="top">
+    <img src="./assets/hero-sky.webp" alt="" class="rgw-hero-sky" />
+    <div class="rgw-sunbeams" aria-hidden="true"></div>
+
+    <div class="rgw-hero-header">
+      <img src="./assets/ganesh.webp" alt="Lord Ganesha" class="rgw-ganesh" />
+      <p class="rgw-shree">Shree Ganeshay Namah</p>
+      <h1 class="rgw-hero-names">
+        <span class="rgw-hero-name">RAHUL</span>
+        <span class="rgw-hero-amp">&amp;</span>
+        <span class="rgw-hero-name">PRIYA</span>
+      </h1>
+    </div>
+
+    <div class="rgw-palace-wrap">
+      <img src="./assets/grand-palace.webp" alt="Royal Rajasthani Sunset Palace" class="rgw-palace-img" />
+      <a href="#wedding-date" class="rgw-scroll-pill">
+        <span>Scroll Now</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="rgw-main">
+
+    <!-- =====================================================================
+         SECTION 2: Wedding Date Jharokha Shutter
+         ===================================================================== -->
+    <section id="wedding-date" class="rgw-section rgw-date-section rgw-reveal">
+      <div class="rgw-divider" aria-hidden="true"><span class="rgw-divider-gem"><i></i><i></i><i></i><i></i></span></div>
+
+      <div id="rgw-date-shutter" class="rgw-date-frame-wrap" data-shutter="auto" role="button" tabindex="0" aria-label="Toggle wedding date jharokha shutters">
+        <div class="rgw-date-window">
+          <div class="rgw-date-text-day">SUNDAY, 31 JANUARY</div>
+          <div class="rgw-date-text-year">2027</div>
+          <div class="rgw-jali-doors">
+            <div class="rgw-jali-door left"></div>
+            <div class="rgw-jali-door right"></div>
+          </div>
+        </div>
+        <!-- Exact svg-15.svg wide jharokha frame -->
+        <svg aria-hidden="true" viewBox="0 0 320 150" style="position:relative;z-index:4;width:100%;height:100%;overflow:visible;filter:drop-shadow(rgba(60,20,0,0.35) 0 10px 14px);pointer-events:none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="rgw-paint-date" x1="0" y1="0" x2="0" y2="1"><stop offset="0.373" stop-color="#f36b1c"/><stop offset="0.373" stop-color="#f8c21b"/></linearGradient>
+            <linearGradient id="rgw-mirror-date" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fff"/><stop offset="45%" stop-color="#c9d3dc"/><stop offset="55%" stop-color="#8796a3"/><stop offset="100%" stop-color="#eef3f7"/></linearGradient>
+            <linearGradient id="rgw-petal-date" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#e8336d"/><stop offset="75%" stop-color="#e8336d"/><stop offset="100%" stop-color="#fff3f6"/></linearGradient>
+          </defs>
+          <path d="M3 0 H317 Q320 0 320 3 V147 Q320 150 317 150 H3 Q0 150 0 147 V3 Q0 0 3 0 Z M24 126 L24 56 A4.4584 4.4584 0 0 1 26.3594 49.2071 A5.5009 5.5009 0 0 1 33.0974 43.4348 A7.2288 7.2288 0 0 1 43.7037 38.5926 A9.0065 9.0065 0 0 1 57.668 34.5898 A10.6169 10.6169 0 0 1 74.4801 31.3361 A11.9812 11.9812 0 0 1 93.6296 28.7407 A13.0661 13.0661 0 0 1 114.6063 26.7133 A13.8554 13.8554 0 0 1 136.8999 25.1632 A14.3402 14.3402 0 0 1 160 24 A14.3402 14.3402 0 0 1 183.1001 25.1632 A13.8554 13.8554 0 0 1 205.3937 26.7133 A13.0661 13.0661 0 0 1 226.3704 28.7407 A11.9812 11.9812 0 0 1 245.5199 31.3361 A10.6169 10.6169 0 0 1 262.332 34.5898 A9.0065 9.0065 0 0 1 276.2963 38.5926 A7.2288 7.2288 0 0 1 286.9026 43.4348 A5.5009 5.5009 0 0 1 293.6406 49.2071 A4.4584 4.4584 0 0 1 296 56 L296 126 Z" fill-rule="evenodd" fill="url(#rgw-paint-date)"/>
+          <rect x="5" y="5" width="310" height="140" rx="2" fill="none" stroke="#fff" stroke-width="0.9"/>
+          <line x1="5" y1="56" x2="20" y2="56" stroke="#fff" stroke-width="0.7"/>
+          <line x1="300" y1="56" x2="315" y2="56" stroke="#fff" stroke-width="0.7"/>
+          <path d="M24 126 L24 56 A4.4584 4.4584 0 0 1 26.3594 49.2071 A5.5009 5.5009 0 0 1 33.0974 43.4348 A7.2288 7.2288 0 0 1 43.7037 38.5926 A9.0065 9.0065 0 0 1 57.668 34.5898 A10.6169 10.6169 0 0 1 74.4801 31.3361 A11.9812 11.9812 0 0 1 93.6296 28.7407 A13.0661 13.0661 0 0 1 114.6063 26.7133 A13.8554 13.8554 0 0 1 136.8999 25.1632 A14.3402 14.3402 0 0 1 160 24 A14.3402 14.3402 0 0 1 183.1001 25.1632 A13.8554 13.8554 0 0 1 205.3937 26.7133 A13.0661 13.0661 0 0 1 226.3704 28.7407 A11.9812 11.9812 0 0 1 245.5199 31.3361 A10.6169 10.6169 0 0 1 262.332 34.5898 A9.0065 9.0065 0 0 1 276.2963 38.5926 A7.2288 7.2288 0 0 1 286.9026 43.4348 A5.5009 5.5009 0 0 1 293.6406 49.2071 A4.4584 4.4584 0 0 1 296 56 L296 126 Z" fill="none" stroke="#c98a00" stroke-width="4"/>
+          <path d="M24 126 L24 56 A4.4584 4.4584 0 0 1 26.3594 49.2071 A5.5009 5.5009 0 0 1 33.0974 43.4348 A7.2288 7.2288 0 0 1 43.7037 38.5926 A9.0065 9.0065 0 0 1 57.668 34.5898 A10.6169 10.6169 0 0 1 74.4801 31.3361 A11.9812 11.9812 0 0 1 93.6296 28.7407 A13.0661 13.0661 0 0 1 114.6063 26.7133 A13.8554 13.8554 0 0 1 136.8999 25.1632 A14.3402 14.3402 0 0 1 160 24 A14.3402 14.3402 0 0 1 183.1001 25.1632 A13.8554 13.8554 0 0 1 205.3937 26.7133 A13.0661 13.0661 0 0 1 226.3704 28.7407 A11.9812 11.9812 0 0 1 245.5199 31.3361 A10.6169 10.6169 0 0 1 262.332 34.5898 A9.0065 9.0065 0 0 1 276.2963 38.5926 A7.2288 7.2288 0 0 1 286.9026 43.4348 A5.5009 5.5009 0 0 1 293.6406 49.2071 A4.4584 4.4584 0 0 1 296 56 L296 126 Z" fill="none" stroke="#fff" stroke-width="0.7"/>
+          <g transform="translate(160 75) scale(1.035 1.1) translate(-160 -75)">
+            <path d="M24 126 L24 56 A4.4584 4.4584 0 0 1 26.3594 49.2071 A5.5009 5.5009 0 0 1 33.0974 43.4348 A7.2288 7.2288 0 0 1 43.7037 38.5926 A9.0065 9.0065 0 0 1 57.668 34.5898 A10.6169 10.6169 0 0 1 74.4801 31.3361 A11.9812 11.9812 0 0 1 93.6296 28.7407 A13.0661 13.0661 0 0 1 114.6063 26.7133 A13.8554 13.8554 0 0 1 136.8999 25.1632 A14.3402 14.3402 0 0 1 160 24 A14.3402 14.3402 0 0 1 183.1001 25.1632 A13.8554 13.8554 0 0 1 205.3937 26.7133 A13.0661 13.0661 0 0 1 226.3704 28.7407 A11.9812 11.9812 0 0 1 245.5199 31.3361 A10.6169 10.6169 0 0 1 262.332 34.5898 A9.0065 9.0065 0 0 1 276.2963 38.5926 A7.2288 7.2288 0 0 1 286.9026 43.4348 A5.5009 5.5009 0 0 1 293.6406 49.2071 A4.4584 4.4584 0 0 1 296 56 L296 126" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0 3.2" class="rgw-pearl-run"/>
+          </g>
+          <path d="M26 13 Q 80 2 148 10" fill="none" stroke="#fff" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="0 2.2"/>
+          <path d="M294 13 Q 240 2 172 10" fill="none" stroke="#fff" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="0 2.2"/>
+          <circle cx="160" cy="11" r="2.2" fill="#fff"/><circle cx="160" cy="11" r="1" fill="#e8336d"/>
+          <g id="rgw-date-mirrors"></g>
+          <g transform="translate(15 30) scale(1.6)"><path d="M-7 1 Q 0 -3 7 1 Q 0 3.5 -7 1 Z" fill="#2e8b3a"/><path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(-62) scale(0.78)" fill="url(#rgw-petal-date)" stroke="#fff" stroke-width="0.35"/><path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(62) scale(0.78)" fill="url(#rgw-petal-date)" stroke="#fff" stroke-width="0.35"/><path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(-32) scale(0.92)" fill="url(#rgw-petal-date)" stroke="#fff" stroke-width="0.35"/><path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(32) scale(0.92)" fill="url(#rgw-petal-date)" stroke="#fff" stroke-width="0.35"/><path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" fill="url(#rgw-petal-date)" stroke="#fff" stroke-width="0.35"/><circle cy="-1.2" r="1.1" fill="#ffd34d"/></g>
+          <g transform="translate(305 30) scale(1.6)"><path d="M-7 1 Q 0 -3 7 1 Q 0 3.5 -7 1 Z" fill="#2e8b3a"/><path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(-62) scale(0.78)" fill="url(#rgw-petal-date)" stroke="#fff" stroke-width="0.35"/><path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(62) scale(0.78)" fill="url(#rgw-petal-date)" stroke="#fff" stroke-width="0.35"/><path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(-32) scale(0.92)" fill="url(#rgw-petal-date)" stroke="#fff" stroke-width="0.35"/><path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" transform="rotate(32) scale(0.92)" fill="url(#rgw-petal-date)" stroke="#fff" stroke-width="0.35"/><path d="M0 0 C -3.2 -3.5 -2.4 -8.6 0 -11.5 C 2.4 -8.6 3.2 -3.5 0 0 Z" fill="url(#rgw-petal-date)" stroke="#fff" stroke-width="0.35"/><circle cy="-1.2" r="1.1" fill="#ffd34d"/></g>
+        </svg>
+      </div>
+
+      <a href="#invitation" class="rgw-date-chevron" aria-label="Scroll to invitation">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 3 & 4: Mandala, Invitation Prose, Countdown & Scratch Card
+         ===================================================================== -->
+    <section id="invitation" class="rgw-section rgw-reveal">
+      <img src="./assets/blue-mandala.webp" alt="Ornate Rajasthani Mandala" class="rgw-mandala-center" />
+
+      <div class="rgw-invite-prose">
+        <p class="rgw-kicker">Together with their families</p>
+        <p class="rgw-invite-body">
+          request the honour of your presence to celebrate the union of two souls and the joining of two families.
+        </p>
+      </div>
+
+      <div class="rgw-divider" aria-hidden="true"><span class="rgw-divider-gem"><i></i><i></i><i></i><i></i></span></div>
+
+      <p class="rgw-counting-label">Counting the moments</p>
+
+      <div class="rgw-countdown-grid" id="rgw-countdown">
+        <div class="rgw-count-card" data-count-frame="days" data-label="Days" data-top="#f36b1c" data-bottom="#f8c21b" data-rim="#c98a00" data-petal="#e8336d">
+          <div class="rgw-count-inner"><span class="rgw-count-num" id="cd-days">44</span></div>
+        </div>
+        <div class="rgw-count-card" data-count-frame="hours" data-label="Hours" data-top="#2f6fd6" data-bottom="#f8c21b" data-rim="#c98a00" data-petal="#ef4f7e">
+          <div class="rgw-count-inner"><span class="rgw-count-num" id="cd-hours">14</span></div>
+        </div>
+        <div class="rgw-count-card" data-count-frame="minutes" data-label="Minutes" data-top="#ff8a1e" data-bottom="#d81b60" data-rim="#9c0f45" data-petal="#2bb5f2">
+          <div class="rgw-count-inner"><span class="rgw-count-num" id="cd-minutes">43</span></div>
+        </div>
+        <div class="rgw-count-card" data-count-frame="seconds" data-label="Seconds" data-top="#2567d4" data-bottom="#a81028" data-rim="#7e091b" data-petal="#ffd34d">
+          <div class="rgw-count-inner"><span class="rgw-count-num" id="cd-seconds">06</span></div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: Save The Date Scratch Card -->
+      <div class="rgw-scratch-outer rgw-reveal">
+        <h2 class="rgw-scratch-title">SAVE THE DATE</h2>
+        <p class="rgw-scratch-sub">Scratch the card below to reveal it</p>
+        <div class="rgw-scratch-box">
+          <div class="rgw-scratch-reveal">
+            <h4>We're Getting Married!</h4>
+            <div class="rgw-scratch-date">31 January 2027</div>
+            <div class="rgw-scratch-time">7:00 PM onwards</div>
+            <div class="rgw-scratch-note">Save the date and join us in celebration</div>
+          </div>
+          <canvas id="rgw-scratch-canvas" class="rgw-scratch-canvas" aria-label="Scratch to reveal Save The Date"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 5: The Royal Couple
+         ===================================================================== -->
+    <section id="couple" class="rgw-section rgw-reveal">
+      <div class="rgw-section-header">
+        <p class="rgw-kicker">With the blessings of our elders</p>
+        <h2 class="rgw-title">THE ROYAL COUPLE</h2>
+        <div class="rgw-divider" aria-hidden="true"><span class="rgw-divider-gem"><i></i><i></i><i></i><i></i></span></div>
+      </div>
+
+      <div class="rgw-couple-grid">
+        <article class="rgw-portrait-card">
+          <div class="rgw-jharokha-box" data-shutter="auto" data-jharokha-frame data-top="#f36b1c" data-bottom="#f8c21b" data-rim="#c98a00" data-petal="#e8336d" role="button" tabindex="0" aria-label="Reveal Groom Rahul Verma">
+            <div class="rgw-jharokha-photo-slot">
+              <img src="./assets/couple.jpg" alt="Rahul Verma" class="rgw-couple-groom-img" />
+              <div class="rgw-jali-doors"><div class="rgw-jali-door left"></div><div class="rgw-jali-door right"></div></div>
+            </div>
+          </div>
+          <p class="rgw-person-role">The Groom</p>
+          <h3 class="rgw-person-name">RAHUL VERMA</h3>
+          <p class="rgw-person-parents">Son of Suresh Verma &amp; Anita Verma</p>
+        </article>
+
+        <article class="rgw-portrait-card">
+          <div class="rgw-jharokha-box" data-shutter="auto" data-jharokha-frame data-top="#2567d4" data-bottom="#f8c21b" data-rim="#c98a00" data-petal="#e8336d" role="button" tabindex="0" aria-label="Reveal Bride Priya Sharma">
+            <div class="rgw-jharokha-photo-slot">
+              <img src="./assets/couple.jpg" alt="Priya Sharma" class="rgw-couple-bride-img" />
+              <div class="rgw-jali-doors"><div class="rgw-jali-door left"></div><div class="rgw-jali-door right"></div></div>
+            </div>
+          </div>
+          <p class="rgw-person-role">The Bride</p>
+          <h3 class="rgw-person-name">PRIYA SHARMA</h3>
+          <p class="rgw-person-parents">Daughter of Rakesh Sharma &amp; Sunita Sharma</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 6: Our Love Story
+         ===================================================================== -->
+    <section id="love-story" class="rgw-section rgw-reveal">
+      <div class="rgw-section-header">
+        <p class="rgw-kicker">Once upon a time</p>
+        <h2 class="rgw-title">OUR LOVE STORY</h2>
+        <div class="rgw-divider" aria-hidden="true"><span class="rgw-divider-gem"><i></i><i></i><i></i><i></i></span></div>
+      </div>
+
+      <div class="rgw-story-list">
+        <article class="rgw-story-item rgw-reveal">
+          <div class="rgw-jharokha-box rgw-story-jharokha" data-shutter="auto" data-jharokha-frame data-top="#1b9b49" data-bottom="#ea6a1c" data-rim="#c98a00" data-petal="#ffd34d" role="button" tabindex="0">
+            <div class="rgw-jharokha-photo-slot rgw-story-year-slot">
+              <span class="rgw-story-year">2019</span>
+              <div class="rgw-jali-doors"><div class="rgw-jali-door left"></div><div class="rgw-jali-door right"></div></div>
+            </div>
+          </div>
+          <p class="rgw-story-date">March 2019</p>
+          <h3 class="rgw-story-heading">WE FIRST MET</h3>
+          <p class="rgw-story-desc">A mutual friend's birthday party in Delhi — Rahul spilled chai on Priya's dupatta.</p>
+        </article>
+
+        <article class="rgw-story-item rgw-reveal">
+          <div class="rgw-jharokha-box rgw-story-jharokha" data-shutter="auto" data-jharokha-frame data-top="#2567d4" data-bottom="#f8c21b" data-rim="#c98a00" data-petal="#e8336d" role="button" tabindex="0">
+            <div class="rgw-jharokha-photo-slot rgw-story-year-slot">
+              <span class="rgw-story-year">2021</span>
+              <div class="rgw-jali-doors"><div class="rgw-jali-door left"></div><div class="rgw-jali-door right"></div></div>
+            </div>
+          </div>
+          <p class="rgw-story-date">June 2021</p>
+          <h3 class="rgw-story-heading">FIRST TRIP TOGETHER</h3>
+          <p class="rgw-story-desc">A weekend in Manali that turned into a week — neither of us wanted to come back.</p>
+        </article>
+
+        <article class="rgw-story-item rgw-reveal">
+          <div class="rgw-jharokha-box rgw-story-jharokha" data-shutter="auto" data-jharokha-frame data-top="#d81b60" data-bottom="#2ea74e" data-rim="#c98a00" data-petal="#ffd34d" role="button" tabindex="0">
+            <div class="rgw-jharokha-photo-slot rgw-story-year-slot">
+              <span class="rgw-story-year">2025</span>
+              <div class="rgw-jali-doors"><div class="rgw-jali-door left"></div><div class="rgw-jali-door right"></div></div>
+            </div>
+          </div>
+          <p class="rgw-story-date">December 2025</p>
+          <h3 class="rgw-story-heading">THE PROPOSAL</h3>
+          <p class="rgw-story-desc">On a rooftop in Udaipur, under fairy lights, with both families secretly watching.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 7: Our Family
+         ===================================================================== -->
+    <section id="family" class="rgw-section rgw-reveal">
+      <div class="rgw-section-header">
+        <p class="rgw-kicker">With love and blessings</p>
+        <h2 class="rgw-title">OUR FAMILY</h2>
+        <div class="rgw-divider" aria-hidden="true"><span class="rgw-divider-gem"><i></i><i></i><i></i><i></i></span></div>
+      </div>
+
+      <h3 class="rgw-family-subhead">The Groom's Family</h3>
+      <div class="rgw-family-stagger">
+        <div class="rgw-family-col">
+          <article class="rgw-family-card">
+            <div class="rgw-jharokha-box" data-shutter="auto" data-jharokha-frame data-top="#d81b60" data-bottom="#34b34a" data-rim="#c98a00" data-petal="#ffd34d" role="button" tabindex="0">
+              <div class="rgw-jharokha-photo-slot">
+                <img src="./assets/family-man.webp" alt="Suresh Verma" />
+                <div class="rgw-jali-doors"><div class="rgw-jali-door left"></div><div class="rgw-jali-door right"></div></div>
+              </div>
+            </div>
+            <div class="rgw-family-ribbon">FATHER OF THE GROOM</div>
+            <div class="rgw-family-name">SURESH VERMA</div>
+          </article>
+
+          <article class="rgw-family-card">
+            <div class="rgw-jharokha-box" data-shutter="auto" data-jharokha-frame data-top="#f8c21b" data-bottom="#34b34a" data-rim="#c98a00" data-petal="#e8336d" role="button" tabindex="0">
+              <div class="rgw-jharokha-photo-slot">
+                <img src="./assets/family-man.webp" alt="Rohan Verma" />
+                <div class="rgw-jali-doors"><div class="rgw-jali-door left"></div><div class="rgw-jali-door right"></div></div>
+              </div>
+            </div>
+            <div class="rgw-family-ribbon">BROTHER OF THE GROOM</div>
+            <div class="rgw-family-name">ROHAN</div>
+          </article>
+        </div>
+
+        <div class="rgw-family-col right-offset">
+          <article class="rgw-family-card">
+            <div class="rgw-jharokha-box" data-shutter="auto" data-jharokha-frame data-top="#f36b1c" data-bottom="#d81b60" data-rim="#c98a00" data-petal="#ffd34d" role="button" tabindex="0">
+              <div class="rgw-jharokha-photo-slot">
+                <img src="./assets/family-woman.webp" alt="Anita Verma" />
+                <div class="rgw-jali-doors"><div class="rgw-jali-door left"></div><div class="rgw-jali-door right"></div></div>
+              </div>
+            </div>
+            <div class="rgw-family-ribbon">MOTHER OF THE GROOM</div>
+            <div class="rgw-family-name">ANITA VERMA</div>
+          </article>
+        </div>
+      </div>
+
+      <h3 class="rgw-family-subhead">The Bride's Family</h3>
+      <div class="rgw-family-stagger" style="margin-bottom:0">
+        <div class="rgw-family-col">
+          <article class="rgw-family-card">
+            <div class="rgw-jharokha-box" data-shutter="auto" data-jharokha-frame data-top="#d81b60" data-bottom="#34b34a" data-rim="#c98a00" data-petal="#ffd34d" role="button" tabindex="0">
+              <div class="rgw-jharokha-photo-slot">
+                <img src="./assets/family-man.webp" alt="Rakesh Sharma" />
+                <div class="rgw-jali-doors"><div class="rgw-jali-door left"></div><div class="rgw-jali-door right"></div></div>
+              </div>
+            </div>
+            <div class="rgw-family-ribbon">FATHER OF THE BRIDE</div>
+            <div class="rgw-family-name">RAKESH SHARMA</div>
+          </article>
+
+          <article class="rgw-family-card">
+            <div class="rgw-jharokha-box" data-shutter="auto" data-jharokha-frame data-top="#f8c21b" data-bottom="#34b34a" data-rim="#c98a00" data-petal="#e8336d" role="button" tabindex="0">
+              <div class="rgw-jharokha-photo-slot">
+                <img src="./assets/family-woman.webp" alt="Nisha Sharma" />
+                <div class="rgw-jali-doors"><div class="rgw-jali-door left"></div><div class="rgw-jali-door right"></div></div>
+              </div>
+            </div>
+            <div class="rgw-family-ribbon">SISTER OF THE BRIDE</div>
+            <div class="rgw-family-name">NISHA SHARMA</div>
+          </article>
+        </div>
+
+        <div class="rgw-family-col right-offset">
+          <article class="rgw-family-card">
+            <div class="rgw-jharokha-box" data-shutter="auto" data-jharokha-frame data-top="#f36b1c" data-bottom="#d81b60" data-rim="#c98a00" data-petal="#ffd34d" role="button" tabindex="0">
+              <div class="rgw-jharokha-photo-slot">
+                <img src="./assets/family-woman.webp" alt="Sunita Sharma" />
+                <div class="rgw-jali-doors"><div class="rgw-jali-door left"></div><div class="rgw-jali-door right"></div></div>
+              </div>
+            </div>
+            <div class="rgw-family-ribbon">MOTHER OF THE BRIDE</div>
+            <div class="rgw-family-name">SUNITA SHARMA</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 8: The Royal Festivities (Velvet Scrolls)
+         ===================================================================== -->
+    <section id="events" class="rgw-section rgw-reveal">
+      <div class="rgw-section-header">
+        <p class="rgw-kicker">5 days of celebration</p>
+        <h2 class="rgw-title">THE ROYAL FESTIVITIES</h2>
+        <div class="rgw-divider" aria-hidden="true"><span class="rgw-divider-gem"><i></i><i></i><i></i><i></i></span></div>
+      </div>
+
+      <div class="rgw-scrolls-list" id="rgw-scrolls-list">
+        <!-- Populated cleanly in JS or inline? Let's put all 5 right here in semantic HTML! -->
+        <article class="rgw-scroll-card" data-scroll="auto" role="button" tabindex="0">
+          <img src="./assets/top.webp" alt="" class="rgw-scroll-top-img" />
+          <div class="rgw-scroll-body-wrap">
+            <div class="rgw-scroll-body-inner">
+              <span class="rgw-scroll-event-num">EVENT 1</span>
+              <span class="rgw-scroll-lotus" aria-hidden="true">🪷</span>
+              <h3 class="rgw-scroll-event-name">HALDI</h3>
+              <p class="rgw-scroll-event-sub">Family only</p>
+              <div class="rgw-scroll-meta">
+                <div class="rgw-scroll-meta-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                  <span>28 Jan 2027 · 10:00 AM</span>
+                </div>
+                <div class="rgw-scroll-meta-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>Sharma Residence</span>
+                </div>
+              </div>
+              <span class="rgw-dress-label">DRESS CODE</span>
+              <span class="rgw-dress-pill">Yellow</span>
+            </div>
+          </div>
+          <img src="./assets/bottom.webp" alt="" class="rgw-scroll-bottom-img" />
+        </article>
+
+        <article class="rgw-scroll-card" data-scroll="auto" role="button" tabindex="0">
+          <img src="./assets/top.webp" alt="" class="rgw-scroll-top-img" />
+          <div class="rgw-scroll-body-wrap">
+            <div class="rgw-scroll-body-inner">
+              <span class="rgw-scroll-event-num">EVENT 2</span>
+              <span class="rgw-scroll-lotus" aria-hidden="true">🌿</span>
+              <h3 class="rgw-scroll-event-name">MEHNDI</h3>
+              <p class="rgw-scroll-event-sub">Henna &amp; Folk Tunes</p>
+              <div class="rgw-scroll-meta">
+                <div class="rgw-scroll-meta-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                  <span>29 Jan 2027 · 4:00 PM</span>
+                </div>
+                <div class="rgw-scroll-meta-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>The Grand Lawns</span>
+                </div>
+              </div>
+              <span class="rgw-dress-label">DRESS CODE</span>
+              <span class="rgw-dress-pill">Green &amp; Gold</span>
+            </div>
+          </div>
+          <img src="./assets/bottom.webp" alt="" class="rgw-scroll-bottom-img" />
+        </article>
+
+        <article class="rgw-scroll-card" data-scroll="auto" role="button" tabindex="0">
+          <img src="./assets/top.webp" alt="" class="rgw-scroll-top-img" />
+          <div class="rgw-scroll-body-wrap">
+            <div class="rgw-scroll-body-inner">
+              <span class="rgw-scroll-event-num">EVENT 3</span>
+              <span class="rgw-scroll-lotus" aria-hidden="true">✨</span>
+              <h3 class="rgw-scroll-event-name">SANGEET</h3>
+              <p class="rgw-scroll-event-sub">Music &amp; Dance Night</p>
+              <div class="rgw-scroll-meta">
+                <div class="rgw-scroll-meta-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                  <span>30 Jan 2027 · 7:30 PM</span>
+                </div>
+                <div class="rgw-scroll-meta-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>The Grand Lawns</span>
+                </div>
+              </div>
+              <span class="rgw-dress-label">DRESS CODE</span>
+              <span class="rgw-dress-pill">Festive Indo-Western</span>
+            </div>
+          </div>
+          <img src="./assets/bottom.webp" alt="" class="rgw-scroll-bottom-img" />
+        </article>
+
+        <article class="rgw-scroll-card" data-scroll="auto" role="button" tabindex="0">
+          <img src="./assets/top.webp" alt="" class="rgw-scroll-top-img" />
+          <div class="rgw-scroll-body-wrap">
+            <div class="rgw-scroll-body-inner">
+              <span class="rgw-scroll-event-num">EVENT 4</span>
+              <span class="rgw-scroll-lotus" aria-hidden="true">💍</span>
+              <h3 class="rgw-scroll-event-name">WEDDING</h3>
+              <p class="rgw-scroll-event-sub">Baraat &amp; Pheras</p>
+              <div class="rgw-scroll-meta">
+                <div class="rgw-scroll-meta-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                  <span>31 Jan 2027 · 7:00 PM</span>
+                </div>
+                <div class="rgw-scroll-meta-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>Shubh Vivah Banquet Hall</span>
+                </div>
+              </div>
+              <span class="rgw-dress-label">DRESS CODE</span>
+              <span class="rgw-dress-pill">Traditional Formal</span>
+            </div>
+          </div>
+          <img src="./assets/bottom.webp" alt="" class="rgw-scroll-bottom-img" />
+        </article>
+
+        <article class="rgw-scroll-card" data-scroll="auto" role="button" tabindex="0">
+          <img src="./assets/top.webp" alt="" class="rgw-scroll-top-img" />
+          <div class="rgw-scroll-body-wrap">
+            <div class="rgw-scroll-body-inner">
+              <span class="rgw-scroll-event-num">EVENT 5</span>
+              <span class="rgw-scroll-lotus" aria-hidden="true">🥂</span>
+              <h3 class="rgw-scroll-event-name">RECEPTION</h3>
+              <p class="rgw-scroll-event-sub">Royal Dinner &amp; Toast</p>
+              <div class="rgw-scroll-meta">
+                <div class="rgw-scroll-meta-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                  <span>1 Feb 2027 · 8:00 PM</span>
+                </div>
+                <div class="rgw-scroll-meta-row">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+                  <span>Shubh Vivah Banquet Hall</span>
+                </div>
+              </div>
+              <span class="rgw-dress-label">DRESS CODE</span>
+              <span class="rgw-dress-pill">Formal</span>
+            </div>
+          </div>
+          <img src="./assets/bottom.webp" alt="" class="rgw-scroll-bottom-img" />
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 9: Royal Gallery (Gilded 3D Photo Carousel)
+         ===================================================================== -->
+    <section id="gallery" class="rgw-section rgw-gallery-section rgw-reveal">
+      <div class="rgw-section-header">
+        <p class="rgw-kicker">Moments to treasure</p>
+        <h2 class="rgw-title">ROYAL GALLERY</h2>
+        <div class="rgw-divider" aria-hidden="true"><span class="rgw-divider-gem"><i></i><i></i><i></i><i></i></span></div>
+      </div>
+
+      <div class="rgw-gallery-stage" id="rgw-gallery-stage"></div>
+
+      <div class="rgw-gallery-caption-wrap">
+        <div class="rgw-gallery-ribbon" id="rgw-gallery-caption">The Royal Couple</div>
+        <div class="rgw-gallery-counter" id="rgw-gallery-counter">01 / 07</div>
+      </div>
+
+      <div class="rgw-gallery-controls">
+        <button id="rgw-gallery-prev" class="rgw-gallery-arrow" type="button" aria-label="Previous photo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <div class="rgw-gallery-thumbs" id="rgw-gallery-thumbs"></div>
+        <button id="rgw-gallery-next" class="rgw-gallery-arrow" type="button" aria-label="Next photo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 10: The Venues
+         ===================================================================== -->
+    <section id="venues" class="rgw-section rgw-reveal">
+      <div class="rgw-section-header">
+        <p class="rgw-kicker">Where hearts unite</p>
+        <h2 class="rgw-title">THE VENUES</h2>
+        <div class="rgw-divider" aria-hidden="true"><span class="rgw-divider-gem"><i></i><i></i><i></i><i></i></span></div>
+      </div>
+
+      <div class="rgw-venues-list">
+        <!-- Venue 1: Sharma Residence -->
+        <article class="rgw-velvet-card rgw-reveal">
+          <span class="rgw-corner-gem tl"></span><span class="rgw-corner-gem tr"></span>
+          <span class="rgw-corner-gem bl"></span><span class="rgw-corner-gem br"></span>
+          <p class="rgw-velvet-kicker">Join us at</p>
+          <h3 class="rgw-velvet-title">SHARMA RESIDENCE</h3>
+          <div class="rgw-divider" aria-hidden="true"><span class="rgw-divider-gem"><i></i><i></i><i></i><i></i></span></div>
+
+          <div class="rgw-venue-rows">
+            <div class="rgw-venue-row">
+              <div class="rgw-venue-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></svg></div>
+              <div><div class="rgw-venue-label">CELEBRATION</div><div class="rgw-venue-val">Haldi</div></div>
+            </div>
+            <div class="rgw-venue-row">
+              <div class="rgw-venue-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div><div class="rgw-venue-label">ADDRESS</div><div class="rgw-venue-val">B-12, Green Park, New Delhi</div></div>
+            </div>
+            <div class="rgw-venue-row">
+              <div class="rgw-venue-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/></svg></div>
+              <div><div class="rgw-venue-label">DATE</div><div class="rgw-venue-val">Thursday, 28 January 2027</div></div>
+            </div>
+            <div class="rgw-venue-row">
+              <div class="rgw-venue-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+              <div><div class="rgw-venue-label">TIME</div><div class="rgw-venue-val">10:00 AM</div></div>
+            </div>
+          </div>
+
+          <a class="rgw-gold-cta" href="https://maps.google.com/?q=Green+Park+New+Delhi" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <span>GET DIRECTIONS</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+
+          <div class="rgw-map-card">
+            <div class="rgw-map-visual">
+              <iframe class="rgw-map-embed" loading="lazy" title="Map to Sharma Residence" src="https://maps.google.com/maps?q=Green+Park,New+Delhi&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+              <div class="rgw-map-compass-area" data-compass></div>
+            </div>
+            <div class="rgw-map-footer">
+              <div class="rgw-map-pin-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="#fff1b8" stroke-width="1.5"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3" fill="#4e0510"/></svg></div>
+              <div>
+                <div class="rgw-map-name">SHARMA RESIDENCE</div>
+                <div class="rgw-map-addr">B-12, GREEN PARK, NEW DELHI</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Venue 2: The Grand Lawns -->
+        <article class="rgw-velvet-card rgw-reveal">
+          <span class="rgw-corner-gem tl"></span><span class="rgw-corner-gem tr"></span>
+          <span class="rgw-corner-gem bl"></span><span class="rgw-corner-gem br"></span>
+          <p class="rgw-velvet-kicker">Join us at</p>
+          <h3 class="rgw-velvet-title">THE GRAND LAWNS</h3>
+          <div class="rgw-divider" aria-hidden="true"><span class="rgw-divider-gem"><i></i><i></i><i></i><i></i></span></div>
+
+          <div class="rgw-venue-rows">
+            <div class="rgw-venue-row">
+              <div class="rgw-venue-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg></div>
+              <div><div class="rgw-venue-label">CELEBRATIONS</div><div class="rgw-venue-val">Mehndi &amp; Sangeet</div></div>
+            </div>
+            <div class="rgw-venue-row">
+              <div class="rgw-venue-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div><div class="rgw-venue-label">ADDRESS</div><div class="rgw-venue-val">Sector 44, Gurugram</div></div>
+            </div>
+          </div>
+
+          <a class="rgw-gold-cta" href="https://maps.google.com/?q=Sector+44+Gurugram" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <span>GET DIRECTIONS</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+
+          <div class="rgw-map-card">
+            <div class="rgw-map-visual">
+              <iframe class="rgw-map-embed" loading="lazy" title="Map to The Grand Lawns" src="https://maps.google.com/maps?q=Sector+44,Gurugram&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+              <div class="rgw-map-compass-area" data-compass></div>
+            </div>
+            <div class="rgw-map-footer">
+              <div class="rgw-map-pin-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="#fff1b8" stroke-width="1.5"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3" fill="#4e0510"/></svg></div>
+              <div>
+                <div class="rgw-map-name">THE GRAND LAWNS</div>
+                <div class="rgw-map-addr">SECTOR 44, GURUGRAM</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Venue 3: Shubh Vivah Banquet Hall -->
+        <article class="rgw-velvet-card rgw-reveal">
+          <span class="rgw-corner-gem tl"></span><span class="rgw-corner-gem tr"></span>
+          <span class="rgw-corner-gem bl"></span><span class="rgw-corner-gem br"></span>
+          <p class="rgw-velvet-kicker">Join us at</p>
+          <h3 class="rgw-velvet-title">SHUBH VIVAH BANQUET HALL</h3>
+          <div class="rgw-divider" aria-hidden="true"><span class="rgw-divider-gem"><i></i><i></i><i></i><i></i></span></div>
+
+          <div class="rgw-venue-rows">
+            <div class="rgw-venue-row">
+              <div class="rgw-venue-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg></div>
+              <div><div class="rgw-venue-label">CELEBRATIONS</div><div class="rgw-venue-val">Wedding &amp; Reception</div></div>
+            </div>
+            <div class="rgw-venue-row">
+              <div class="rgw-venue-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></div>
+              <div><div class="rgw-venue-label">ADDRESS</div><div class="rgw-venue-val">MG Road, Gurugram</div></div>
+            </div>
+          </div>
+
+          <a class="rgw-gold-cta" href="https://maps.google.com/?q=MG+Road+Gurugram" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+            <span>GET DIRECTIONS</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+          </a>
+
+          <div class="rgw-map-card">
+            <div class="rgw-map-visual">
+              <iframe class="rgw-map-embed" loading="lazy" title="Map to Shubh Vivah Banquet Hall" src="https://maps.google.com/maps?q=MG+Road,Gurugram&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+              <div class="rgw-map-compass-area" data-compass></div>
+            </div>
+            <div class="rgw-map-footer">
+              <div class="rgw-map-pin-badge"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="#fff1b8" stroke-width="1.5"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3" fill="#4e0510"/></svg></div>
+              <div>
+                <div class="rgw-map-name">SHUBH VIVAH BANQUET HALL</div>
+                <div class="rgw-map-addr">MG ROAD, GURUGRAM</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 11: Kindly Respond — RSVP
+         ===================================================================== -->
+    <section id="rsvp" class="rgw-section rgw-reveal">
+      <div class="rgw-section-header">
+        <p class="rgw-kicker">Kindly respond</p>
+        <h2 class="rgw-title">RSVP</h2>
+        <div class="rgw-divider" aria-hidden="true"><span class="rgw-divider-gem"><i></i><i></i><i></i><i></i></span></div>
+      </div>
+
+      <div class="rgw-velvet-card rgw-rsvp-card">
+        <span class="rgw-corner-gem tl"></span><span class="rgw-corner-gem tr"></span>
+        <span class="rgw-corner-gem bl"></span><span class="rgw-corner-gem br"></span>
+
+        <div class="rgw-monogram-badge">R&amp;P</div>
+        <p class="rgw-velvet-kicker">Will you join us?</p>
+        <p class="rgw-rsvp-couple">RAHUL &amp; PRIYA</p>
+        <div class="rgw-divider" aria-hidden="true"><span class="rgw-divider-gem"><i></i><i></i><i></i><i></i></span></div>
+
+        <form id="rgw-rsvp-form" class="rgw-rsvp-form">
+          <div>
+            <label for="rsvp-name" class="rgw-field-label">YOUR NAME</label>
+            <div class="rgw-input-wrap">
+              <svg class="rgw-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input id="rsvp-name" type="text" class="rgw-dark-input" placeholder="Full name" required />
+            </div>
+          </div>
+
+          <div>
+            <span class="rgw-field-label">WILL YOU ATTEND?</span>
+            <div class="rgw-attend-grid">
+              <button type="button" class="rgw-attend-btn is-active" data-attend="accept">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" style="color:#a3172f"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>
+                <span class="rgw-attend-title">JOYFULLY ACCEPT</span>
+                <span class="rgw-attend-sub">We will be there</span>
+              </button>
+              <button type="button" class="rgw-attend-btn" data-attend="decline">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#f6d27a"><path d="M12.409 5.824c-.702.792-1.15 1.496-1.415 2.166l2.153 2.156a.5.5 0 0 1 0 .707l-2.293 2.293a.5.5 0 0 0 0 .707L12 15"/><path d="M13.508 20.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5a5.5 5.5 0 0 1 9.591-3.677.6.6 0 0 0 .818.001A5.5 5.5 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5z"/></svg>
+                <span class="rgw-attend-title">REGRETFULLY DECLINE</span>
+                <span class="rgw-attend-sub">With you in spirit</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="rgw-guests-row">
+            <span class="rgw-field-label">NUMBER OF GUESTS</span>
+            <div class="rgw-guests-pill">
+              <div class="rgw-guests-left">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#f6d27a"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>
+                <span>Including you</span>
+              </div>
+              <div class="rgw-guests-controls">
+                <button type="button" id="guest-minus" class="rgw-step-btn" aria-label="Decrease guests">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/></svg>
+                </button>
+                <span id="guest-count" class="rgw-guest-count">1</span>
+                <button type="button" id="guest-plus" class="rgw-step-btn" aria-label="Increase guests">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="rsvp-blessings" class="rgw-field-label">BLESSINGS FOR THE COUPLE</label>
+            <textarea id="rsvp-blessings" class="rgw-dark-textarea" placeholder="Write your wishes..."></textarea>
+          </div>
+
+          <button type="submit" class="rgw-gold-cta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg>
+            <span>SEND RSVP</span>
+          </button>
+
+          <div id="rgw-rsvp-status" class="rgw-rsvp-status" role="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 12: Wishes Wall
+         ===================================================================== -->
+    <section id="wishes" class="rgw-section rgw-reveal">
+      <div class="rgw-wishes-card">
+        <h2 class="rgw-wishes-title">WISHES WALL</h2>
+        <div class="rgw-wishes-grid" id="rgw-wishes-grid">
+          <div class="rgw-wish-item">
+            <p class="rgw-wish-text">"So happy for you both! Wishing you a lifetime of love and laughter."</p>
+            <p class="rgw-wish-author">— Anjali Mehta, Priya's college friend</p>
+          </div>
+          <div class="rgw-wish-item">
+            <p class="rgw-wish-text">"Finally! Can't wait to dance at your sangeet, bhai."</p>
+            <p class="rgw-wish-author">— Vikram Singh, Rahul's cousin</p>
+          </div>
+          <div class="rgw-wish-item">
+            <p class="rgw-wish-text">"May your journey together be as beautiful as your love story."</p>
+            <p class="rgw-wish-author">— The Kapoor Family, Family friends</p>
+          </div>
+        </div>
+
+        <form id="rgw-wish-form" class="rgw-wish-form">
+          <input id="wish-name" type="text" class="rgw-light-input" placeholder="Your name" required />
+          <textarea id="wish-msg" class="rgw-light-textarea" placeholder="Leave a wish for the couple" required></textarea>
+          <button type="submit" class="rgw-crimson-btn">Leave a Wish</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 13: Contact Us
+         ===================================================================== -->
+    <section id="contact" class="rgw-section rgw-reveal">
+      <div class="rgw-section-header">
+        <p class="rgw-kicker">For any assistance</p>
+        <h2 class="rgw-title">CONTACT US</h2>
+        <div class="rgw-divider" aria-hidden="true"><span class="rgw-divider-gem"><i></i><i></i><i></i><i></i></span></div>
+      </div>
+
+      <div class="rgw-contact-grid">
+        <div>
+          <h3 class="rgw-contact-name">ROHAN VERMA</h3>
+          <p class="rgw-contact-role">Groom's Brother</p>
+          <p class="rgw-contact-phone">+91 98765 43210</p>
+          <div class="rgw-contact-actions">
+            <a href="tel:+919876543210" class="rgw-btn-call">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
+              <span>CALL</span>
+            </a>
+            <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="rgw-btn-wa">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+              <span>WHATSAPP</span>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="rgw-contact-name">NISHA SHARMA</h3>
+          <p class="rgw-contact-role">Bride's Sister</p>
+          <p class="rgw-contact-phone">+91 91234 56789</p>
+          <div class="rgw-contact-actions">
+            <a href="tel:+919123456789" class="rgw-btn-call">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg>
+              <span>CALL</span>
+            </a>
+            <a href="https://wa.me/919123456789" target="_blank" rel="noopener noreferrer" class="rgw-btn-wa">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+              <span>WHATSAPP</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         SECTION 14: Closing Footer
+         ===================================================================== -->
+    <footer class="rgw-footer rgw-reveal">
+      <img src="./assets/blue-mandala.webp" alt="" aria-hidden="true" class="rgw-mandala-center" />
+      <p class="rgw-kicker">We await your gracious presence</p>
+      <div class="rgw-footer-names">RAHUL &amp; PRIYA</div>
+      <div class="rgw-footer-date">SUNDAY, 31 JANUARY 2027</div>
+
+      <button id="rgw-hashtag-btn" class="rgw-hashtag-btn" type="button" aria-label="Copy wedding hashtag #RahulWedsPriya">
+        <span>#RahulWedsPriya</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+      </button>
+      <span id="rgw-copy-toast" class="rgw-copy-toast" role="status"></span>
+
+      <div class="rgw-desert-wrap">
+        <img src="./assets/desert-folk.webp" alt="Rajasthani desert folk art illustration" class="rgw-desert-img" />
+      </div>
+
+      <div class="rgw-credit-bar">
+        <span>Made with</span>
+        <img src="./assets/invitima-icon.png" alt="Invitima" />
+        <strong>Invitima</strong>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>

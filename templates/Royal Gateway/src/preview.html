@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="royal-crimson">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phone Preview — The Royal Gateway</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/tokens.css" />
+  <link rel="stylesheet" href="/styles/preview.css" />
+</head>
+<body>
+  <header class="pv-topbar">
+    <div class="pv-brand">
+      <span class="pv-badge">Preview</span>
+      <h1>The Royal Gateway — Rahul &amp; Priya</h1>
+    </div>
+    <div class="pv-controls">
+      <div class="pv-toggle" role="group" aria-label="Device frame size">
+        <button type="button" class="active" data-device="mobile">Mobile (390×844)</button>
+        <button type="button" data-device="tablet">Tablet (768×1024)</button>
+      </div>
+      <a href="/" class="pv-btn primary">Full Invite →</a>
+      <a href="/host" class="pv-btn">Host Console</a>
+    </div>
+  </header>
+
+  <main class="pv-stage">
+    <div class="pv-device mobile" id="pv-device">
+      <div class="pv-notch" aria-hidden="true"></div>
+      <iframe
+        id="pv-iframe"
+        src="/template-frame/royal-gateway?embed=1"
+        title="The Royal Gateway Invitation Preview"
+      ></iframe>
+    </div>
+  </main>
+
+  <script>
+    const dev = document.getElementById("pv-device");
+    document.querySelectorAll("[data-device]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-device");
+        dev.className = "pv-device " + mode;
+        document.querySelectorAll("[data-device]").forEach((b) => b.classList.toggle("active", b === btn));
+      });
+    });
+  </script>
+</body>
+</html>

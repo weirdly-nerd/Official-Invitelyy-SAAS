@@ -1,0 +1,150 @@
+{
+  "slug": "royal-lotus",
+  "pageViews": 13,
+  "settings": {
+    "defaultPalette": "royal-lotus",
+    "hashtag": "#RahulWedsPriya",
+    "coupleQuote": "With the blessings of our elders — Rahul & Priya.",
+    "hostPin": "1234"
+  },
+  "invite": {
+    "groomName": "Rahul Verma",
+    "groomFirst": "Rahul",
+    "groomParents": "Suresh & Anita Verma",
+    "brideName": "Priya Sharma",
+    "brideFirst": "Priya",
+    "brideParents": "Rakesh & Sunita Sharma",
+    "monogram": "RP",
+    "weddingDateDisplay": "SUNDAY, 31 JANUARY 2027",
+    "weddingDateShort": "31 January 2027",
+    "weddingTime": "7:00 PM onwards",
+    "weddingIso": "2027-01-31T19:00:00+05:30",
+    "primaryVenue": "Shubh Vivah Banquet Hall, MG Road, Gurugram",
+    "story": [
+      {
+        "year": "2019",
+        "date": "MARCH 2019",
+        "title": "We First Met",
+        "description": "A mutual friend's birthday party in Delhi — Rahul spilled chai on Priya's dupatta."
+      },
+      {
+        "year": "2021",
+        "date": "JUNE 2021",
+        "title": "First Trip Together",
+        "description": "A weekend in Manali that turned into a week — neither of us wanted to come back."
+      },
+      {
+        "year": "2025",
+        "date": "DECEMBER 2025",
+        "title": "The Proposal",
+        "description": "On a rooftop in Udaipur, under fairy lights, with both families secretly watching."
+      }
+    ],
+    "events": [
+      {
+        "id": "haldi",
+        "name": "Haldi",
+        "subtitle": "Family only",
+        "dateTime": "Thu, 28 Jan 2027 · 10:00 AM",
+        "venue": "Sharma Residence",
+        "dressCode": "Yellow"
+      },
+      {
+        "id": "mehndi",
+        "name": "Mehndi",
+        "subtitle": "Henna, folk songs and the sweetest of colours",
+        "dateTime": "Fri, 29 Jan 2027 · 4:00 PM",
+        "venue": "The Grand Lawns",
+        "dressCode": "Green & Gold"
+      },
+      {
+        "id": "sangeet",
+        "name": "Sangeet",
+        "subtitle": "An evening of music, dance and family stories",
+        "dateTime": "Sat, 30 Jan 2027 · 7:00 PM",
+        "venue": "The Grand Lawns",
+        "dressCode": "Festive Indo-Western"
+      },
+      {
+        "id": "wedding",
+        "name": "Wedding",
+        "subtitle": "Sacred pheras and divine vows before the holy fire",
+        "dateTime": "Sun, 31 Jan 2027 · 7:00 PM",
+        "venue": "Shubh Vivah Banquet Hall",
+        "dressCode": "Traditional Formal"
+      },
+      {
+        "id": "reception",
+        "name": "Reception",
+        "subtitle": "A grand evening to bless the newlyweds",
+        "dateTime": "Mon, 1 Feb 2027 · 8:00 PM",
+        "venue": "Shubh Vivah Banquet Hall",
+        "dressCode": "Formal"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "./assets/01.webp",
+        "title": "The Sacred Temple"
+      },
+      {
+        "src": "./assets/02.webp",
+        "title": "The Groom"
+      },
+      {
+        "src": "./assets/03.webp",
+        "title": "The Bride"
+      },
+      {
+        "src": "./assets/04.webp",
+        "title": "The Wedding Mandap"
+      },
+      {
+        "src": "./assets/05.webp",
+        "title": "Peacock Pavilion"
+      },
+      {
+        "src": "./assets/06.webp",
+        "title": "Royal Lotus Lake"
+      },
+      {
+        "src": "./assets/07.webp",
+        "title": "Golden Sunrise"
+      },
+      {
+        "src": "./assets/08.webp",
+        "title": "Heritage Palace"
+      }
+    ]
+  },
+  "rsvps": [],
+  "wishes": [
+    {
+      "id": "wish-1",
+      "name": "Anjali Mehta",
+      "relation": "Priya's college friend",
+      "message": "So happy for you both! Wishing you a lifetime of love and laughter.",
+      "blessings": 14,
+      "hidden": false,
+      "createdAt": "2026-12-09T11:00:00.000Z"
+    },
+    {
+      "id": "wish-2",
+      "name": "Vikram Singh",
+      "relation": "Rahul's cousin",
+      "message": "Finally! Can't wait to dance at your sangeet, bhai.",
+      "blessings": 9,
+      "hidden": false,
+      "createdAt": "2026-12-11T16:30:00.000Z"
+    },
+    {
+      "id": "wish-3",
+      "name": "The Kapoor Family",
+      "relation": "Family friends",
+      "message": "May your journey together be as beautiful as your love story.",
+      "blessings": 21,
+      "hidden": false,
+      "createdAt": "2026-12-13T10:10:00.000Z"
+    }
+  ]
+}

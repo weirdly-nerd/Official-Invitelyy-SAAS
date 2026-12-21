@@ -1,0 +1,80 @@
+/* ==========================================================================
+   The Royal Lotus — Multi-Palette Luxury Design Tokens
+   ========================================================================== */
+
+:root,
+:root[data-palette="royal-lotus"] {
+  --rb-wine: #78171d;
+  --rb-wine-d: #571014;
+  --rb-wine-l: #9f4624;
+  --rb-gold: #c9953f;
+  --rb-gold-d: #9c6a17;
+  --rb-gold-l: #f5d27a;
+  --rb-paper: #fbf0e4;
+  --rb-paper-d: #f6da9c;
+  --rb-card: #fffaf3;
+  --rb-ink: #472117;
+  --rb-muted: #8b6957;
+  --rb-ivory: #fff6e0;
+  --rb-accent-text: #9e652b;
+  --rb-border: rgba(201, 149, 63, 0.44);
+  --rb-rose: #d94670;
+  --rb-band-hue: 0deg;
+}
+
+:root[data-palette="emerald-gold"] {
+  --rb-wine: #0f4c3a;
+  --rb-wine-d: #07281e;
+  --rb-wine-l: #1a6d54;
+  --rb-gold: #d4a645;
+  --rb-gold-d: #8a6414;
+  --rb-gold-l: #fcf0be;
+  --rb-paper: #f4f3ea;
+  --rb-paper-d: #e4e1cc;
+  --rb-card: #fcfbf5;
+  --rb-ink: #13261e;
+  --rb-muted: #466357;
+  --rb-ivory: #f8f5e8;
+  --rb-accent-text: #8c6b1c;
+  --rb-border: rgba(180, 142, 54, 0.45);
+  --rb-rose: #1d7a5f;
+  --rb-band-hue: 120deg;
+}
+
+:root[data-palette="midnight-sapphire"] {
+  --rb-wine: #172e5c;
+  --rb-wine-d: #0b1834;
+  --rb-wine-l: #26498c;
+  --rb-gold: #d9b87c;
+  --rb-gold-d: #8f7038;
+  --rb-gold-l: #faf0da;
+  --rb-paper: #f2f4f8;
+  --rb-paper-d: #e2e6f0;
+  --rb-card: #fcfcfe;
+  --rb-ink: #141c2e;
+  --rb-muted: #4c5873;
+  --rb-ivory: #f9f6ee;
+  --rb-accent-text: #8a6c35;
+  --rb-border: rgba(180, 152, 98, 0.45);
+  --rb-rose: #335ca8;
+  --rb-band-hue: 195deg;
+}
+
+:root[data-palette="velvet-plum"] {
+  --rb-wine: #5b1b46;
+  --rb-wine-d: #330b26;
+  --rb-wine-l: #7f2963;
+  --rb-gold: #d89b88;
+  --rb-gold-d: #965e4e;
+  --rb-gold-l: #fce6df;
+  --rb-paper: #fbf2f4;
+  --rb-paper-d: #f1dfe4;
+  --rb-card: #fff9fa;
+  --rb-ink: #2b1422;
+  --rb-muted: #6d4a5d;
+  --rb-ivory: #fdf4f6;
+  --rb-accent-text: #945648;
+  --rb-border: rgba(195, 134, 118, 0.45);
+  --rb-rose: #a83c72;
+  --rb-band-hue: 310deg;
+}
