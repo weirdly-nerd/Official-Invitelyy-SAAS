@@ -1,112 +1,93 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { templates, getTemplateById } from "@/lib/templates";
-import TemplatePhonePreview from "@/components/marketing/TemplatePhonePreview";
+import { ArrowLeft, ArrowRight, Eye } from "lucide-react";
+import PhoneDemoFrame from "@/components/marketing/PhoneDemoFrame";
+import TemplateCover from "@/components/invite/TemplateCover";
+import { FONT_LABELS } from "@/lib/invite/fonts";
+import { getAllTemplates, getCategories, getTemplate } from "@/lib/invite/repository";
+import { siteUrl } from "@/lib/site";
 
-interface Props {
-  params: Promise<{ id: string }>;
-}
-
-export async function generateStaticParams() {
-  return templates.map((t) => ({ id: t.id }));
-}
+type Props = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
-  const template = getTemplateById(id);
-  if (!template) return {};
+  const template = await getTemplate(id);
+  if (!template) return { title: "Design not found" };
   return {
-    title: template.name,
+    title: `${template.name} — digital wedding invitation`,
     description: template.description,
+    alternates: { canonical: `${siteUrl()}/templates/${template.id}` },
   };
 }
 
 export default async function TemplateDetailPage({ params }: Props) {
   const { id } = await params;
-  const template = getTemplateById(id);
-  if (!template) notFound();
+  const [template, all, categories] = await Promise.all([getTemplate(id), getAllTemplates(), getCategories()]);
+  if (!template || template.active === false) notFound();
+  const catNames = template.categories.map((s) => categories.find((c) => c.slug === s)?.name ?? s);
+  const more = all.filter((t) => t.id !== template.id && t.categories.some((c) => template.categories.includes(c))).slice(0, 3);
 
-  const moreDesigns = templates.filter((t) => t.id !== template.id);
+  const facts = [
+    ["Typography", `${FONT_LABELS[template.fonts.heading]} with ${FONT_LABELS[template.fonts.body]}`],
+    ["Palette", "Adjustable — five presets or your own accent"],
+    ["Ideal for", catNames.join(", ")],
+    ["Sections", `${template.sections.length} — opening, schedule, venue, gallery, RSVP and more`],
+  ];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
-        <div>
-          <span className="font-jost text-[11px] uppercase tracking-[0.2em] text-maroon/80">
-            Live Preview
-          </span>
-          <h1 className="mt-3 font-marcellus text-4xl text-ink sm:text-5xl">{template.name}</h1>
-          <p className="mt-1.5 font-jost text-[12px] uppercase tracking-[0.14em] text-ink/40">
-            Wedding Invitation Template
-          </p>
-
-          <p className="mt-6 font-jost text-[14.5px] leading-[1.7] text-ink/70">
-            {template.description}
-          </p>
-
-          <div className="mt-6 flex flex-wrap gap-2">
-            {template.features.map((feature) => (
-              <span
-                key={feature}
-                className="rounded-[7px] border border-ink/10 bg-[#FAF4EE] px-3 py-2 font-jost text-[12px] text-ink/70"
-              >
-                ✓ {feature}
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-7 font-jost text-2xl text-ink">
-            ₹{template.price}{" "}
-            <span className="text-[13px] font-normal text-ink/50">one-time</span>
-          </div>
-
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link
-              href={`/register?template=${template.id}`}
-              className="iv-btn iv-btn-fill px-5 py-3 text-[13px]"
-            >
-              <span>Use this template</span>
-              <span className="iv-arw relative z-[2]">→</span>
-            </Link>
-            {template.previewUrl && (
-              <a
-                href={template.previewUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="iv-btn iv-btn-ghost px-5 py-3 text-[13px]"
-              >
-                <span>Open full screen</span>
-              </a>
-            )}
-          </div>
-
-          <Link
-            href="/templates"
-            className="mt-7 inline-block font-jost text-[12.5px] text-maroon hover:underline"
-          >
-            ← All templates
+    <div className="paper">
+      <section className="shell grid gap-16 pb-24 pt-[140px] lg:grid-cols-[1fr_auto] lg:items-center">
+        <div className="max-w-[560px]">
+          <Link href="/templates" className="inline-flex items-center gap-2 text-[13px] font-medium text-charcoal hover:text-espresso">
+            <ArrowLeft size={14} aria-hidden="true" /> All designs
           </Link>
-
-          <p className="mt-6 font-jost text-[11.5px] leading-[1.8] text-ink/40">
-            More designs:{" "}
-            {moreDesigns.map((t, i) => (
-              <span key={t.id}>
-                <Link href={`/templates/${t.id}`} className="hover:text-maroon hover:underline">
-                  {t.name}
-                </Link>
-                {i < moreDesigns.length - 1 ? " · " : ""}
-              </span>
+          <p className="eyebrow mt-10">{catNames[0]}</p>
+          <h1 className="display mt-4 text-[clamp(48px,6.4vw,88px)]">{template.name}</h1>
+          <p className="mt-3 font-serif text-[22px] italic text-gold">{template.descriptor}</p>
+          <p className="lede mt-6">{template.description}</p>
+          <dl className="mt-10 grid border-t border-line">
+            {facts.map(([k, v]) => (
+              <div key={k} className="grid grid-cols-[120px_1fr] gap-4 border-b border-line py-4 text-[14.5px]">
+                <dt className="text-charcoal">{k}</dt>
+                <dd className="text-espresso">{v}</dd>
+              </div>
             ))}
-          </p>
-
-          <p className="mt-6 font-jost text-[12px] text-ink/40">
-            Scroll inside the phone to explore the full invitation, exactly as your guests will see it.
-          </p>
+          </dl>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link href={`/create?template=${template.id}`} className="btn">
+              Use This Design <ArrowRight size={15} className="arrow" aria-hidden="true" />
+            </Link>
+            <Link href={`/preview/${template.id}`} className="btn btn-outline">
+              <Eye size={15} aria-hidden="true" /> Full-screen preview
+            </Link>
+          </div>
         </div>
+        <div className="mx-auto">
+          <PhoneDemoFrame src={`/preview/${template.id}?embed=1`} title={`${template.name} sample invitation`} />
+        </div>
+      </section>
 
-        <TemplatePhonePreview previewUrl={template.previewUrl} templateName={template.name} />
-      </div>
+      {more.length > 0 && (
+        <section className="border-t border-line bg-cream py-24">
+          <div className="shell">
+            <h2 className="display text-[40px]">You may also love</h2>
+            <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {more.map((t) => (
+                <li key={t.id}>
+                  <Link href={`/templates/${t.id}`} className="group block">
+                    <div className="stationery overflow-hidden rounded-[6px] transition-transform duration-500 group-hover:-translate-y-1">
+                      <TemplateCover template={t} />
+                    </div>
+                    <p className="display mt-4 text-[24px]">{t.name}</p>
+                    <p className="text-[13.5px] text-charcoal">{t.descriptor}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
     </div>
   );
 }

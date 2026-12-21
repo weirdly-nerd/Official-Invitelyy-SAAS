@@ -2,13 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { getAuthUser } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import User from "@/lib/models/User";
+import { isAdmin } from "@/lib/api";
 
 export async function GET() {
   const user = await getAuthUser();
   if (!user) {
     return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
   }
-  return NextResponse.json({ user });
+  return NextResponse.json({ user: { ...user, isAdmin: isAdmin(user) } });
 }
 
 export async function PUT(req: NextRequest) {

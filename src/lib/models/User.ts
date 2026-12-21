@@ -9,6 +9,8 @@ export interface IUser extends Document {
   provider: "credentials" | "google";
   plan: "free" | "single" | "business_monthly" | "business_yearly";
   planExpiresAt?: Date;
+  role: "user" | "admin";
+  suspended?: boolean;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -27,6 +29,8 @@ const UserSchema = new Schema<IUser>(
       default: "free",
     },
     planExpiresAt: { type: Date },
+    role: { type: String, enum: ["user", "admin"], default: "user" },
+    suspended: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

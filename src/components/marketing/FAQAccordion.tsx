@@ -1,78 +1,56 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useId, useState } from "react";
+import { Plus } from "lucide-react";
+import type { FaqItem } from "@/lib/faq";
 
-interface FAQ {
-  q: string;
-  a: string;
-}
-
-export default function FAQAccordion({ faqs }: { faqs: FAQ[] }) {
-  const [open, setOpen] = useState<number | null>(null);
-
-  const toggle = useCallback((i: number) => {
-    setOpen((prev) => (prev === i ? null : i));
-  }, []);
+/** Accessible accordion: buttons with aria-expanded control labelled regions. */
+export default function FAQAccordion({ faqs }: { faqs: FaqItem[] }) {
+  const [open, setOpen] = useState<number | null>(0);
+  const base = useId();
 
   return (
-    <div className="divide-y divide-ink/10">
-      {faqs.map((faq, i) => (
-        <AccordionItem
-          key={i}
-          faq={faq}
-          isOpen={open === i}
-          onToggle={() => toggle(i)}
-        />
-      ))}
-    </div>
-  );
-}
-
-function AccordionItem({
-  faq,
-  isOpen,
-  onToggle,
-}: {
-  faq: FAQ;
-  isOpen: boolean;
-  onToggle: () => void;
-}) {
-  const contentRef = useRef<HTMLDivElement>(null);
-  const [height, setHeight] = useState(0);
-
-  useEffect(() => {
-    if (contentRef.current) {
-      setHeight(isOpen ? contentRef.current.scrollHeight : 0);
-    }
-  }, [isOpen]);
-
-  return (
-    <div
-      className={`transition-colors duration-300 ${
-        isOpen ? "border-l-2 border-l-gold pl-4 -ml-4" : ""
-      }`}
-    >
-      <button
-        onClick={onToggle}
-        className="flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left font-jost text-[14.5px] text-ink transition-colors hover:text-maroon"
-      >
-        <span className={isOpen ? "font-medium text-ink" : ""}>{faq.q}</span>
-        <span
-          className={`shrink-0 text-lg text-gold transition-transform duration-300 ${
-            isOpen ? "rotate-45" : ""
-          }`}
-        >
-          +
-        </span>
-      </button>
-      <div
-        style={{ maxHeight: height, overflow: "hidden" }}
-        className="transition-[max-height] duration-400 ease-[var(--iv-ease)]"
-      >
-        <div ref={contentRef} className="pb-5 font-jost text-[13.5px] leading-relaxed text-ink/60">
-          {faq.a}
-        </div>
-      </div>
+    <div className="border-t border-line">
+      {faqs.map((faq, i) => {
+        const isOpen = open === i;
+        const btn = `${base}-q${i}`;
+        const panel = `${base}-a${i}`;
+        return (
+          <div key={faq.q} className="border-b border-line">
+            <h3>
+              <button
+                id={btn}
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={panel}
+                onClick={() => setOpen(isOpen ? null : i)}
+                className="group flex min-h-[44px] w-full items-center justify-between gap-6 py-5 text-left"
+              >
+                <span className="font-sans text-[18px] font-semibold leading-snug tracking-[-0.015em] text-espresso transition-colors duration-200 group-hover:text-gold sm:text-[20px]">{faq.q}</span>
+                <span
+                  className={`grid h-10 w-10 shrink-0 place-items-center rounded-full border border-line transition-[transform,background-color,color] duration-300 ease-out group-active:scale-95 ${
+                    isOpen ? "rotate-45 bg-espresso text-ivory" : "text-charcoal group-hover:border-espresso"
+                  }`}
+                  aria-hidden="true"
+                >
+                  <Plus size={16} />
+                </span>
+              </button>
+            </h3>
+            <div
+              id={panel}
+              role="region"
+              aria-labelledby={btn}
+              className="grid transition-[grid-template-rows] duration-300 ease-[var(--ease)]"
+              style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
+            >
+              <div className="overflow-hidden" inert={!isOpen}>
+                <p className="max-w-[64ch] pb-6 pr-12 text-[15px] leading-[1.75] text-charcoal">{faq.a}</p>
+              </div>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }

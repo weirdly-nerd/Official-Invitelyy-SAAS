@@ -4,61 +4,53 @@ import Invitation from "@/lib/models/Invitation";
 import Rsvp from "@/lib/models/Rsvp";
 import User from "@/lib/models/User";
 import { sendRsvpNotification } from "@/lib/email";
+import { jsonError, limitOrNull, readJson, serverError } from "@/lib/api";
+import { clientIp } from "@/lib/rate-limit";
+import { rsvpSchema } from "@/lib/invite/schema";
+import { bumpStat } from "@/lib/invite/server";
 
-export async function POST(
-  req: NextRequest,
-  { params }: { params: Promise<{ slug: string }> }
-) {
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+export async function POST(req: NextRequest, { params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const ip = clientIp(req);
+  const limited = limitOrNull(`rsvp:${ip}`, 8, 10 * 60 * 1000) ?? limitOrNull(`rsvp-slug:${slug}`, 300, 60 * 60 * 1000);
+  if (limited) return limited;
+
+  const body = await readJson(req, rsvpSchema);
+  if (body.error) return body.error;
+  const data = body.data;
+  // Honeypot filled in: pretend success so bots learn nothing.
+  if (data.website) return NextResponse.json({ ok: true }, { status: 201 });
+
   try {
     await connectDB();
-    const { slug } = await params;
-    const body = await req.json();
+    const invitation = await Invitation.findOne({ slug: slug.toLowerCase(), status: "live" }).select("_id userId slug showRsvp content").lean();
+    if (!invitation) return jsonError("This invitation isn't accepting replies.", 404);
+    const showRsvp = (invitation.content as { showRsvp?: boolean } | undefined)?.showRsvp ?? invitation.showRsvp;
+    if (showRsvp === false) return jsonError("The couple isn't collecting replies online.", 403);
 
-    const invitation = await Invitation.findOne({
-      slug: slug.toLowerCase(),
-      status: "live",
-    });
-    if (!invitation) {
-      return NextResponse.json(
-        { error: "Invitation not found or not live" },
-        { status: 404 }
-      );
-    }
-
-    const guestName = String(body.name || body.guestName || "").trim();
-    if (!guestName) {
-      return NextResponse.json({ error: "Name is required" }, { status: 400 });
-    }
-
-    const attending =
-      body.attending === "accept" || body.attending === "yes" ? "yes" : "no";
-
-    const rsvp = await Rsvp.create({
+    const contact = data.contact?.trim() ?? "";
+    await Rsvp.create({
       invitationId: invitation._id,
-      guestName,
-      phone: String(body.phone || "").trim(),
-      email: String(body.email || "").trim(),
-      attending,
-      guestCount: Math.max(1, Math.min(20, Number(body.guests || body.guestCount) || 1)),
-      message: String(body.blessings || body.message || "").trim(),
+      guestName: data.guestName,
+      attending: data.attending,
+      guestCount: data.attending === "yes" ? data.guestCount : 1,
+      email: EMAIL.test(contact) ? contact : "",
+      phone: EMAIL.test(contact) ? "" : contact,
+      dietary: data.dietary ?? "",
+      message: data.message ?? "",
     });
+    await bumpStat("rsvps");
 
-    const owner = (await User.findById(invitation.userId)
-      .select("email name")
-      .lean()) as { email: string; name: string } | null;
+    const owner = (await User.findById(invitation.userId).select("email name").lean()) as { email: string; name: string } | null;
     if (owner?.email) {
-      sendRsvpNotification(
-        owner.email,
-        owner.name,
-        guestName,
-        attending,
-        invitation.slug
+      Promise.resolve(sendRsvpNotification(owner.email, owner.name, data.guestName, data.attending, invitation.slug)).catch((err: unknown) =>
+        console.error("[rsvp:email]", err)
       );
     }
-
-    return NextResponse.json({ rsvp }, { status: 201 });
+    return NextResponse.json({ ok: true }, { status: 201 });
   } catch (err: unknown) {
-    console.error("Public RSVP error:", err);
-    return NextResponse.json({ error: "Server error" }, { status: 500 });
+    return serverError("rsvp:create", err);
   }
 }

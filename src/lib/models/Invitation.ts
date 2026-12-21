@@ -40,6 +40,10 @@ export interface IInvitation extends Document {
   expiresAt?: Date;
   paidAmount?: number;
   paymentId?: string;
+  /** "v2" invitations are rendered by the template engine from `content` */
+  engine: "legacy" | "v2";
+  content?: Record<string, unknown>;
+  visibility: "public" | "unlisted";
   createdAt: Date;
   updatedAt: Date;
 }
@@ -47,10 +51,10 @@ export interface IInvitation extends Document {
 const EventSchema = new Schema<IEvent>(
   {
     name: { type: String, required: true },
-    date: { type: String, required: true },
-    time: { type: String, required: true },
-    venue: { type: String, required: true },
-    venueAddress: { type: String, required: true },
+    date: { type: String, default: "" },
+    time: { type: String, default: "" },
+    venue: { type: String, default: "" },
+    venueAddress: { type: String, default: "" },
     mapUrl: { type: String },
   },
   { _id: false }
@@ -88,9 +92,14 @@ const InvitationSchema = new Schema<IInvitation>(
     expiresAt: { type: Date },
     paidAmount: { type: Number },
     paymentId: { type: String },
+    engine: { type: String, enum: ["legacy", "v2"], default: "legacy" },
+    content: { type: Schema.Types.Mixed },
+    visibility: { type: String, enum: ["public", "unlisted"], default: "unlisted" },
   },
   { timestamps: true }
 );
+
+InvitationSchema.index({ status: 1, updatedAt: -1 });
 
 export default mongoose.models.Invitation ||
   mongoose.model<IInvitation>("Invitation", InvitationSchema);
