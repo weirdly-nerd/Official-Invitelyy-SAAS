@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7f321d">
+  <meta name="robots" content="noindex">
+  <title>You're invited</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cover doorstep" data-cover>
+    <div class="doorstep__kolam" data-cover-kolam></div>
+    <div class="doorstep__text">
+      <h2>Welcome, <span data-text="guest"></span></h2>
+      <p>At dawn, a line of rice flour is drawn around the dots at the door to welcome people in. Drag your finger to draw this one.</p>
+      <button type="button" data-draw>Draw it for me</button>
+    </div>
+  </div>
+
+  <main data-main tabindex="-1">
+    <header class="doorstep">
+      <div class="doorstep__kolam" data-couple-kolam></div>
+      <div class="doorstep__text">
+        <h1><span data-text="couple.first"></span> <i>&amp;</i> <span data-text="couple.second"></span></h1>
+        <p class="doorstep__local" lang="ta" data-text="localNames"></p>
+        <p class="doorstep__date" data-text="date.long"></p>
+        <p class="doorstep__note">Drawn from the letters of their names, in one unbroken line.</p>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <p class="welcome__greeting" data-text="greeting"></p>
+      <div class="braid" data-braid data-reveal></div>
+      <div class="welcome__families" data-families></div>
+    </section>
+
+    <section class="dawns" data-section="countdown" aria-labelledby="dawns-title">
+      <h2 id="dawns-title"><b data-days>0</b> <span data-days-label>dawns to go</span></h2>
+      <div class="dawns__dots" aria-hidden="true" data-dots></div>
+    </section>
+
+    <section class="days" aria-label="Events"><ol data-events></ol></section>
+
+    <section class="story" data-part="story" data-title="How the line began"></section>
+
+    <section class="photos" data-photos aria-labelledby="photos-title">
+      <h2 id="photos-title">The two of us</h2>
+      <div class="photos__list" data-photo-list></div>
+    </section>
+
+    <section class="reply" data-section="reply" aria-labelledby="reply-title">
+      <div class="reply__yours">
+        <div data-guest-kolam></div>
+        <p>This small one is drawn from <span data-guest-label>your name</span>.</p>
+      </div>
+      <form data-rsvp>
+        <h2 id="reply-title">Will you come?</h2>
+        <p data-optional>Please let us know by <span data-text="rsvp.deadline"></span>.</p>
+        <label class="field"><span>Your name</span><input name="name" required maxlength="60" autocomplete="name"></label>
+        <fieldset class="field"><legend>Your answer</legend>
+          <label class="check"><input type="radio" name="attending" value="yes" checked><span>Yes, we'll be there</span></label>
+          <label class="check"><input type="radio" name="attending" value="no"><span>We can't come</span></label>
+        </fieldset>
+        <label class="field" data-if-attending><span>How many of you?</span>
+          <select name="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+        </label>
+        <fieldset class="field" data-if-attending><legend>Which events?</legend><div class="field__checks" data-rsvp-events></div></fieldset>
+        <label class="field"><span>Food or access needs</span><textarea name="note" rows="2" maxlength="300"></textarea></label>
+        <button class="reply__submit" type="submit">Reply on WhatsApp</button>
+        <p role="status" data-rsvp-status></p>
+      </form>
+    </section>
+
+    <footer class="evening">
+      <div class="braid" data-braid data-reveal></div>
+      <p class="evening__line" data-text="closing" data-keep>By evening the kolam is gone, carried off on the feet of everyone who came. That is how we know it worked.</p>
+      <p data-text="couple.hashtag"></p>
+      <ul data-contacts></ul>
+      <button type="button" data-share>Share this invitation</button>
+    </footer>
+  </main>
+
+  <script src="../../shared/guard.js"></script>
+  <script src="config.js"></script>
+  <script src="../../shared/invite-core.js"></script>
+  <script src="../../shared/invite-dom.js"></script>
+  <script src="../../shared/parts.js"></script>
+  <script src="../../shared/kolam.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

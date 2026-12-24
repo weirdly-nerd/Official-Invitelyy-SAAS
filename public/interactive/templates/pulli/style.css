@@ -1,0 +1,140 @@
+:root {
+  --earth: #8a3820;
+  --earth-deep: #5f2212;
+  --rice: #fcf4e5;
+  --turmeric: #e9ac30;
+  --leaf: #2f4a35;
+  --ink: #3b140a;
+  --display: 'Tiro Tamil', 'Georgia', serif;
+  --body: 'Catamaran', 'Trebuchet MS', sans-serif;
+  --accent: var(--earth);
+  --focus: var(--turmeric);
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .03 0 0 0 0 0 0 0 0 .9 -.32'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+body { background: var(--earth); color: var(--rice); font: 400 1.2rem/1.55 var(--body); }
+main { background: var(--earth); --edge: var(--earth); }
+.welcome { --edge: var(--rice); }
+.dawns { --edge: var(--earth-deep); }
+.photos { --edge: var(--leaf); }
+.reply { --edge: var(--turmeric); }
+.evening { --edge: #35130a; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+
+/* Kolam drawing, shared by every pattern on the page */
+.kolam { width: 100%; height: 100%; overflow: visible; }
+.kolam__dot { fill: var(--dot, var(--turmeric)); }
+.kolam__line, .kolam__dust { fill: none; stroke: var(--line, var(--rice)); stroke-linecap: round; stroke-linejoin: round; }
+.kolam__line { stroke-width: 10; }
+.kolam__dust { stroke-width: 24; opacity: .16; }
+.cover .kolam path { stroke-dasharray: 1; stroke-dashoffset: var(--undrawn, 1); }
+[data-reveal] .kolam path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset var(--draw, 3.2s) cubic-bezier(.45, .05, .3, 1); }
+[data-reveal].is-visible .kolam path { stroke-dashoffset: 0; }
+.kolam__tip { fill: #fff; opacity: 0; }
+
+/* The cover and the hero share this layout, so the finished kolam stays put as one fades into the other */
+.doorstep { min-height: 100svh; background: var(--grain), radial-gradient(120% 80% at 50% 30%, #a34a2b, var(--earth) 55%, #74301b); }
+header.doorstep { position: relative; }
+.doorstep__kolam { position: absolute; left: 50%; top: 4svh; width: min(96vw, 54svh); aspect-ratio: 1; translate: -50% 0; }
+.doorstep__text { position: absolute; inset: calc(5svh + min(96vw, 54svh)) 1.5rem 1.5rem; }
+.cover.doorstep { --edge: var(--earth); transition: opacity 1100ms ease 500ms; cursor: crosshair; }
+.cover.is-open { opacity: 0; }
+.cover .doorstep__text { transition: opacity 300ms; }
+.cover.is-drawing .doorstep__text { opacity: .35; }
+.cover.is-open .doorstep__text { opacity: 0; }
+.cover.is-drawing .kolam__tip { opacity: 1; }
+.cover h2 { font-size: clamp(1.8rem, 7.4vw, 3rem); line-height: 1.1; }
+.cover p { margin-top: .6rem; max-width: 34ch; line-height: 1.45; }
+.cover button { min-height: 48px; margin-top: .3rem; color: var(--turmeric); font-weight: 600; text-decoration: underline; text-underline-offset: .3em; }
+.doorstep h1 { font-size: min(calc(132vw / var(--longest, 7)), 10svh, 9rem); line-height: .98; }
+.doorstep h1 span { white-space: nowrap; }
+.doorstep h1 span:last-child { display: block; }
+.doorstep h1 i { font-style: normal; color: var(--turmeric); }
+.doorstep__local { font: 400 clamp(1.3rem, 5.4vw, 2.2rem)/1.5 var(--display); color: var(--turmeric); }
+.doorstep__date { margin-top: .5rem; font-weight: 600; font-size: 1.3rem; }
+.doorstep__note { max-width: 32ch; line-height: 1.4; }
+
+.welcome { --line: var(--earth); --dot: var(--earth-deep); padding: clamp(4.5rem, 12vw, 10rem) max(1.5rem, 9vw); background: var(--rice); color: var(--ink); }
+.welcome__greeting { max-width: 24ch; font: 400 clamp(2rem, 1.2rem + 3.8vw, 4.8rem)/1.16 var(--display); text-wrap: pretty; }
+.braid { --draw: 4s; height: 46px; margin: clamp(2.5rem, 7vw, 5rem) 0; overflow: hidden; }
+.welcome__families { display: grid; gap: 2.2rem; }
+.welcome h3 { font-size: clamp(1.8rem, 1.3rem + 2vw, 3rem); line-height: 1.1; color: var(--earth); }
+
+/* Countdown: one dot for each dawn left */
+.dawns { padding: clamp(4.5rem, 12vw, 9rem) max(1.5rem, 9vw); background: var(--grain), var(--earth-deep); }
+.dawns h2 { font-size: clamp(1.8rem, 1.2rem + 2.6vw, 3.4rem); }
+.dawns h2 b { display: inline-block; margin-right: .1em; font-weight: 400; font-size: clamp(6.5rem, 32vw, 17rem); line-height: .85; color: var(--turmeric); }
+.dawns__dots { display: flex; flex-wrap: wrap; gap: var(--gap, 20px); margin-top: 2.5rem; max-width: 60rem; }
+.dawns__dots i { width: var(--dot-size, 14px); height: var(--dot-size, 14px); border-radius: 50%; background: var(--rice); }
+.dawns__dots i:first-child { background: var(--turmeric); box-shadow: 0 0 0 5px var(--earth-deep), 0 0 0 7px var(--turmeric); }
+
+/* Events: the kolam grows with each one */
+.days { background: var(--grain), var(--earth); overflow: clip; }
+.day { position: relative; padding: clamp(3rem, 9vw, 7rem) max(1.5rem, 9vw); }
+.day + .day { border-top: 2px dotted rgb(252 244 229 / .45); }
+.day__kolam { width: var(--span); aspect-ratio: 1; margin: 0 -7vw .75rem auto; }
+.day:nth-child(even) .day__kolam { margin: 0 auto .75rem -7vw; }
+.day h2 { position: relative; font-size: min(calc(136vw / var(--chars, 10)), 7.5rem); line-height: 1; }
+.day__local { font: 400 clamp(1.3rem, 5vw, 2.1rem)/1.5 var(--display); color: var(--turmeric); }
+.day__time { margin-top: .8rem; font-weight: 600; font-size: 1.35rem; line-height: 1.35; }
+.day__more { margin: .8rem 0 .3rem; max-width: 34ch; }
+.day .action { font-weight: 600; }
+
+.photos { padding: clamp(4rem, 10vw, 8rem) max(1.5rem, 9vw); background: var(--leaf); }
+.photos h2 { font-size: clamp(2.2rem, 1.4rem + 4vw, 4.6rem); line-height: 1.05; }
+.photos__list { columns: 2 14rem; column-gap: 1rem; margin-top: 2rem; }
+.photos .photo { break-inside: avoid; margin-bottom: 1rem; }
+.photos img { width: 100%; }
+
+.reply { --line: var(--earth-deep); --dot: var(--earth); --focus: var(--earth-deep); display: grid; gap: 2rem; padding: clamp(4rem, 11vw, 9rem) max(1.5rem, 9vw); background: var(--turmeric); color: var(--ink); }
+.reply__yours > div { width: min(62vw, 20rem); aspect-ratio: 1; margin-left: -1rem; }
+.reply__yours p { max-width: 22ch; font-weight: 600; line-height: 1.4; }
+.reply h2 { font-size: clamp(2.6rem, 1.6rem + 5vw, 5.4rem); line-height: 1; margin-bottom: .6rem; }
+.field { display: block; margin-top: 1.5rem; max-width: 36rem; }
+.field > span, .field legend { display: block; font-weight: 600; margin-bottom: .3rem; }
+.field input:not([type=radio], [type=checkbox]), .field select, .field textarea { width: 100%; min-height: 52px; padding: .6rem .9rem; background: var(--rice); border: 0; border-radius: 26px; }
+.field textarea { border-radius: 22px; }
+.field .check { margin-right: 1.4rem; }
+.field__checks { display: flex; flex-wrap: wrap; }
+.reply__submit { min-height: 60px; margin: 1.9rem 0 1rem; padding: 0 2.2rem; border-radius: 30px; background: var(--earth-deep); color: var(--rice); font-weight: 600; font-size: 1.25rem; transition: background-color 160ms, transform 160ms; }
+.reply__submit:hover { background: var(--ink); }
+.reply__submit:active { transform: scale(.97); }
+
+.evening { padding: clamp(2rem, 6vw, 4rem) max(1.5rem, 9vw) 6.5rem; background: var(--grain), #35130a; }
+.evening .braid { margin-top: 0; }
+.evening__line { max-width: 24ch; margin-bottom: 1.6rem; font: 400 clamp(1.7rem, 1.2rem + 2.4vw, 3.4rem)/1.25 var(--display); text-wrap: pretty; }
+.evening button { min-height: 52px; margin-top: 1.2rem; padding: 0 1.7rem; border: 2px solid var(--turmeric); border-radius: 26px; color: var(--turmeric); font-weight: 600; }
+.evening button:hover { background: var(--turmeric); color: var(--ink); }
+.evening li a { margin-left: .6rem; }
+.music { border-radius: 50%; background: var(--rice); color: var(--ink); }
+
+/* Side by side on wide screens and on phones held sideways */
+/* Appears only when the couple adds their story */
+.story { --edge: var(--earth-deep); padding: clamp(4rem, 10vw, 8rem) max(1.5rem, 9vw); background: var(--earth-deep); }
+.story h2 { font-size: clamp(2.2rem, 1.4rem + 4vw, 4.6rem); line-height: 1.05; }
+.story__text { max-width: 34rem; margin-top: 1.2rem; white-space: pre-line; }
+
+@media (min-width: 900px), (min-width: 520px) and (max-height: 500px) {
+  .doorstep__kolam { left: auto; right: 4vw; top: 50%; width: min(50vw, 90svh); translate: 0 -50%; }
+  .doorstep__text { inset: 0 auto 0 max(1.5rem, 7vw); width: 40vw; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+}
+@media (min-width: 520px) and (max-width: 899px) and (max-height: 500px) {
+  .doorstep h1 { font-size: min(calc(56vw / var(--longest, 7)), 17svh); }
+  .doorstep__text { font-size: 1.05rem; }
+}
+@media (min-width: 900px) {
+  body { font-size: 1.3rem; }
+  .doorstep h1 { font-size: min(calc(66vw / var(--longest, 7)), 26svh, 11rem); }
+  .doorstep h1 span { display: block; }
+  .doorstep h1 i { line-height: .8; font-size: .6em; }
+  .welcome__families { grid-template-columns: 1fr 1fr; }
+  .day { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; min-height: 70svh; }
+  .day .day__kolam, .day:nth-child(even) .day__kolam { width: min(var(--span), 40vw); margin: 0 auto; }
+  .day:nth-child(even) .day__kolam { order: 2; }
+  .day h2 { font-size: min(calc(66vw / var(--chars, 10)), 7.5rem); }
+  .reply { grid-template-columns: 1fr 1.3fr; gap: 6vw; }
+}
+@media (max-height: 640px) and (max-width: 519px) {
+  .doorstep__kolam { width: min(80vw, 46svh); }
+  .doorstep__text { top: calc(3svh + min(80vw, 46svh) + 1svh); }
+}

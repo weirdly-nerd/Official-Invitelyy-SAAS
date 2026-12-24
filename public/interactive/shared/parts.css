@@ -1,0 +1,48 @@
+/* Structure for the sections that parts.js builds. Each design sets the variables and adds its own character. */
+:root {
+  --pad-x: max(1.5rem, 8vw);
+  --pad-y: clamp(4rem, 11vw, 8.5rem);
+  --title-size: clamp(2.2rem, 1.4rem + 3.8vw, 4.6rem);
+  --field-bg: #fff;
+  --field-line: currentColor;
+  --field-radius: 0;
+  --button-bg: var(--ink);
+  --button-text: #fff;
+  --button-radius: 0;
+  --edge: transparent;
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 400; text-wrap: balance; }
+h2, h3, p { overflow-wrap: break-word; }
+.events ol { grid-template-columns: minmax(0, 1fr); }
+.event > * { min-width: 0; }
+h2 { font-size: var(--title-size); line-height: 1.08; }
+.hello, .count, .events, .story, .photos, .reply, .closing { position: relative; padding: var(--pad-y) var(--pad-x); }
+.hello__line { max-width: 20ch; font-family: var(--display); font-size: clamp(2.1rem, 1.3rem + 3.8vw, 4.8rem); line-height: 1.14; text-wrap: pretty; }
+.hello__families { display: grid; gap: 1.8rem; margin-top: clamp(2.2rem, 6vw, 4rem); }
+.hello__families h3 { font-size: clamp(1.6rem, 1.3rem + 1.5vw, 2.6rem); line-height: 1.15; }
+.event__time { font-weight: 700; }
+.event__notes { margin-top: .6rem; }
+.event .actions { margin-top: .5rem; }
+.event .action { font-weight: 700; }
+.story__text { max-width: 36rem; margin-top: 1.4rem; white-space: pre-line; text-wrap: pretty; }
+.photos__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.2rem; margin-top: 2rem; }
+.photos img { width: 100%; aspect-ratio: 4 / 5; }
+.reply form { position: relative; max-width: 38rem; }
+.field { display: block; margin-top: 1.5rem; }
+.field > span, .field legend { display: block; margin-bottom: .3rem; font-weight: 700; }
+.field input:not([type=radio], [type=checkbox]), .field select, .field textarea { width: 100%; min-height: 52px; padding: .6rem .85rem; background: var(--field-bg); border: 1px solid var(--field-line); border-radius: var(--field-radius); }
+.field .check { margin-right: 1.4rem; }
+.field__checks { display: flex; flex-wrap: wrap; }
+.reply__submit { min-height: 58px; margin: 2rem 0 1rem; padding: 0 2rem; background: var(--button-bg); color: var(--button-text); border-radius: var(--button-radius); font-weight: 700; font-size: 1.15em; transition: transform 160ms, filter 160ms; }
+.reply__submit:hover { filter: brightness(1.12); }
+.reply__submit:active { transform: scale(.98); }
+.closing { padding-bottom: 7rem; }
+.closing__line { max-width: 18ch; margin-bottom: 1.2rem; font-family: var(--display); font-size: clamp(2.1rem, 1.4rem + 3.6vw, 4.8rem); line-height: 1.14; text-wrap: balance; }
+.closing__share { min-height: 50px; margin-top: 1.2rem; padding: 0 1.6rem; border: 2px solid currentColor; border-radius: var(--button-radius); font-weight: 700; }
+.closing__share:hover { background: var(--button-bg); color: var(--button-text); border-color: var(--button-bg); }
+.closing li a { margin-left: .6rem; }
+.cover__skip { min-height: 48px; font-weight: 700; text-decoration: underline; text-underline-offset: .3em; }
+
+@media (min-width: 900px) {
+  .hello__families { grid-template-columns: 1fr 1fr; }
+}

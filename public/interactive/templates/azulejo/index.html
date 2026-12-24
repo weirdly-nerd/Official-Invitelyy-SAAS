@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d3f94">
+  <meta name="robots" content="noindex">
+  <title>You're invited</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="../../shared/parts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cover" data-cover>
+    <div class="wall" data-wall></div>
+    <div class="cover__words">
+      <p class="cover__guest"><span data-text="guest" data-anyone="Friend"></span>, the tiler was in a hurry.</p>
+      <p>Touch the tiles to turn them the right way.</p>
+      <button type="button" class="cover__skip" data-finish>Turn them for me</button>
+    </div>
+  </div>
+
+  <main data-main tabindex="-1">
+    <header class="hero">
+      <div class="hero__picture" data-picture aria-hidden="true"></div>
+      <div class="hero__plate">
+        <h1 data-fit><span data-text="couple.first"></span> <i>&amp;</i> <span data-text="couple.second"></span></h1>
+        <p class="hero__local" lang="kok" data-local-names="आनी"></p>
+        <p class="hero__date" data-text="date.long"></p>
+      </div>
+    </header>
+    <section class="hello">
+      <p class="hello__line" data-text="greeting"></p>
+      <div class="hello__families" data-families></div>
+    </section>
+    <section class="events" aria-label="Events"><ol data-events></ol></section>
+    <section class="count" data-section="countdown" aria-labelledby="count-title">
+      <h2 id="count-title"><span class="count__tiles" data-digits aria-hidden="true"></span> <span class="sr-only" data-days>0</span> <span data-days-label>days to go</span></h2>
+    </section>
+    <section class="story" data-part="story" data-title="Two doors down"></section>
+    <section class="photos" data-part="photos" data-title="From the balcão"></section>
+    <section class="reply" data-section="reply" data-part="reply" data-title="Shall we set a place?" data-yes="Yes, we'll be there" data-no="Sorry, we can't come"></section>
+    <footer class="closing" data-part="closing" data-line="The door is open. Mind the dog."></footer>
+  </main>
+
+  <script src="../../shared/guard.js"></script>
+  <script src="config.js"></script>
+  <script src="../../shared/invite-core.js"></script>
+  <script src="../../shared/invite-dom.js"></script>
+  <script src="../../shared/parts.js"></script>
+  <script src="../../shared/stage.js"></script>
+  <script src="tiles.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

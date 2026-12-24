@@ -1,0 +1,46 @@
+/* Behaviour every template needs. Looks live in each template's own style.css. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html.is-sealed, html.is-sealed body { overflow: hidden; height: 100%; }
+/* On both, because Chrome forgets the body's clipping once .is-sealed comes off. */
+html, body { overflow-x: clip; }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; object-fit: cover; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+main:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--focus, currentColor); outline-offset: 3px; }
+
+.cover { position: fixed; inset: 0; z-index: 50; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+.action { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+.action:hover { text-decoration-thickness: 3px; }
+.music { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 40; width: 46px; height: 46px; display: grid; place-items: center; }
+.music svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.music.is-playing .music__slash { display: none; }
+.check { display: inline-flex; align-items: center; gap: .6rem; min-height: 44px; cursor: pointer; }
+.check input { width: 1.25rem; height: 1.25rem; margin: 0; flex: none; accent-color: var(--accent, currentColor); }
+.problem { max-width: 34rem; margin: 15vh auto; padding: 0 1.5rem; font: 1.125rem/1.6 system-ui, sans-serif; }
+.problem { background: #fff; color: #1b1a17; padding-block: 1.5rem; }
+.problem__retry { min-height: 48px; margin-top: 1rem; padding: 0 1.4rem; background: #1b1a17; color: #fff; }
+.problem ul { list-style: disc; margin: 1rem 0; padding-left: 1.25rem; }
+/* A couple's own message can be a paragraph. Display type is for a sentence. */
+.is-long[data-text] { max-width: 36rem !important; font-size: clamp(1.35rem, 1.2rem + 1vw, 2rem) !important; line-height: 1.45 !important; text-wrap: pretty; white-space: pre-line; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
+
+/* Shown only when the invitation is served by a platform such as Invitelyy */
+[data-main] .host { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin-top: 2.4rem; font-size: .95rem; }
+.host a, .host button { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .3em; }
+.closing .host button, .caution .host button, .evening .host button, .rear .host button { min-height: 44px; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }

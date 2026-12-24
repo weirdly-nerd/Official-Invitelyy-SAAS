@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6b1720">
+  <meta name="robots" content="noindex">
+  <title>You're invited</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cover" data-cover>
+    <div class="coach" aria-hidden="true">
+      <svg class="coach__garland" data-garland></svg>
+      <p class="coach__plate">शादी एक्सप्रेस <span>Shaadi Express</span></p>
+      <div class="coach__windows" data-windows></div>
+    </div>
+    <button class="ticket" type="button" data-punch>
+      <span class="ticket__top"><span data-text="ticketNumber"></span><span>One way</span></span>
+      <span class="ticket__route">
+        <span data-text="couple.first"></span>
+        <span class="ticket__to">to</span>
+        <span data-text="couple.second"></span>
+      </span>
+      <span class="ticket__meta">
+        <span><small>Admit</small><b data-text="guest"></b></span>
+        <span><small>Travel on</small><b data-text="shortDate"></b></span>
+      </span>
+      <span class="ticket__punch"><span>Punch here</span></span>
+      <span class="ticket__chad" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <main data-main tabindex="-1">
+    <header class="platform">
+      <svg class="platform__scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#23365c"/><stop offset=".45" stop-color="#8a5a78"/>
+            <stop offset=".72" stop-color="#ec8f56"/><stop offset="1" stop-color="#f9c86d"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="800" fill="url(#sky)"/>
+        <circle class="platform__sun" cx="548" cy="418" r="70" fill="#ffe3a1"/>
+        <path fill="#a75a5e" d="M0 560l90-22 40-58h120l34 44 96 16 60-70h70l22 32h110l46 40 92 10 50-52h150l30 46 90 18 100-34v300H0z"/>
+        <path fill="#6d3a4f" d="M0 630l130-26 70-64h44l30 40 140 34 110-18 60-46h86l34 50 176 22 90-30 60-40h70l100 62v200H0z"/>
+        <path fill="#3a2338" d="M0 690c120-30 240-26 380-6s260 14 400-8 280-24 420 4v140H0z"/>
+        <g fill="none" stroke="#1c1220" stroke-width="5">
+          <path d="M250 800V330M222 362h56M230 384h40M950 800V330M922 362h56M930 384h40"/>
+          <path stroke-width="1.6" d="M-450 366c230 40 470 40 700 0s470 40 700 0 470 40 700 0M-450 386c230 40 470 40 700 0s470 40 700 0 470 40 700 0"/>
+        </g>
+        <g fill="none" stroke="#1c1220" stroke-width="3" stroke-linecap="round">
+          <path d="M560 300q10-9 18 0 8-9 18 0M612 326q8-7 14 0 6-7 14 0M520 338q7-6 12 0 5-6 12 0"/>
+        </g>
+      </svg>
+      <div class="canopy" aria-hidden="true"></div>
+      <svg class="clock" viewBox="0 0 120 170" role="img" data-clock>
+        <path d="M60 0v44" stroke="#17120f" stroke-width="6"/>
+        <circle cx="60" cy="104" r="58" fill="#17120f"/><circle cx="60" cy="104" r="49" fill="#fbf3de"/>
+        <g data-clock-ticks stroke="#17120f" stroke-width="3"></g>
+        <path data-clock-hour d="M60 104V76" stroke="#17120f" stroke-width="6" stroke-linecap="round"/>
+        <path data-clock-minute d="M60 104V64" stroke="#17120f" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="60" cy="104" r="5" fill="#a3202b"/>
+      </svg>
+      <div class="board">
+        <h1 class="board__face">
+          <span class="board__local" data-text="junctionLocal" lang="hi"></span>
+          <span class="board__name" data-text="junction"></span>
+          <span class="board__height">Height above sea level: over the moon</span>
+        </h1>
+      </div>
+      <div class="platform__floor">
+        <p data-text="date.long"></p>
+      </div>
+    </header>
+
+    <section class="notice" aria-labelledby="notice-title">
+      <h2 id="notice-title"><span lang="hi">यात्रीगण कृपया ध्यान दें</span> Attention, passengers</h2>
+      <p data-text="greeting"></p>
+    </section>
+
+    <section class="departures" data-section="countdown" aria-labelledby="departures-title">
+      <h2 id="departures-title">Departs in</h2>
+      <dl class="flaps" data-flaps></dl>
+      <p class="departures__status" data-status>On time. Everyone else, please try.</p>
+    </section>
+
+    <section class="chart" aria-labelledby="chart-title" data-reveal>
+      <div class="chart__paper">
+        <h2 id="chart-title">Reservation chart</h2>
+        <table>
+          <thead><tr><th scope="col">Passenger</th><th scope="col">From</th><th scope="col">Status</th></tr></thead>
+          <tbody data-chart></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="route" aria-labelledby="route-title">
+      <h2 id="route-title">Stops on this route</h2>
+      <div class="route__line">
+        <div class="track" aria-hidden="true">
+          <svg class="engine" viewBox="0 0 48 120">
+            <path d="M8 24Q8 4 24 2q16 2 16 22v92H8z" fill="#6b1720"/><path d="M12 24q0-14 12-16 12 2 12 16z" fill="#9fd0da"/>
+            <path d="M8 40h32v10H8z" fill="#f4c21f"/><path d="M14 58h20v40H14z" fill="#4c0f16"/><path d="M14 68h20M14 78h20M14 88h20" stroke="#6b1720" stroke-width="3"/>
+            <circle cx="24" cy="6" r="3" fill="#fff6cf"/>
+          </svg>
+        </div>
+        <ol class="stops" data-stops></ol>
+      </div>
+    </section>
+
+    <section class="story" data-part="story" data-title="How we met on the way"></section>
+
+    <section class="views" data-photos aria-labelledby="views-title">
+      <h2 id="views-title">Views from the window</h2>
+      <div class="views__list" data-photo-list></div>
+    </section>
+
+    <section class="booking" data-section="reply" aria-labelledby="booking-title">
+      <form class="slip" data-rsvp>
+        <h2 id="booking-title">Reservation form</h2>
+        <p class="slip__deadline" data-optional>Please return by <span data-text="rsvp.deadline"></span></p>
+        <label class="field"><span>Name</span><input name="name" required maxlength="60" autocomplete="name"></label>
+        <fieldset class="field"><legend>Travelling with us?</legend>
+          <label class="check"><input type="radio" name="attending" value="yes" checked><span>Yes, save my seat</span></label>
+          <label class="check"><input type="radio" name="attending" value="no"><span>Can't make it</span></label>
+        </fieldset>
+        <label class="field" data-if-attending><span>Passengers, including you</span>
+          <select name="count"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
+        </label>
+        <fieldset class="field" data-if-attending><legend>Getting on at</legend><div class="field__checks" data-rsvp-events></div></fieldset>
+        <label class="field"><span>Meal or access needs</span><textarea name="note" rows="2" maxlength="300"></textarea></label>
+        <button class="slip__submit" type="submit">Reply on WhatsApp</button>
+        <p class="slip__status" role="status" data-rsvp-status></p>
+      </form>
+    </section>
+
+    <footer class="rear">
+      <div class="rear__cross" aria-hidden="true"></div>
+      <p class="rear__wish"><span lang="hi">शुभ यात्रा</span> Happy journey</p>
+      <p class="rear__line" data-text="closing"></p>
+      <p data-text="couple.hashtag"></p>
+      <ul class="rear__contacts" data-contacts></ul>
+      <button class="rear__share" type="button" data-share>Share this invitation</button>
+    </footer>
+  </main>
+
+  <script src="../../shared/guard.js"></script>
+  <script src="config.js"></script>
+  <script src="../../shared/invite-core.js"></script>
+  <script src="../../shared/invite-dom.js"></script>
+  <script src="../../shared/parts.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2f93c4">
+  <meta name="robots" content="noindex">
+  <title>You're invited</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="../../shared/parts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cover" data-cover>
+    <svg class="line" data-line aria-hidden="true"><path/></svg>
+    <div class="flyer" data-flyer aria-hidden="true"></div>
+    <div class="cover__words">
+      <svg class="roofs" viewBox="0 0 800 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 150V84h70V50h60v34h50V44h20V20h14v24h70v52h60V56h90V26h40v30h40v46h56V34h18V10h12v24h64v62h46V60h90v90z"/></svg>
+      <p class="cover__guest"><span data-text="guest" data-anyone="You there"></span>, hold this for a second.</p>
+      <p>Pull the string down, again and again, to send the kite up.</p>
+      <button type="button" class="cover__skip" data-finish>Fly it for me</button>
+    </div>
+  </div>
+
+  <main data-main tabindex="-1">
+    <header class="hero">
+      <svg class="hero__strings" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M82 14C70 40 40 52 -4 104"/><path class="hero__string--near" d="M14 40C36 50 66 66 104 100"/><path class="hero__string--wide" d="M61 58C70 72 84 86 104 98"/></svg>
+      <div class="hero__kite hero__kite--one" data-kite="0" aria-hidden="true"></div>
+      <div class="hero__kite hero__kite--two" data-kite="1" aria-hidden="true"></div>
+      <div class="hero__words">
+        <p class="hero__local" lang="gu" data-local-names="અને"></p>
+        <h1 data-fit><span data-text="couple.first"></span> <span class="hero__second"><i>&amp;</i> <span data-text="couple.second"></span></span></h1>
+        <p class="hero__date" data-text="date.long"></p>
+      </div>
+    </header>
+    <section class="hello">
+      <p class="hello__line" data-text="greeting"></p>
+      <div class="hello__families" data-families></div>
+    </section>
+    <section class="count" data-section="countdown" aria-labelledby="count-title">
+      <h2 id="count-title"><b data-days>0</b> <span data-days-label>days to go</span></h2>
+      <div class="count__string" data-weeks aria-hidden="true"></div>
+      <p data-weeks-label></p>
+    </section>
+    <section class="events" aria-label="Events"><ol data-events></ol></section>
+    <section class="story" data-part="story" data-title="How the strings crossed"></section>
+    <section class="photos" data-part="photos" data-title="From the terrace"></section>
+    <section class="reply" data-section="reply" data-part="reply" data-title="Coming up to the roof?" data-yes="Yes, save us a kite" data-no="We can't make it"></section>
+    <footer class="closing" data-part="closing" data-line="Bring sunglasses. Mind the string."></footer>
+  </main>
+
+  <script src="../../shared/guard.js"></script>
+  <script src="config.js"></script>
+  <script src="../../shared/invite-core.js"></script>
+  <script src="../../shared/invite-dom.js"></script>
+  <script src="../../shared/parts.js"></script>
+  <script src="../../shared/stage.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

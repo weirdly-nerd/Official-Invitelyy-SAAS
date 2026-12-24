@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#7fa9c9">
+  <meta name="robots" content="noindex">
+  <title>You're invited</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="../../shared/parts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cover" data-cover>
+    <div class="letter" data-letter>
+      <div class="letter__panel letter__panel--middle"><p>Are you sitting down?</p></div>
+      <div class="letter__panel letter__panel--low">
+        <div class="letter__face letter__face--inside"><p>Good. Then read on.</p></div>
+        <div class="letter__face letter__face--outside"><p class="letter__small">No enclosures allowed, except love.</p></div>
+      </div>
+      <div class="letter__panel letter__panel--front">
+        <div class="letter__face letter__face--outside">
+          <p class="letter__title"><span lang="hi">अंतर्देशीय पत्र</span> Inland letter</p>
+          <div class="stamp stamp--small" data-front-stamp aria-hidden="true"></div>
+          <p class="letter__to">To <b data-text="guest" data-anyone="Our favourite people"></b></p>
+          <p class="letter__pin" aria-hidden="true"><i>1</i><i>4</i><i>3</i><i>1</i><i>4</i><i>3</i></p>
+        </div>
+        <div class="letter__face letter__face--inside"><p>Dear <span data-text="guest" data-anyone="friends"></span>,</p></div>
+      </div>
+    </div>
+    <div class="cover__words">
+      <p>A letter has come. Drag upward to unfold it.</p>
+      <button type="button" class="cover__skip" data-finish>Open it for me</button>
+    </div>
+  </div>
+
+  <main data-main tabindex="-1">
+    <header class="hero">
+      <div class="hero__stamp" data-hero-stamp aria-hidden="true"></div>
+      <div class="hero__note">
+        <p>Dear <span data-text="guest" data-anyone="friends"></span>,</p>
+        <p>We have a date.</p>
+        <p class="hero__date" data-text="date.long"></p>
+        <p>Please keep it free.</p>
+        <p class="hero__love">With love,</p>
+        <h1 data-fit><span data-text="couple.first"></span> <i>&amp;</i> <span data-text="couple.second"></span></h1>
+        <p class="hero__local" lang="hi" data-local-names="और"></p>
+      </div>
+    </header>
+    <section class="hello">
+      <p class="hello__line" data-text="greeting"></p>
+      <div class="hello__families" data-families></div>
+    </section>
+    <section class="count" data-section="countdown" aria-labelledby="count-title">
+      <div class="rubber"><h2 id="count-title"><span>Expected delivery</span> <b data-days>0</b> <span data-days-label>days to go</span></h2></div>
+    </section>
+    <section class="events" aria-labelledby="events-title">
+      <h2 id="events-title">Stamps to collect</h2>
+      <ol data-events></ol>
+    </section>
+    <section class="story" data-part="story" data-title="Earlier letters"></section>
+    <section class="photos" data-part="photos" data-title="Enclosed, against the rules"></section>
+    <section class="reply" data-section="reply" data-part="reply" data-title="Reply by return of post" data-yes="Yes, we'll be there" data-no="Sorry, we can't"></section>
+    <footer class="closing" data-part="closing" data-line="P.S. Please come hungry."></footer>
+  </main>
+
+  <script src="../../shared/guard.js"></script>
+  <script src="config.js"></script>
+  <script src="../../shared/invite-core.js"></script>
+  <script src="../../shared/invite-dom.js"></script>
+  <script src="../../shared/parts.js"></script>
+  <script src="../../shared/stage.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

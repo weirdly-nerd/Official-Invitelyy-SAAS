@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2a30">
+  <meta name="robots" content="noindex">
+  <title>You're invited</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="../../shared/parts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cover" data-cover>
+    <div class="sky" data-sky></div>
+    <div class="cover__words">
+      <p class="cover__guest"><span data-text="guest" data-anyone="Friend"></span>, look up.</p>
+      <p>Join the seven stars, starting from the one that is blinking.</p>
+      <button type="button" class="cover__skip" data-finish>Join them for me</button>
+    </div>
+  </div>
+
+  <main data-main tabindex="-1">
+    <header class="hero">
+      <div class="hero__sky" data-hero-sky aria-hidden="true"></div>
+      <div class="hero__words">
+        <p class="hero__local" lang="hi" data-local-names="और"></p>
+        <h1 data-fit><span data-text="couple.first"></span> <i>&amp;</i> <span data-text="couple.second"></span></h1>
+        <p class="hero__date" data-text="date.long"></p>
+      </div>
+    </header>
+    <section class="legend" aria-labelledby="legend-title">
+      <div class="legend__pair" data-pair aria-hidden="true"></div>
+      <div>
+        <h2 id="legend-title">Look for the star that is really two</h2>
+        <p>Sixth in the line of seven is Vashistha. Look closely and Arundhati is beside him. After the wedding, a couple is shown the pair and told to stay like that: near, and both shining.</p>
+      </div>
+    </section>
+    <section class="hello">
+      <p class="hello__line" data-text="greeting"></p>
+      <div class="hello__families" data-families></div>
+    </section>
+    <section class="events" aria-label="Events"><ol data-events></ol></section>
+    <section class="count" data-section="countdown" aria-labelledby="count-title">
+      <div class="count__trails" data-trails aria-hidden="true"></div>
+      <h2 id="count-title"><b data-days>0</b> <span data-days-label>nights to go</span></h2>
+      <p>One star trail for every night left.</p>
+    </section>
+    <section class="story" data-part="story" data-title="Before we knew"></section>
+    <section class="photos" data-part="photos" data-title="Seen from close by"></section>
+    <section class="reply" data-section="reply" data-part="reply" data-title="Will you be under it with us?" data-yes="Yes, we'll be there" data-no="We'll look up from home"></section>
+    <footer class="closing" data-part="closing" data-line="If it is cloudy, we will point anyway."></footer>
+  </main>
+
+  <script src="../../shared/guard.js"></script>
+  <script src="config.js"></script>
+  <script src="../../shared/invite-core.js"></script>
+  <script src="../../shared/invite-dom.js"></script>
+  <script src="../../shared/parts.js"></script>
+  <script src="../../shared/stage.js"></script>
+  <script src="stars.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

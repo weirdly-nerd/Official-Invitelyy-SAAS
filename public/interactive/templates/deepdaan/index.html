@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1230">
+  <meta name="robots" content="noindex">
+  <title>You're invited</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="../../shared/parts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cover" data-cover>
+    <canvas class="river" data-river aria-hidden="true"></canvas>
+    <p class="cover__guest"><span data-text="guest" data-anyone="Friend"></span>, make a wish first.</p>
+    <div class="cover__words">
+      <p>Then push the lamp out onto the river.</p>
+      <button type="button" class="cover__skip" data-finish>Float it for me</button>
+    </div>
+  </div>
+
+  <main data-main tabindex="-1">
+    <header class="hero">
+      <canvas class="river" data-river aria-hidden="true"></canvas>
+      <div class="hero__words">
+        <p class="hero__local" lang="hi" data-local-names="और"></p>
+        <h1 data-fit><span data-text="couple.first"></span> <i>&amp;</i> <span data-text="couple.second"></span></h1>
+        <p class="hero__mirror" data-fit aria-hidden="true"><span data-text="couple.first"></span> <i>&amp;</i> <span data-text="couple.second"></span></p>
+      </div>
+      <p class="hero__date" data-text="date.long"></p>
+    </header>
+    <section class="hello">
+      <p class="hello__line" data-text="greeting"></p>
+      <div class="hello__families" data-families></div>
+    </section>
+    <section class="events" aria-label="Events"><ol data-events></ol></section>
+    <section class="story" data-part="story" data-title="Upstream from here"></section>
+    <section class="photos" data-part="photos" data-title="By lamplight"></section>
+    <section class="count" data-section="countdown" aria-labelledby="count-title">
+      <h2 id="count-title"><b data-days>0</b> <span data-days-label>nights to go</span></h2>
+      <canvas data-lamps aria-hidden="true"></canvas>
+      <p data-lamps-label></p>
+    </section>
+    <section class="reply" data-section="reply" data-part="reply" data-title="Will you be on the steps with us?" data-yes="Yes, we'll be there" data-no="We'll light one at home"></section>
+    <footer class="closing" data-part="closing" data-line="Bring a shawl. It is cold by the water."></footer>
+  </main>
+
+  <script src="../../shared/guard.js"></script>
+  <script src="config.js"></script>
+  <script src="../../shared/invite-core.js"></script>
+  <script src="../../shared/invite-dom.js"></script>
+  <script src="../../shared/parts.js"></script>
+  <script src="../../shared/stage.js"></script>
+  <script src="river.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

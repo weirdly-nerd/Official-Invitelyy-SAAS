@@ -1,0 +1,91 @@
+:root {
+  --air: #e3eaec;
+  --first: #cf3319;
+  --second: #232d74;
+  --ink: #1c2240;
+  --display: 'Spectral', 'Georgia', serif;
+  --body: 'Spectral', 'Georgia', serif;
+  --accent: var(--first);
+  --focus: var(--second);
+  --pad-x: max(1.6rem, 11vw);
+  --pad-y: clamp(5rem, 14vw, 11rem);
+  --field-bg: transparent;
+  --button-bg: var(--first);
+  --button-radius: 999px;
+}
+body { background: var(--air); color: var(--ink); font: 300 1.24rem/1.6 var(--body); }
+main { background: var(--air); --edge: var(--air); overflow-x: clip; }
+h1, h2, h3, .hello__line, .closing__line { font-weight: 300; letter-spacing: -.02em; }
+.strand path { fill: none; }
+.strand__gap { stroke: var(--under, var(--air)); }
+.strand--first .strand__thread { stroke: var(--first); }
+.strand--second .strand__thread { stroke: var(--second); }
+.strand__twist { stroke: rgb(255 255 255 / .3); stroke-dasharray: 2 7; }
+.knot { position: absolute; inset: 0; display: grid; place-items: center; }
+.knot__art { width: min(88vw, 34rem, 62svh); overflow: visible; }
+
+.cover { --edge: var(--air); background: var(--air); cursor: ew-resize; }
+.cover__guest { position: absolute; inset: 11svh 1.6rem auto; max-width: 15ch; font: 300 clamp(2rem, 8.6vw, 3.4rem)/1.15 var(--display); letter-spacing: -.02em; }
+.cover__words { position: absolute; inset: auto 0 0; padding: 1rem 1.6rem max(1.6rem, 5svh); }
+.cover__skip { font-weight: 500; }
+.cover.is-open { opacity: 0; transition: opacity 850ms; }
+
+/* Hero: one name on each side of the knot */
+.hero { position: relative; min-height: 100svh; display: grid; grid-template: 1fr 1fr / minmax(0, 1fr); overflow: hidden; }
+.hero__first, .hero__second { padding: 0 1.4rem; font-size: min(calc(132vw / var(--longest, 7)), 21svh, 17rem); line-height: 1; letter-spacing: -.045em; }
+.hero__first { align-self: end; padding-bottom: 8.4svh; color: var(--first); }
+.hero__second { padding-top: 6svh; color: var(--second); text-align: right; }
+.hero__date { position: absolute; left: 1.6rem; bottom: max(1.6rem, 5svh); font-weight: 500; }
+
+.hello__line { max-width: 15ch; font-size: clamp(2.6rem, 1.5rem + 5vw, 6rem); line-height: 1.06; }
+.hello h3 { font-size: 1.7rem; }
+.hello__families > :first-child h3 { color: var(--first); }
+.hello__families > :last-child h3 { color: var(--second); }
+
+/* Events are knots along the same two threads */
+.events { padding-left: calc(var(--pad-x) + 3.4rem); }
+.events { --gap: clamp(4.4rem, 12vw, 8rem); }
+.events ol { display: grid; gap: var(--gap); }
+.event { position: relative; }
+.event__knot { --start: calc(var(--gap) / 2); position: absolute; left: -4.6rem; top: calc(var(--start) * -1); bottom: calc(var(--gap) / -2); width: 3.6rem; overflow: hidden; }
+.event:first-child .event__knot { --start: var(--pad-y); }
+.event:last-child .event__knot { bottom: calc(var(--pad-y) * -1); }
+.event__knot .knot__art { position: absolute; left: 50%; top: calc(var(--start) + 1.5rem); width: 9rem; max-width: none; height: 6.88rem; margin: -3.44rem 0 0 -4.5rem; transform: rotate(90deg); }
+.event:nth-child(even) .knot__art { transform: rotate(-90deg); }
+.event h2 { font-size: clamp(2.2rem, 11.5vw, 5.6rem); line-height: 1; margin-bottom: .8rem; }
+.event__time, .event .action { font-weight: 500; }
+
+.count { display: grid; gap: 2.4rem; overflow: hidden; }
+.count__spool { width: 11rem; }
+.count__spool svg { width: 100%; overflow: visible; }
+.count__spool path { fill: none; stroke-linecap: round; }
+.spool__first { stroke: var(--first); }
+.spool__second { stroke: var(--second); }
+.spool__core { fill: #cfd8db; }
+.spool__end { fill: var(--ink); }
+.count h2 b { font-weight: 300; font-size: clamp(6.5rem, 34vw, 16rem); line-height: .82; letter-spacing: -.06em; margin-right: .06em; }
+.count p { margin-top: 1rem; }
+
+.photos { padding-top: 0; }
+.field > span, .field legend, .cover__skip, .closing__share, .reply__submit { font-weight: 500; }
+.field input:not([type=radio], [type=checkbox]), .field select, .field textarea { border-width: 0 0 1px; padding-inline: 0; }
+.field select { padding-inline: .2rem; }
+.closing { padding-top: 0; }
+.closing__line { max-width: 13ch; }
+.music { background: var(--second); color: #fff; border-radius: 50%; }
+
+@media (min-width: 800px) {
+  .cover__guest { left: 7vw; }
+  .cover__words { padding-left: 7vw; }
+  .hero__first, .hero__second { padding-inline: 7vw; font-size: min(calc(84vw / var(--longest, 7)), 30svh, 19rem); }
+  .hero__date { left: 7vw; }
+  .events { padding-left: 34vw; }
+  .event__knot { left: -7rem; }
+  .event__knot .knot__art { top: calc(var(--start) + 2.4rem); }
+  .count { grid-template-columns: 34vw 1fr; align-items: end; padding-left: 0; }
+  .count__spool { width: 14rem; margin-left: auto; margin-right: 6vw; }
+}
+@media (max-height: 520px) {
+  .cover__guest { inset: 1rem 55vw auto 1.6rem; font-size: 1.7rem; }
+  .hero__first { padding-bottom: 12svh; }
+}

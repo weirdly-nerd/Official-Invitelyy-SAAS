@@ -1,0 +1,93 @@
+:root {
+  --cloth: #faf6ea;
+  --gold: #b98a2c;
+  --gold-text: #7f5a10;
+  --leaf: #17452f;
+  --ink: #26231a;
+  --display: 'Gayathri', 'Trebuchet MS', sans-serif;
+  --body: 'Manjari', 'Trebuchet MS', sans-serif;
+  --accent: var(--leaf);
+  --focus: var(--gold);
+  --pad-x: max(1.6rem, 9vw);
+  --button-bg: var(--gold);
+  --button-text: #201a08;
+  --button-radius: 2px;
+  --field-line: transparent;
+  --thread: repeating-linear-gradient(90deg, rgb(255 255 255 / .28) 0 1px, transparent 1px 3px), linear-gradient(90deg, #a87820, #e6c36a 40%, #bd8d2f 70%, #a87820);
+}
+body { background: var(--cloth); color: var(--ink); font: 400 1.16rem/1.65 var(--body); }
+main { background: var(--cloth); --edge: var(--cloth); }
+.reply, .closing { --edge: var(--leaf); }
+h1, h2, h3, .hello__line, .closing__line { font-weight: 700; letter-spacing: -.01em; }
+
+/* Cover: a dark room and a brass lamp. Each flame lets in more light. */
+.cover { --edge: #1d1a12; --lit: 0; display: grid; justify-items: center; align-content: end; background: #b9853a; color: #fdf3d6; cursor: pointer; }
+.cover::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 38%, #4a3a1a, #1d1a12 65%); opacity: calc(1 - var(--lit) * .55); transition: opacity 700ms; }
+.lamp { position: relative; height: min(68svh, 150vw); margin-bottom: 8.4rem; }
+.lamp svg { height: 100%; width: auto; max-width: none; overflow: visible; }
+.flame__fire { opacity: 0; transform: scale(.2); transform-origin: 0 6px; transition: opacity 250ms, transform 500ms cubic-bezier(.2, 1.6, .4, 1); }
+.flame.is-lit .flame__fire { opacity: 1; transform: none; animation: flicker 1.9s ease-in-out 500ms infinite alternate; }
+@keyframes flicker { 30% { transform: scale(.96, 1.05) skewX(2deg); } 70% { transform: scale(1.03, .95) skewX(-2deg); } }
+.cover__words { position: absolute; inset: auto 0 0; padding: 1.2rem 1.5rem max(1.3rem, 3.5svh); background: #1d1a12; text-align: center; }
+.cover__guest { font: 700 clamp(1.5rem, 6.4vw, 2.2rem)/1.35 var(--display); color: #f0cd78; }
+.cover.is-open { animation: bright 1400ms ease both; }
+.cover.is-open::before { opacity: 0; }
+@keyframes bright { 55% { opacity: 1; } to { opacity: 0; } }
+
+/* Hero: off-white cotton with a woven gold border */
+.hero { position: relative; min-height: 100svh; display: grid; align-items: center; overflow: hidden; background: repeating-linear-gradient(rgb(120 100 50 / .05) 0 1px, transparent 1px 4px), repeating-linear-gradient(90deg, rgb(120 100 50 / .05) 0 1px, transparent 1px 4px), var(--cloth); }
+.hero::before, .hero::after { content: ''; position: absolute; inset: 0 0 0 auto; background: var(--thread); }
+.hero::before { width: 17vw; max-width: 11rem; right: 7vw; }
+.hero::after { width: 6px; right: calc(7vw - 14px); }
+.hero__words { position: relative; z-index: 1; max-width: 76vw; padding: 3rem .8rem 5rem 1.6rem; }
+.hero__local { font: 700 min(calc(66vw / var(--longest, 4)), 14svh, 11rem)/1.25 var(--display); color: var(--ink); }
+.hero__local span { display: block; }
+.hero h1 { margin-top: 1.4rem; font-family: var(--body); font-size: clamp(1.45rem, calc(56vw / var(--longest, 7)), 3.4rem); line-height: 1.25; color: var(--gold-text); }
+.hero h1 i { font-style: normal; font-size: .7em; }
+/* Without names in their own script, the English ones take the big lettering. */
+.hero__local:not(:has(span:not([hidden]))) + h1 { font: 700 min(calc(100vw / var(--longest, 7)), 13svh, 8rem)/1.2 var(--display); color: var(--ink); }
+.hero__local:not(:has(span:not([hidden]))) + h1 span { display: block; }
+.hero__local:not(:has(span:not([hidden]))) + h1 i { display: block; font-size: .4em; line-height: 1; color: var(--gold-text); }
+.hero__date { margin-top: .4rem; font-size: 1.25rem; font-weight: 700; }
+
+.hello { padding-top: calc(var(--pad-y) + 1rem); }
+.hello::before, .events::before, .count::before { content: ''; position: absolute; inset: 0 0 auto; height: 10px; background: var(--thread); }
+.hello::after { content: ''; position: absolute; inset: 15px 0 auto; height: 2px; background: var(--gold); }
+.hello__line { max-width: 17ch; line-height: 1.25; }
+.hello h3 { font-family: var(--body); line-height: 1.4; color: var(--gold-text); }
+
+.count { display: grid; gap: 2rem; }
+.count__pookalam { width: min(100%, 27rem); margin-inline: auto; }
+.count__pookalam svg { width: 100%; }
+.count h2 { line-height: 1.2; }
+.count h2 b { font-size: clamp(5rem, 25vw, 10rem); line-height: 1; margin-right: .1em; color: var(--gold-text); }
+
+/* Events: a plain running order, clock first */
+.events ol { display: grid; gap: clamp(3.4rem, 9vw, 6rem); }
+.event__clock { font: 700 clamp(4.6rem, 24vw, 9rem)/1.05 var(--display); letter-spacing: -.05em; padding-top: .16em; background: linear-gradient(100deg, #8a6114, #d9ae4c 45%, #8a6114); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.event__local { font: 700 1.7rem/1.4 var(--display); }
+.event h2 { font-size: clamp(2rem, 1.5rem + 2.4vw, 3.4rem); line-height: 1.25; }
+
+.photos { padding-top: 0; }
+.photos .photo { border: solid var(--gold); border-width: 0 0 10px; }
+.reply, .closing { background: var(--leaf); color: #fdf6e2; }
+.reply h2 { line-height: 1.2; }
+.field input:not([type=radio], [type=checkbox]), .field select, .field textarea { color: var(--ink); }
+.reply { --accent: #e6c36a; }
+.closing { padding-top: 0; }
+.closing__line { line-height: 1.25; }
+.music { background: var(--leaf); color: #f0cd78; border-radius: 50%; }
+
+@media (min-width: 800px) {
+  .hero__words { padding-left: 9vw; }
+  .hero__local { font-size: min(calc(56vw / var(--longest, 4)), 25svh); }
+  .hero h1 { font-size: min(calc(34vw / var(--longest, 7)), 4.6rem); }
+  .count { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: 6vw; align-items: center; }
+  .count h2 b { font-size: clamp(5rem, 14vw, 10rem); }
+  .event { display: grid; grid-template-columns: 24rem 1fr; gap: 5vw; align-items: start; }
+}
+@media (max-height: 520px) {
+  .lamp { height: 78svh; margin: 0 0 1rem 42vw; }
+  .cover__words { inset: 0 auto 0 0; width: 42vw; align-content: center; }
+  .hero__local { font-size: 22svh; }
+}

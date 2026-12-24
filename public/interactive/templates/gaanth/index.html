@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e3eaec">
+  <meta name="robots" content="noindex">
+  <title>You're invited</title>
+  <link rel="stylesheet" href="fonts.css">
+  <link rel="stylesheet" href="../../shared/base.css">
+  <link rel="stylesheet" href="../../shared/parts.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="cover" data-cover>
+    <div class="knot" data-knot></div>
+    <p class="cover__guest"><span data-text="guest" data-anyone="You there"></span>, could you hold this end?</p>
+    <div class="cover__words">
+      <p>Pull either thread sideways until the knot is tight.</p>
+      <button type="button" class="cover__skip" data-finish>Pull it for me</button>
+    </div>
+  </div>
+
+  <main data-main tabindex="-1">
+    <header class="hero">
+      <p class="hero__first" data-fit><span data-text="couple.first" aria-hidden="true"></span></p>
+      <div class="knot" data-knot aria-hidden="true"></div>
+      <h1 class="sr-only"><span data-text="couple.first"></span> and <span data-text="couple.second"></span></h1>
+      <p class="hero__second" data-fit><span data-text="couple.second" aria-hidden="true"></span></p>
+      <p class="hero__date" data-text="date.long"></p>
+    </header>
+    <section class="hello">
+      <p class="hello__line" data-text="greeting"></p>
+      <div class="hello__families" data-families></div>
+    </section>
+    <section class="events" aria-label="Events"><ol data-events></ol></section>
+    <section class="count" data-section="countdown" aria-labelledby="count-title">
+      <div class="count__spool" data-spool aria-hidden="true"></div>
+      <div>
+        <h2 id="count-title"><b data-days>0</b> <span data-days-label>days to go</span></h2>
+        <p>One turn of thread for each day. It unwinds by itself.</p>
+      </div>
+    </section>
+    <section class="story" data-part="story" data-title="The loose ends"></section>
+    <section class="photos" data-part="photos" data-title="Side by side"></section>
+    <section class="reply" data-section="reply" data-part="reply" data-title="Are you coming?" data-yes="Yes" data-no="No, sadly"></section>
+    <footer class="closing" data-part="closing" data-line="That's everything. Come and see it hold."></footer>
+  </main>
+
+  <script src="../../shared/guard.js"></script>
+  <script src="config.js"></script>
+  <script src="../../shared/invite-core.js"></script>
+  <script src="../../shared/invite-dom.js"></script>
+  <script src="../../shared/parts.js"></script>
+  <script src="../../shared/stage.js"></script>
+  <script src="knot.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
