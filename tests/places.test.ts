@@ -46,6 +46,11 @@ test("results that make no sense are left out", async () => {
   assert.deepEqual((await searchPlaces("taj")).map((place) => place.title), ["Taj Lake Palace"]);
 });
 
+test("a place that is on the map twice is listed once", async () => {
+  answerWith([HOTEL, { ...HOTEL, properties: { ...HOTEL.properties, osm_id: 43 } }]);
+  assert.equal((await searchPlaces("taj")).length, 1);
+});
+
 test("a search puts places near the person first, without their exact position", async () => {
   const [url] = await answered(() => searchPlaces("banquet hall", { lat: 18.520431, lng: 73.856744 }));
   assert.equal(url.pathname, "/api");
@@ -78,6 +83,30 @@ test("a spot in the middle of nowhere has no address", async () => {
 test("a failing map service is an error, not an empty result", async () => {
   answerWith([], 503);
   await assert.rejects(searchPlaces("taj"), /503/);
+});
+
+test("a dropped connection is tried again", async () => {
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls += 1;
+    if (calls < 3) throw new TypeError("fetch failed");
+    return Response.json({ features: [HOTEL] });
+  };
+  assert.equal((await searchPlaces("taj")).length, 1);
+  assert.equal(calls, 3);
+});
+
+test("a connection that keeps failing gives up, and a refusal is not repeated", async () => {
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls += 1;
+    throw new TypeError("fetch failed");
+  };
+  await assert.rejects(searchPlaces("taj"));
+  assert.equal(calls, 3);
+  const asked = answerWith([], 429);
+  await assert.rejects(searchPlaces("taj"), /429/);
+  assert.equal(asked.length, 1);
 });
 
 async function answered(run: () => Promise<unknown>): Promise<URL[]> {

@@ -19,7 +19,9 @@ export interface Place extends MapPoint {
 }
 
 const DEFAULT_GEOCODER = "https://photon.komoot.io";
-const TIMEOUT_MS = 6000;
+/** An answer usually takes under a second, so give up early on a stuck connection and try a new one. */
+const ATTEMPT_TIMEOUT_MS = 2500;
+const ATTEMPTS = 3;
 const CACHE_SECONDS = 24 * 60 * 60;
 const MAX_RESULTS = 6;
 const NEARBY_RADIUS_KM = 10;
@@ -102,15 +104,31 @@ export function toPlace(feature: unknown): Place | null {
   };
 }
 
+/** Tries again when the connection fails. An answer, even a refusal, is final. */
+async function fetchPatiently(url: string): Promise<Response> {
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await fetch(url, { next: { revalidate: CACHE_SECONDS }, signal: AbortSignal.timeout(ATTEMPT_TIMEOUT_MS) });
+    } catch (err: unknown) {
+      if (attempt === ATTEMPTS) throw err;
+    }
+  }
+}
+
 async function ask(path: string, params: [string, string | number][]): Promise<unknown[]> {
   const base = (process.env.GEOCODER_URL || DEFAULT_GEOCODER).replace(/\/+$/, "");
   const query = new URLSearchParams([...params.map(([key, value]): [string, string] => [key, String(value)]), ["lang", "en"]]);
-  const res = await fetch(`${base}${path}?${query}`, { next: { revalidate: CACHE_SECONDS }, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  const res = await fetchPatiently(`${base}${path}?${query}`);
   if (!res.ok) throw new Error(`Map search answered ${res.status}`);
   return responseSchema.parse(await res.json()).features;
 }
 
-const toPlaces = (features: unknown[]): Place[] => features.map(toPlace).filter((place) => place !== null);
+/** OpenStreetMap often holds a place twice, as a point and as an outline; one line each is enough. */
+function toPlaces(features: unknown[]): Place[] {
+  const places = features.map(toPlace).filter((place) => place !== null);
+  const isSame = (a: Place, b: Place) => a.title === b.title && a.address === b.address;
+  return places.filter((place, i) => places.findIndex((other) => isSame(place, other)) === i);
+}
 
 /** About 1 km: close enough to put nearby places first without passing on someone's exact position. */
 const roughly = (degrees: number): number => Math.round(degrees * 100) / 100;
