@@ -157,7 +157,8 @@ export default function LocationPicker({ event, onPick, onClose }: LocationPicke
 
   return (
     <Dialog title="Choose the venue" onClose={onClose} wide>
-      <div className="grid gap-4">
+      {/* grid-cols-1 lets the column shrink, so a long venue name is cut short instead of widening the dialog */}
+      <div className="grid grid-cols-1 gap-4">
         <div>
           <form
             role="search"
