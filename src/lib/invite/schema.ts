@@ -35,6 +35,8 @@ export const imageUrl = z
 
 const httpsUrl = z.union([z.string().trim().max(600).url().refine((v) => v.startsWith("https://"), "Use an https:// link"), z.literal("")]);
 
+export const pointSchema = z.object({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180) });
+
 export const eventSchema = z.object({
   id: text(40).min(1),
   // Drafts may hold an event that is still being named; publishing checks names.
@@ -45,6 +47,7 @@ export const eventSchema = z.object({
   venueName: text(120),
   venueAddress: text(300),
   mapUrl: httpsUrl.optional(),
+  pin: pointSchema.optional(),
   description: text(600).optional(),
   photo: imageUrl.optional(),
 });
@@ -82,7 +85,8 @@ export const contentSchema = z.object({
   hashtag: text(40).optional(),
   events: z.array(eventSchema).max(12),
   gallery: z.array(imageUrl).max(24),
-  design: designSchema,
+  // Mongoose drops empty objects when it creates a document, so no design comes back as nothing at all.
+  design: designSchema.default({}),
   showRsvp: z.boolean(),
   showCountdown: z.boolean(),
   showMap: z.boolean(),

@@ -13,6 +13,7 @@ interface DialogProps {
 /** Native <dialog> as a modal: focus trapping, Escape and inert background come for free. */
 export default function Dialog({ title, onClose, children, wide }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const pressedBackdrop = useRef(false);
 
   useEffect(() => {
     const el = ref.current;
@@ -30,7 +31,11 @@ export default function Dialog({ title, onClose, children, wide }: DialogProps) 
     <dialog
       ref={ref}
       aria-labelledby="dialog-title"
-      onClick={(e) => e.target === ref.current && onClose()}
+      // A drag that starts inside and ends outside also counts as a click here, so check where it began.
+      onPointerDown={(e) => {
+        pressedBackdrop.current = e.target === ref.current;
+      }}
+      onClick={(e) => e.target === ref.current && pressedBackdrop.current && onClose()}
       className={`modal-rise m-auto w-[calc(100%-2rem)] rounded-[18px] border border-line bg-ivory p-0 text-espresso shadow-[0_40px_90px_-30px_rgba(36,28,25,.5)] backdrop:bg-espresso/35 ${
         wide ? "max-w-[620px]" : "max-w-[460px]"
       }`}

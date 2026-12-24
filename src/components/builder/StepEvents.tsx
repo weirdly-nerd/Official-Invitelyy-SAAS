@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDown, ArrowUp, ChevronDown, Copy, Plus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronDown, Copy, MapPin, Plus, Trash2 } from "lucide-react";
 import type { InvitationContent, InvitationEvent } from "@/lib/invite/types";
-import { EVENT_SUGGESTIONS, newEvent, newEventId } from "@/lib/invite/builder";
+import { EVENT_SUGGESTIONS, newEvent, newEventId, withPin } from "@/lib/invite/builder";
 import { formatShortDate, formatTimeRange } from "@/lib/invite/resolve";
 import ImageField from "./ImageField";
+import LocationPicker from "./LocationPicker";
 
 interface StepEventsProps {
   content: InvitationContent;
@@ -18,6 +19,8 @@ const MAX_EVENTS = 12;
 export default function StepEvents({ content, update, signedIn }: StepEventsProps) {
   const events = content.events;
   const [openId, setOpenId] = useState<string | null>(events[0]?.id ?? null);
+  const [mapFor, setMapFor] = useState<string | null>(null);
+  const mapEvent = events.find((e) => e.id === mapFor);
 
   const setEvents = (next: InvitationEvent[]) => update({ events: next });
   const patch = (id: string, p: Partial<InvitationEvent>) => setEvents(events.map((e) => (e.id === id ? { ...e, ...p } : e)));
@@ -98,26 +101,44 @@ export default function StepEvents({ content, update, signedIn }: StepEventsProp
                       <input type="time" className="field" value={ev.endTime ?? ""} onChange={(e) => patch(ev.id, { endTime: e.target.value })} />
                     </label>
                   </div>
-                  <label>
+                  <div className="sm:col-span-2">
+                    <span className="label">Location</span>
+                    <div className="flex flex-wrap items-center gap-3 rounded-[12px] border border-line bg-ivory p-3">
+                      <button type="button" className={`btn btn-sm ${ev.pin ? "btn-outline" : ""}`} onClick={() => setMapFor(ev.id)}>
+                        <MapPin size={14} aria-hidden="true" /> {ev.pin ? "Change on map" : "Choose on map"}
+                      </button>
+                      <p className="min-w-0 flex-1 basis-[200px] text-[12.5px] text-charcoal">
+                        {ev.pin ? "Pinned. Guests get directions to this exact spot." : "Search for the venue or tap it on the map, and we'll fill in the address."}
+                      </p>
+                      {ev.pin && (
+                        <button type="button" className="text-[12.5px] text-charcoal underline underline-offset-4 hover:text-espresso" onClick={() => patch(ev.id, { pin: undefined })}>
+                          Remove pin
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                  <label className={ev.pin ? "sm:col-span-2" : ""}>
                     <span className="label">Venue name</span>
                     <input className="field" value={ev.venueName} maxLength={120} placeholder="Taj Lake Palace" onChange={(e) => patch(ev.id, { venueName: e.target.value })} />
                   </label>
-                  <label>
-                    <span className="label">Google Maps link (optional)</span>
-                    <input
-                      className="field"
-                      type="url"
-                      inputMode="url"
-                      value={ev.mapUrl ?? ""}
-                      maxLength={600}
-                      placeholder="https://maps.app.goo.gl/…"
-                      onChange={(e) => patch(ev.id, { mapUrl: e.target.value })}
-                    />
-                  </label>
+                  {!ev.pin && (
+                    <label>
+                      <span className="label">Or paste a Google Maps link (optional)</span>
+                      <input
+                        className="field"
+                        type="url"
+                        inputMode="url"
+                        value={ev.mapUrl ?? ""}
+                        maxLength={600}
+                        placeholder="https://maps.app.goo.gl/…"
+                        onChange={(e) => patch(ev.id, { mapUrl: e.target.value })}
+                      />
+                    </label>
+                  )}
                   <label className="sm:col-span-2">
                     <span className="label">Venue address</span>
                     <input className="field" value={ev.venueAddress} maxLength={300} placeholder="Pichola Lake, Udaipur, Rajasthan 313001" onChange={(e) => patch(ev.id, { venueAddress: e.target.value })} />
-                    <span className="mt-1.5 block text-[12px] text-charcoal/75">Guests get directions from this address if you don&apos;t paste a map link.</span>
+                    {!ev.pin && <span className="mt-1.5 block text-[12px] text-charcoal/75">Guests get directions to this address unless you choose the spot on the map.</span>}
                   </label>
                   <label className="sm:col-span-2">
                     <span className="label">Description</span>
@@ -145,6 +166,17 @@ export default function StepEvents({ content, update, signedIn }: StepEventsProp
           );
         })}
       </ol>
+
+      {mapEvent && (
+        <LocationPicker
+          event={mapEvent}
+          onClose={() => setMapFor(null)}
+          onPick={(venue, replaceDetails) => {
+            patch(mapEvent.id, withPin(mapEvent, venue, replaceDetails));
+            setMapFor(null);
+          }}
+        />
+      )}
 
       <datalist id="event-names">
         {EVENT_SUGGESTIONS.map((n) => (

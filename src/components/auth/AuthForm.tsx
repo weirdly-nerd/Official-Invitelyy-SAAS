@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Loader2 } from "lucide-react";
 import GoogleButton from "@/components/ui/GoogleButton";
 import { useAuth } from "@/context/AuthContext";
@@ -32,7 +32,7 @@ const COPY: Record<Mode, { title: string; sub: string; cta: string; busy: string
 export default function AuthForm({ mode }: { mode: Mode }) {
   const router = useRouter();
   const params = useSearchParams();
-  const { login, register } = useAuth();
+  const { user, loading: checkingSession, login, register } = useAuth();
   const legacyTemplate = params.get("template");
   const next = safeNext(params.get("next"), legacyTemplate ? `/create?template=${encodeURIComponent(legacyTemplate)}` : "/dashboard");
   const [name, setName] = useState("");
@@ -43,6 +43,11 @@ export default function AuthForm({ mode }: { mode: Mode }) {
   const c = COPY[mode];
   const swapHref = `${mode === "login" ? "/register" : "/login"}${next !== "/dashboard" ? `?next=${encodeURIComponent(next)}` : ""}`;
 
+  // Runs after signing in here, and for anyone who arrives already signed in.
+  useEffect(() => {
+    if (user) router.replace(next);
+  }, [user, next, router]);
+
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
@@ -50,12 +55,15 @@ export default function AuthForm({ mode }: { mode: Mode }) {
     try {
       if (mode === "login") await login(email, password);
       else await register(name, email, password);
-      router.push(next);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
+  }
+
+  if (checkingSession || user) {
+    return <Loader2 className="animate-spin text-charcoal" aria-label="Loading" />;
   }
 
   return (

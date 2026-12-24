@@ -138,6 +138,11 @@ export interface TemplateConfig {
   active?: boolean;
 }
 
+export interface MapPoint {
+  lat: number;
+  lng: number;
+}
+
 export interface InvitationEvent {
   id: string;
   name: string;
@@ -149,6 +154,8 @@ export interface InvitationEvent {
   venueName: string;
   venueAddress: string;
   mapUrl?: string;
+  /** The spot chosen on the map; directions and the embedded map lead here */
+  pin?: MapPoint;
   description?: string;
   photo?: string;
 }

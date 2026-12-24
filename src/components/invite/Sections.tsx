@@ -3,6 +3,7 @@ import type { InvitationContent, InvitationEvent, ResolvedTheme } from "@/lib/in
 import {
   coupleNames,
   directionsUrl,
+  hasVenue,
   formatLongDate,
   formatShortDate,
   formatTimeRange,
@@ -89,7 +90,7 @@ function EventMeta({ event }: { event: InvitationEvent }) {
 }
 
 function MapLink({ event }: { event: InvitationEvent }) {
-  if (!event.venueName && !event.venueAddress) return null;
+  if (!hasVenue(event)) return null;
   return (
     <a
       href={mapSearchUrl(event)}
@@ -222,7 +223,7 @@ export function ScheduleSection({ content, theme }: SectionProps) {
 
 export function VenueSection({ content, theme, preview }: SectionProps) {
   const venue = primaryEvent(content.events);
-  if (!venue || (!venue.venueName && !venue.venueAddress)) return null;
+  if (!venue || !hasVenue(venue)) return null;
   return (
     <div>
       <SectionHeading eyebrow="Getting there" title={venue.venueName || "The venue"} ornament={theme.ornament} align={theme.layout.align} upper={upperOf(theme)} />
@@ -260,7 +261,7 @@ export function VenueSection({ content, theme, preview }: SectionProps) {
             <PhotoFrame src={venue.photo} alt={venue.venueName} shape="rect" className="absolute inset-0" sizes="(max-width:768px) 100vw, 560px" />
           ) : content.showMap && !preview ? (
             <iframe
-              title={`Map of ${venue.venueName}`}
+              title={`Map of ${venue.venueName || "the venue"}`}
               src={mapEmbedUrl(venue)}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
