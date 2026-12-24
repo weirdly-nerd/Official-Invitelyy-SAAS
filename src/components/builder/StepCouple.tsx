@@ -11,6 +11,8 @@ interface StepCoupleProps {
   content: InvitationContent;
   update: (patch: Partial<InvitationContent>) => void;
   signedIn: boolean;
+  /** Interactive designs show names in the couple's own script, and have no monogram or photo framing */
+  isInteractive?: boolean;
 }
 
 const SAMPLES = [SAMPLE_PHOTOS.field, SAMPLE_PHOTOS.lakeside, SAMPLE_PHOTOS.mandap];
@@ -90,7 +92,7 @@ function GalleryField({ value, onChange, signedIn }: { value: string[]; onChange
   );
 }
 
-export default function StepCouple({ content, update, signedIn }: StepCoupleProps) {
+export default function StepCouple({ content, update, signedIn, isInteractive }: StepCoupleProps) {
   const text = (key: keyof InvitationContent, label: string, opts: { placeholder?: string; max?: number; area?: boolean; hint?: string } = {}) => (
     <label className={opts.area ? "sm:col-span-2" : ""}>
       <span className="label">{label}</span>
@@ -120,12 +122,14 @@ export default function StepCouple({ content, update, signedIn }: StepCoupleProp
       <section className="grid gap-5 sm:grid-cols-2" aria-label="Names">
         {text("partnerOne", "Partner one name", { placeholder: "Riya", max: 60 })}
         {text("partnerTwo", "Partner two name", { placeholder: "Aryan", max: 60 })}
+        {isInteractive && text("partnerOneLocal", "Partner one, in your own script (optional)", { placeholder: "रिया", max: 60, hint: "Most of these designs show them. Fill in both." })}
+        {isInteractive && text("partnerTwoLocal", "Partner two, in your own script (optional)", { placeholder: "आर्यन", max: 60 })}
         <label>
           <span className="label">Main date</span>
           <input type="date" className="field" value={content.weddingDate} onChange={(e) => update({ weddingDate: e.target.value })} />
           <span className="mt-1.5 block text-[12px] text-charcoal/75">Used for the countdown and your share preview.</span>
         </label>
-        {text("monogram", "Monogram (optional)", { placeholder: "R&A", max: 6, hint: "Up to six characters; shown on monogram designs." })}
+        {!isInteractive && text("monogram", "Monogram (optional)", { placeholder: "R&A", max: 6, hint: "Up to six characters; shown on monogram designs." })}
       </section>
 
       <section className="grid gap-6 sm:grid-cols-2" aria-label="Photograph">
@@ -135,7 +139,7 @@ export default function StepCouple({ content, update, signedIn }: StepCoupleProp
           onChange={(url) => update({ couplePhoto: url })}
           signedIn={signedIn}
           samples={SAMPLES}
-          hint="A portrait works best. Adjust its framing in the Design step."
+          hint={isInteractive ? "A portrait works best. It comes first in your photographs." : "A portrait works best. Adjust its framing in the Design step."}
         />
       </section>
 

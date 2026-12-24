@@ -1,9 +1,12 @@
 import type { ReactNode } from "react";
 import type { InvitationContent, ResolvedTheme, SectionKey, TemplateConfig } from "@/lib/invite/types";
+import { interactiveConfig, type InteractiveConfig } from "@/lib/invite/interactive-config";
 import { coupleNames, formatLongDate, primaryEvent, resolveTheme } from "@/lib/invite/resolve";
+import { inviteUrl, siteUrl } from "@/lib/site";
 import { themeStyle } from "./theme-style";
 import Reveal from "@/components/ui/Reveal";
 import Hero from "./Hero";
+import InteractiveInvitation from "./InteractiveInvitation";
 import Countdown from "./Countdown";
 import Gallery from "./Gallery";
 import InviteFooter from "./InviteFooter";
@@ -32,7 +35,28 @@ function Block({ children, theme, wide, alt }: { children: ReactNode; theme: Res
   );
 }
 
-export default function InvitationRenderer({ template, content, slug, preview, viewportHeight }: RendererProps) {
+/** Null when the standard renderer should draw this invitation. */
+export function interactiveDetails({ template, content, slug, preview }: RendererProps): InteractiveConfig | null {
+  if (!template.interactive) return null;
+  return interactiveConfig(content, { homeUrl: siteUrl(), shareUrl: slug && inviteUrl(slug), slug, preview: Boolean(preview) });
+}
+
+export default function InvitationRenderer(props: RendererProps) {
+  const details = interactiveDetails(props);
+  if (!props.template.interactive || !details) return <StandardInvitation {...props} />;
+  return (
+    <InteractiveInvitation
+      key={props.template.interactive}
+      design={props.template.interactive}
+      background={props.template.colors.background}
+      config={details}
+      slug={props.slug}
+      viewportHeight={props.viewportHeight}
+    />
+  );
+}
+
+function StandardInvitation({ template, content, slug, preview, viewportHeight }: RendererProps) {
   const theme = resolveTheme(template, content.design);
   const names = coupleNames(content.partnerOne, content.partnerTwo);
   const main = primaryEvent(content.events);

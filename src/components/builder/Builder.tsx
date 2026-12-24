@@ -222,7 +222,7 @@ export default function Builder({ templates, categories, initialTemplate, initia
               Step {step + 1} of {STEPS.length}
             </p>
             <h1 className="display mt-3 text-[clamp(34px,4.2vw,52px)]">{current.heading}</h1>
-            <p className="lede mt-2">{current.sub}</p>
+            <p className="lede mt-2">{current.key === "style" && template.interactive ? "Choose which sections your guests see." : current.sub}</p>
             {designRetired && (
               <p role="alert" className="mt-6 rounded-[12px] border border-gold/60 bg-champagne/40 px-4 py-3 text-[14px]">
                 This invitation uses a classic design that the new editor can&apos;t change. Choose a design in the{" "}
@@ -237,7 +237,7 @@ export default function Builder({ templates, categories, initialTemplate, initia
               {current.key === "template" && (
                 <TemplateExplorer templates={templates} categories={categories} selectedId={content.templateId} onSelect={(templateId) => update({ templateId })} />
               )}
-              {current.key === "couple" && <StepCouple content={content} update={update} signedIn={signedIn} />}
+              {current.key === "couple" && <StepCouple content={content} update={update} signedIn={signedIn} isInteractive={Boolean(template.interactive)} />}
               {current.key === "events" && <StepEvents content={content} update={update} signedIn={signedIn} />}
               {current.key === "style" && <StepDesign content={content} template={template} update={update} />}
               {current.key === "publish" && (

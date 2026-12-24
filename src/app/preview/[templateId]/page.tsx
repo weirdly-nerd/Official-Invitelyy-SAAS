@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight } from "lucide-react";
+import InteractiveInvitation from "@/components/invite/InteractiveInvitation";
 import InvitationRenderer from "@/components/invite/InvitationRenderer";
 import { getTemplate } from "@/lib/invite/repository";
 import { sampleContentFor } from "@/lib/invite/sample";
+import type { TemplateConfig } from "@/lib/invite/types";
 
 type Props = { params: Promise<{ templateId: string }>; searchParams: Promise<{ embed?: string }> };
 
@@ -17,14 +19,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+/** Interactive designs come with a sample couple of their own. */
+function Sample({ template, viewportHeight }: { template: TemplateConfig; viewportHeight?: string }) {
+  if (template.interactive) return <InteractiveInvitation design={template.interactive} background={template.colors.background} viewportHeight={viewportHeight} />;
+  return <InvitationRenderer template={template} content={sampleContentFor(template.id)} preview viewportHeight={viewportHeight} />;
+}
+
 /** Full-page sample invitation for a template, opened from the gallery. */
 export default async function TemplatePreviewPage({ params, searchParams }: Props) {
   const { templateId } = await params;
   const { embed } = await searchParams;
   const template = await getTemplate(templateId);
   if (!template || template.active === false) notFound();
-  const content = sampleContentFor(template.id);
-  if (embed === "1") return <InvitationRenderer template={template} content={content} preview />;
+  if (embed === "1") return <Sample template={template} />;
 
   return (
     <main className="relative">
@@ -38,7 +45,7 @@ export default async function TemplatePreviewPage({ params, searchParams }: Prop
         </Link>
       </div>
       <div className="pt-[57px]">
-        <InvitationRenderer template={template} content={content} preview viewportHeight="calc(100svh - 57px)" />
+        <Sample template={template} viewportHeight="calc(100svh - 57px)" />
       </div>
     </main>
   );

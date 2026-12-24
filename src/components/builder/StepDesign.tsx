@@ -71,7 +71,46 @@ function Chips<T extends string>({ options, value, onChange, name }: { options: 
   );
 }
 
-export default function StepDesign({ content, template, update }: StepDesignProps) {
+const SECTION_SWITCHES = [
+  ["showCountdown", "Live countdown"],
+  ["showMap", "Venue map"],
+  ["showGallery", "Photo gallery"],
+  ["showRsvp", "RSVP form"],
+] as const;
+
+function SectionSwitches({ content, update }: Pick<StepDesignProps, "content" | "update">) {
+  return (
+    <Group title="Sections">
+      <div className="grid gap-3 sm:grid-cols-2">
+        {SECTION_SWITCHES.map(([key, label]) => (
+          <label key={key} className="flex cursor-pointer items-center justify-between gap-3 rounded-[12px] border border-line bg-cream px-4 py-3">
+            <span className="text-[14px]">{label}</span>
+            <input type="checkbox" checked={content[key]} onChange={(e) => update({ [key]: e.target.checked } as Partial<InvitationContent>)} className="peer sr-only" />
+            <span
+              aria-hidden="true"
+              className="relative h-6 w-11 rounded-full bg-[#d8cfc3] transition peer-checked:bg-espresso peer-focus-visible:ring-2 peer-focus-visible:ring-gold after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-cream after:transition peer-checked:after:translate-x-5"
+            />
+          </label>
+        ))}
+      </div>
+    </Group>
+  );
+}
+
+export default function StepDesign(props: StepDesignProps) {
+  const { content, template, update } = props;
+  if (!template.interactive) return <DesignControls {...props} />;
+  return (
+    <div className="grid gap-8">
+      <p className="rounded-[14px] bg-beige/70 px-5 py-4 text-[14px] text-charcoal">
+        <span className="font-serif text-[18px] italic text-espresso">{template.name}</span> is drawn as one picture, so its lettering and colours stay as they are. You can choose which sections guests see.
+      </p>
+      <SectionSwitches content={content} update={update} />
+    </div>
+  );
+}
+
+function DesignControls({ content, template, update }: StepDesignProps) {
   const d = content.design;
   const set = (p: Partial<DesignOverrides>) => update({ design: { ...d, ...p } });
   const currentAccent = d.accent ?? (d.palette && d.palette !== "template" ? PALETTE_PRESETS[d.palette]?.colors.accent : template.colors.accent);
@@ -242,27 +281,7 @@ export default function StepDesign({ content, template, update }: StepDesignProp
         </div>
       </Group>
 
-      <Group title="Sections">
-        <div className="grid gap-3 sm:grid-cols-2">
-          {(
-            [
-              ["showCountdown", "Live countdown"],
-              ["showMap", "Venue map"],
-              ["showGallery", "Photo gallery"],
-              ["showRsvp", "RSVP form"],
-            ] as const
-          ).map(([key, label]) => (
-            <label key={key} className="flex cursor-pointer items-center justify-between gap-3 rounded-[12px] border border-line bg-cream px-4 py-3">
-              <span className="text-[14px]">{label}</span>
-              <input type="checkbox" checked={content[key]} onChange={(e) => update({ [key]: e.target.checked } as Partial<InvitationContent>)} className="peer sr-only" />
-              <span
-                aria-hidden="true"
-                className="relative h-6 w-11 rounded-full bg-[#d8cfc3] transition peer-checked:bg-espresso peer-focus-visible:ring-2 peer-focus-visible:ring-gold after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-cream after:transition peer-checked:after:translate-x-5"
-              />
-            </label>
-          ))}
-        </div>
-      </Group>
+      <SectionSwitches content={content} update={update} />
     </div>
   );
 }

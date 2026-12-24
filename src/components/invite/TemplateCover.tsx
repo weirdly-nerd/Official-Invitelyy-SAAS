@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { InvitationContent, TemplateConfig } from "@/lib/invite/types";
 import { resolveTheme } from "@/lib/invite/resolve";
@@ -17,12 +18,22 @@ interface TemplateCoverProps {
   showMessage?: boolean;
 }
 
+export default function TemplateCover(props: TemplateCoverProps) {
+  const { template, className = "" } = props;
+  if (!template.interactive || !template.previewImage) return <LiveCover {...props} />;
+  return (
+    <div className={`relative w-full overflow-hidden ${className}`} style={{ aspectRatio: `${W} / ${H}`, background: template.colors.background }} aria-hidden="true">
+      <Image src={template.previewImage} alt="" fill sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+    </div>
+  );
+}
+
 /**
  * The template's opening card, drawn live from its config at 400×560 and
  * scaled to fit. Every gallery thumbnail is the real renderer, so what a
  * couple picks is what their guests will see.
  */
-export default function TemplateCover({ template, content, className = "", showMessage }: TemplateCoverProps) {
+function LiveCover({ template, content, className = "", showMessage }: TemplateCoverProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
   const data = content ?? sampleContentFor(template.id);

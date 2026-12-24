@@ -1,3 +1,4 @@
+import { INTERACTIVE_TEMPLATES } from "./interactive-catalog";
 import type { SectionKey, TemplateColors, TemplateConfig } from "./types";
 
 export interface CategoryDef {
@@ -20,6 +21,7 @@ export const DEFAULT_CATEGORIES: CategoryDef[] = [
   { slug: "christian", name: "Christian Wedding" },
   { slug: "engagement", name: "Engagement" },
   { slug: "save-the-date", name: "Save the Date" },
+  { slug: "interactive", name: "Interactive" },
 ];
 
 const ALL: SectionKey[] = ["hero", "couple", "countdown", "schedule", "venue", "gallery", "message", "rsvp", "closing"];
@@ -229,6 +231,7 @@ export const BUILTIN_TEMPLATES: TemplateConfig[] = [
     sections: ALL,
     source: "builtin",
   },
+  ...INTERACTIVE_TEMPLATES,
 ];
 
 /** Colour presets offered in the builder's Design step. */

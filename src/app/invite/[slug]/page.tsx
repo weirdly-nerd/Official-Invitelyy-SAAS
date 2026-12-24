@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { after } from "next/server";
-import InvitationRenderer from "@/components/invite/InvitationRenderer";
+import InvitationRenderer, { interactiveDetails } from "@/components/invite/InvitationRenderer";
 import ReportLink from "@/components/invite/ReportLink";
 import { coupleNames, formatLongDate } from "@/lib/invite/resolve";
 import { loadPublished, recordVisit } from "@/lib/invite/published";
@@ -48,12 +48,16 @@ export default async function PublicInvitationPage({ params }: Props) {
     );
   }
 
+  // Interactive designs fill the screen and carry their own report link.
+  const isInteractive = interactiveDetails({ template: inv.template, content: inv.content, slug: inv.slug }) !== null;
   return (
     <main>
       <InvitationRenderer template={inv.template} content={inv.content} slug={inv.slug} />
-      <div className="pb-6 text-center" style={{ background: inv.content.design.background ?? inv.template.colors.background }}>
-        <ReportLink slug={inv.slug} />
-      </div>
+      {!isInteractive && (
+        <div className="pb-6 text-center" style={{ background: inv.content.design.background ?? inv.template.colors.background }}>
+          <ReportLink slug={inv.slug} />
+        </div>
+      )}
     </main>
   );
 }

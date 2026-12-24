@@ -66,6 +66,30 @@ export const OCCASION_LABELS: Record<Occasion, string> = {
   celebration: "Other Celebration",
 };
 
+/**
+ * Designs that draw the whole invitation themselves. Each id is a folder in
+ * public/interactive/templates, shown in a frame instead of the renderer.
+ */
+export const INTERACTIVE_IDS = [
+  "patang",
+  "shaadi-express",
+  "genda",
+  "noor",
+  "saat-sur",
+  "ek-teeli",
+  "deepdaan",
+  "pulli",
+  "azulejo",
+  "antardesi",
+  "kasavu",
+  "bandhej",
+  "first-show",
+  "parchin",
+  "gaanth",
+  "arundhati",
+] as const;
+export type InteractiveId = (typeof INTERACTIVE_IDS)[number];
+
 export interface TemplateColors {
   /** Page background */
   background: string;
@@ -106,6 +130,8 @@ export interface TemplateConfig {
   sections: SectionKey[];
   /** Optional uploaded preview; otherwise the live cover is rendered */
   previewImage?: string;
+  /** Set for designs that draw themselves; fonts, colours and layout then only describe them */
+  interactive?: InteractiveId;
   isNew?: boolean;
   /** Built-in templates ship with the code; admin ones live in the DB */
   source?: "builtin" | "custom";
@@ -147,6 +173,9 @@ export interface InvitationContent {
   templateId: string;
   partnerOne: string;
   partnerTwo: string;
+  /** The names in the couple's own script, shown by interactive designs */
+  partnerOneLocal?: string;
+  partnerTwoLocal?: string;
   /** yyyy-mm-dd, the main day used by the countdown */
   weddingDate: string;
   couplePhoto?: string;

@@ -26,12 +26,17 @@ export default async function TemplateDetailPage({ params }: Props) {
   const [template, all, categories] = await Promise.all([getTemplate(id), getAllTemplates(), getCategories()]);
   if (!template || template.active === false) notFound();
   const catNames = template.categories.map((s) => categories.find((c) => c.slug === s)?.name ?? s);
+  const idealFor = template.categories.flatMap((slug, i) => (slug === "interactive" ? [] : [catNames[i]]));
   const more = all.filter((t) => t.id !== template.id && t.categories.some((c) => template.categories.includes(c))).slice(0, 3);
 
   const facts = [
-    ["Typography", `${FONT_LABELS[template.fonts.heading]} with ${FONT_LABELS[template.fonts.body]}`],
-    ["Palette", "Adjustable — five presets or your own accent"],
-    ["Ideal for", catNames.join(", ")],
+    ...(template.interactive
+      ? [["Opens by", "Touch. Guests can also use a keyboard, or a button below the picture"]]
+      : [
+          ["Typography", `${FONT_LABELS[template.fonts.heading]} with ${FONT_LABELS[template.fonts.body]}`],
+          ["Palette", "Adjustable — five presets or your own accent"],
+        ]),
+    ["Ideal for", idealFor.join(", ")],
     ["Sections", `${template.sections.length} — opening, schedule, venue, gallery, RSVP and more`],
   ];
 

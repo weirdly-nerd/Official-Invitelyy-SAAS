@@ -13,6 +13,8 @@ const csp = [
   "style-src 'self' 'unsafe-inline' https://accounts.google.com",
   "img-src 'self' data: blob: https://res.cloudinary.com https://*.googleusercontent.com",
   "font-src 'self' data:",
+  // One interactive design makes its own string sounds in the browser.
+  "media-src 'self' blob:",
   "connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com https://accounts.google.com",
   "frame-src 'self' https://maps.google.com https://www.google.com https://api.razorpay.com https://checkout.razorpay.com https://accounts.google.com",
   "frame-ancestors 'self'",
@@ -37,6 +39,8 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Lettering for the interactive designs; a changed font gets a new file name.
+      { source: "/interactive/shared/fonts/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       {
         source: "/((?!api/invite-page).*)",
         headers: [

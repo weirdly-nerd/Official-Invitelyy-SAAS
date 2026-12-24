@@ -108,6 +108,11 @@ export default function TemplateEditor({ initial, isNew, categories, onSave, onC
   return (
     <form onSubmit={submit} className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
       <div className="grid gap-8">
+        {t.interactive && (
+          <p className="rounded-[10px] border border-line bg-beige/70 px-4 py-3 text-[14px] text-charcoal">
+            This is an interactive design, so it draws itself. Its name, text, categories, image and visibility can be changed here. Fonts, colours, layout and sections below have no effect on it.
+          </p>
+        )}
         <Fieldset title="Identity">
           <label>
             <span className="label">Name</span>
