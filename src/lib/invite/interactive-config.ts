@@ -1,4 +1,4 @@
-import { mapSearchUrl, primaryEvent } from "./resolve";
+import { hasVenue, mapSearchUrl, primaryEvent } from "./resolve";
 import { OCCASION_LABELS, type InteractiveId, type InvitationContent, type InvitationEvent } from "./types";
 
 /**
@@ -80,7 +80,7 @@ function toEvent(event: InvitationEvent, date: string, isMain: boolean): Interac
     durationHours: hoursBetween(event.startTime, event.endTime),
     venue: event.venueName,
     address: event.venueAddress,
-    map: event.venueName || event.venueAddress || event.mapUrl ? mapSearchUrl(event) : "",
+    map: hasVenue(event) || event.mapUrl ? mapSearchUrl(event) : "",
     note: event.description ?? "",
     ...(isMain ? { isMain: true } : {}),
   };

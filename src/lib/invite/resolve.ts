@@ -89,21 +89,30 @@ export function monogramFor(a: string, b: string, given?: string): string {
   return first && second ? `${first}&${second}` : first || second || "";
 }
 
-export function mapSearchUrl(event: Pick<InvitationEvent, "mapUrl" | "venueName" | "venueAddress">): string {
-  if (event.mapUrl && /^https:\/\//.test(event.mapUrl)) return event.mapUrl;
-  const q = encodeURIComponent([event.venueName, event.venueAddress].filter(Boolean).join(", "));
-  return `https://www.google.com/maps/search/?api=1&query=${q}`;
+type Venue = Pick<InvitationEvent, "venueName" | "venueAddress" | "pin">;
+
+/** Is there anything to show guests on a map? */
+export function hasVenue(event: Venue): boolean {
+  return Boolean(event.venueName || event.venueAddress || event.pin);
 }
 
-export function directionsUrl(event: Pick<InvitationEvent, "venueName" | "venueAddress">): string {
-  const q = encodeURIComponent([event.venueName, event.venueAddress].filter(Boolean).join(", "));
-  return `https://www.google.com/maps/dir/?api=1&destination=${q}`;
+/** What to ask Google Maps for: the exact pin when there is one, otherwise the written venue. */
+function mapQuery({ pin, venueName, venueAddress }: Venue): string {
+  return encodeURIComponent(pin ? `${pin.lat},${pin.lng}` : [venueName, venueAddress].filter(Boolean).join(", "));
+}
+
+export function mapSearchUrl(event: Venue & Pick<InvitationEvent, "mapUrl">): string {
+  if (event.mapUrl && /^https:\/\//.test(event.mapUrl)) return event.mapUrl;
+  return `https://www.google.com/maps/search/?api=1&query=${mapQuery(event)}`;
+}
+
+export function directionsUrl(event: Venue): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${mapQuery(event)}`;
 }
 
 /** Keyless Google Maps embed for a venue. */
-export function mapEmbedUrl(event: Pick<InvitationEvent, "venueName" | "venueAddress">): string {
-  const q = encodeURIComponent([event.venueName, event.venueAddress].filter(Boolean).join(", "));
-  return `https://maps.google.com/maps?q=${q}&z=15&output=embed`;
+export function mapEmbedUrl(event: Venue): string {
+  return `https://maps.google.com/maps?q=${mapQuery(event)}&z=15&output=embed`;
 }
 
 export function coupleNames(a: string, b: string, joiner = "&"): string {

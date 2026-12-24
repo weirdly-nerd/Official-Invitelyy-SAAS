@@ -9,6 +9,7 @@ import Wordmark from "@/components/ui/Wordmark";
 import { useAuth } from "@/context/AuthContext";
 import { EVENT_PRESETS, newEvent, withPreviewFallbacks } from "@/lib/invite/builder";
 import type { CategoryDef } from "@/lib/invite/catalog";
+import { hasVenue } from "@/lib/invite/resolve";
 import type { Occasion, TemplateConfig } from "@/lib/invite/types";
 import StepCouple from "./StepCouple";
 import StepDesign from "./StepDesign";
@@ -125,7 +126,7 @@ export default function Builder({ templates, categories, initialTemplate, initia
   }
 
   function chooseOccasion(o: Occasion) {
-    const untouched = content.events.every((e) => !e.venueName && !e.startTime);
+    const untouched = content.events.every((e) => !hasVenue(e) && !e.startTime);
     update({ occasion: o, ...(untouched ? { events: EVENT_PRESETS[o].slice(0, o === "wedding" ? 2 : 1).map((n) => newEvent(n)) } : {}) });
   }
 

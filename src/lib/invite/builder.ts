@@ -1,4 +1,4 @@
-import type { InvitationContent, InvitationEvent, Occasion } from "./types";
+import type { InvitationContent, InvitationEvent, MapPoint, Occasion } from "./types";
 
 export const DRAFT_KEY = "invitelyy:draft:v1";
 
@@ -34,6 +34,28 @@ export function newEventId(): string {
 
 export function newEvent(name = "", date = ""): InvitationEvent {
   return { id: newEventId(), name, date, startTime: "", endTime: "", venueName: "", venueAddress: "", mapUrl: "", description: "" };
+}
+
+/** What the map found at the spot the couple chose. */
+export interface PickedVenue extends MapPoint {
+  /** Empty unless the spot is a named venue */
+  name: string;
+  address: string;
+}
+
+/**
+ * Puts a spot chosen on the map on an event. Empty details are always filled
+ * in; ones that are already written change only when `replaceDetails` is set.
+ */
+export function withPin(event: InvitationEvent, { lat, lng, name, address }: PickedVenue, replaceDetails: boolean): InvitationEvent {
+  const choose = (written: string, found: string) => (found && (replaceDetails || !written.trim()) ? found : written);
+  return {
+    ...event,
+    pin: { lat, lng },
+    mapUrl: "",
+    venueName: choose(event.venueName, name),
+    venueAddress: choose(event.venueAddress, address),
+  };
 }
 
 export function blankContent(templateId: string, occasion: Occasion = "wedding"): InvitationContent {

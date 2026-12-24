@@ -1,5 +1,6 @@
 import crypto from "crypto";
 import { DailyStatModel } from "@/lib/models/Platform";
+import { mapSearchUrl } from "./resolve";
 import type { ContentInput } from "./schema";
 
 /** Drafts get a private placeholder slug until the couple chooses theirs. */
@@ -33,7 +34,7 @@ export function legacyFieldsFrom(content: ContentInput) {
       time: e.startTime,
       venue: e.venueName,
       venueAddress: e.venueAddress,
-      mapUrl: e.mapUrl || undefined,
+      mapUrl: e.mapUrl || (e.pin ? mapSearchUrl(e) : undefined),
     })),
   };
 }

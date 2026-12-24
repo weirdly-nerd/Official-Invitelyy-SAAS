@@ -11,7 +11,8 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://checkout.razorpay.com https://accounts.google.com`,
   "style-src 'self' 'unsafe-inline' https://accounts.google.com",
-  "img-src 'self' data: blob: https://res.cloudinary.com https://*.googleusercontent.com",
+  // OpenStreetMap draws the map used to choose a venue.
+  "img-src 'self' data: blob: https://res.cloudinary.com https://*.googleusercontent.com https://tile.openstreetmap.org",
   "font-src 'self' data:",
   // One interactive design makes its own string sounds in the browser.
   "media-src 'self' blob:",
@@ -26,7 +27,7 @@ const csp = [
 const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self)" },
   ...(isDev ? [] : [{ key: "Strict-Transport-Security", value: "max-age=31536000; includeSubDomains" }]),
 ];
 
